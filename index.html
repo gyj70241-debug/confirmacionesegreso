@@ -269,15 +269,15 @@
         flex: 1;
         min-height: 0;
         width: 100%;
-        padding: 7px 10px 8px;
+        padding: 5px 8px 6px;
         display: grid;
         grid-template-rows: repeat(5, minmax(0, 1fr));
-        gap: 7px;
+        gap: 5px;
       }
 
       .board-band {
         display: grid;
-        gap: 10px;
+        gap: 8px;
         min-height: 0;
         min-width: 0;
       }
@@ -448,7 +448,7 @@
         display: grid;
         grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
         grid-template-rows: repeat(2, minmax(0, 1fr));
-        gap: 4px;
+        gap: 3px;
       }
 
       .guest-card {
@@ -463,11 +463,11 @@
         background-color: var(--cat-bg);
         border: 1px solid var(--cat-border);
         border-radius: var(--radius-sm);
-        padding: 4px 5px;
+        padding: 2px 4px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 2px;
+        gap: 1px;
         overflow: hidden;
         cursor: pointer;
         color: var(--pending-text);
@@ -534,11 +534,12 @@
       .card-number {
         font-family: "IBM Plex Mono", monospace;
         font-variant-numeric: tabular-nums;
-        font-size: clamp(8px, 0.56vw, 9.5px);
+        font-size: clamp(6.5px, 0.44vw, 8px);
         font-weight: 600;
         color: var(--cat-meta);
-        letter-spacing: 0.02em;
+        letter-spacing: 0.01em;
         white-space: nowrap;
+        line-height: 1;
       }
 
       .guest-card.status-attend .card-number {
@@ -553,12 +554,13 @@
         display: inline-flex;
         align-items: center;
         gap: 2px;
-        font-size: clamp(7.5px, 0.52vw, 9px);
+        font-size: clamp(6.2px, 0.42vw, 7.8px);
         font-weight: 700;
-        letter-spacing: 0.03em;
+        letter-spacing: 0.02em;
         color: var(--cat-meta);
         white-space: nowrap;
         flex-shrink: 0;
+        line-height: 1;
       }
 
       .guest-card.status-attend .card-status {
@@ -570,45 +572,43 @@
       }
 
       .card-status svg {
-        width: 10px;
-        height: 10px;
+        width: 8px;
+        height: 8px;
         flex-shrink: 0;
       }
 
       .card-name {
-        font-size: clamp(8px, 0.62vw, 10.5px);
+        font-size: clamp(6.6px, 0.47vw, 8.5px);
         font-weight: 700;
-        line-height: 1.14;
-        letter-spacing: 0.01em;
-        word-break: break-word;
-        overflow: hidden;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        overflow-wrap: break-word;
+        word-break: normal;
         margin: auto 0;
       }
 
       .guest-card.has-companion .card-name {
-        -webkit-line-clamp: 2;
+        font-size: clamp(6.2px, 0.43vw, 7.8px);
+        line-height: 1.05;
       }
 
       .card-companion {
         display: flex;
         align-items: center;
-        gap: 3px;
-        padding-top: 2px;
+        gap: 2px;
+        padding-top: 1px;
         border-top: 1px solid rgba(4, 41, 10, 0.3);
-        font-size: clamp(7.5px, 0.52vw, 8.8px);
+        font-size: clamp(6.2px, 0.42vw, 7.6px);
         font-weight: 700;
         color: #04290a;
-        line-height: 1.1;
+        line-height: 1.05;
         flex-shrink: 0;
         min-width: 0;
       }
 
       .card-companion svg {
-        width: 9px;
-        height: 9px;
+        width: 8px;
+        height: 8px;
         flex-shrink: 0;
         color: #04290a;
       }
