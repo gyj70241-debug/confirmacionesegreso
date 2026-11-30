@@ -1,0 +1,2047 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CONTROL DE ASISTENCIA — ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026</title>
+    <meta
+      name="description"
+      content="SISTEMA DE GESTIÓN Y CONFIRMACIÓN DE ASISTENCIA AL ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026."
+    />
+    <meta
+      property="og:title"
+      content="CONTROL DE ASISTENCIA — PROMOCIÓN LXXIX ECEME 2026"
+    />
+    <meta
+      property="og:description"
+      content="SISTEMA DE GESTIÓN Y CONFIRMACIÓN DE ASISTENCIA AL ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --canvas: #f3f4f6;
+        --surface: #ffffff;
+        --navy: #16263b;
+        --navy-deep: #0f1b2b;
+        --olive: #435436;
+        --olive-accent: #6b7f58;
+        --ink: #1e293b;
+        --ink-muted: #526071;
+        --border: #d5dbe3;
+        --border-strong: #b8c2cf;
+
+        /* ESTADO PENDIENTE BASE (HEREDA COLOR DE CATEGORÍA) */
+        --pending-bg: #ebeff3;
+        --pending-bg-hover: #e2e8ef;
+        --pending-border: #c5ced9;
+        --pending-text: #0f172a;
+        --pending-meta: #475569;
+
+        /* ESTADO ASISTE — VERDE FOSFORESCENTE */
+        --attend-bg: #39ff14;
+        --attend-bg-hover: #2ee60e;
+        --attend-border: #0a8f00;
+        --attend-text: #04290a;
+        --attend-meta: #063d10;
+        --attend-glow: 0 0 10px rgba(57, 255, 20, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+
+        /* ESTADO NO ASISTE — ROJO FOSFORESCENTE */
+        --absent-bg: #ff1744;
+        --absent-bg-hover: #f50035;
+        --absent-border: #a30021;
+        --absent-text: #ffffff;
+        --absent-meta: #ffe4e9;
+        --absent-glow: 0 0 10px rgba(255, 23, 68, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+
+        --radius-sm: 4px;
+        --radius-md: 6px;
+        --radius-lg: 8px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        background-color: var(--canvas);
+        color: var(--ink);
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        text-transform: uppercase;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.25;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        width: 100vw;
+        overflow: hidden;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* BARRA SUPERIOR INSTITUCIONAL UNIFICADA */
+      .institutional-bar {
+        flex-shrink: 0;
+        background-color: var(--navy);
+        color: #ffffff;
+        border-bottom: 2px solid var(--olive-accent);
+        padding: 7px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 44px;
+      }
+
+      .bar-brand {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .header-title {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(0.75rem, 1.05vw, 0.98rem);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.2;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .bar-metrics {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .counters-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .counter-item {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .counter-label {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: #cbd5e1;
+      }
+
+      .counter-value {
+        font-family: "IBM Plex Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .counter-item.is-pending .counter-value {
+        color: #cbd5e1;
+      }
+
+      .counter-item.is-attend .counter-value {
+        color: #86efac;
+      }
+
+      .counter-item.is-absent .counter-value {
+        color: #fca5a5;
+      }
+
+      .bar-sep {
+        width: 1px;
+        height: 16px;
+        background-color: rgba(255, 255, 255, 0.2);
+        flex-shrink: 0;
+      }
+
+      .legend-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: #e2e8f0;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+      }
+
+      .legend-swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        border: 1px solid transparent;
+        flex-shrink: 0;
+      }
+
+      .legend-swatch.pending {
+        background: linear-gradient(135deg, #c7d2fe 0%, #fde68a 50%, #bae6fd 100%);
+        border-color: #94a3b8;
+      }
+
+      .legend-swatch.attend {
+        background-color: var(--attend-bg);
+        border-color: var(--attend-border);
+        box-shadow: 0 0 6px rgba(57, 255, 20, 0.8);
+      }
+
+      .legend-swatch.absent {
+        background-color: var(--absent-bg);
+        border-color: var(--absent-border);
+        box-shadow: 0 0 6px rgba(255, 23, 68, 0.75);
+      }
+
+      .fullscreen-btn {
+        appearance: none;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        border-radius: var(--radius-sm);
+        padding: 5px 9px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+      }
+
+      .fullscreen-btn:hover {
+        background-color: var(--olive);
+        border-color: var(--olive-accent);
+      }
+
+      .fullscreen-btn:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .fullscreen-btn svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+      }
+
+      /* TABLERO COMPLETO EN UNA SOLA PANTALLA */
+      .board-container {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        padding: 7px 10px 8px;
+        display: grid;
+        grid-template-rows: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .board-band {
+        display: grid;
+        gap: 10px;
+        min-height: 0;
+        min-width: 0;
+      }
+
+      .category-section {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        min-width: 0;
+        --cat-accent: #435436;
+        --cat-bg: #ebeff3;
+        --cat-bg-hover: #dfe6ee;
+        --cat-border: #b8c2cf;
+        --cat-meta: #475569;
+      }
+
+      /* PALETA DIFERENCIADA POR CATEGORÍA (1 A 11) */
+      .category-section[data-category="1"] {
+        --cat-accent: #1e3a8a;
+        --cat-bg: #e0e7ff;
+        --cat-bg-hover: #c7d2fe;
+        --cat-border: #818cf8;
+        --cat-meta: #312e81;
+      }
+
+      .category-section[data-category="2"] {
+        --cat-accent: #0e7490;
+        --cat-bg: #cffafe;
+        --cat-bg-hover: #a5f3fc;
+        --cat-border: #22d3ee;
+        --cat-meta: #155e75;
+      }
+
+      .category-section[data-category="3"] {
+        --cat-accent: #92400e;
+        --cat-bg: #fef3c7;
+        --cat-bg-hover: #fde68a;
+        --cat-border: #f59e0b;
+        --cat-meta: #78350f;
+      }
+
+      .category-section[data-category="4"] {
+        --cat-accent: #4a5d3b;
+        --cat-bg: #e5ecdd;
+        --cat-bg-hover: #d4e0c7;
+        --cat-border: #8fa37c;
+        --cat-meta: #36452a;
+      }
+
+      .category-section[data-category="5"] {
+        --cat-accent: #334155;
+        --cat-bg: #e2e8f0;
+        --cat-bg-hover: #cbd5e1;
+        --cat-border: #94a3b8;
+        --cat-meta: #334155;
+      }
+
+      .category-section[data-category="6"] {
+        --cat-accent: #5b21b6;
+        --cat-bg: #ede9fe;
+        --cat-bg-hover: #ddd6fe;
+        --cat-border: #a78bfa;
+        --cat-meta: #4c1d95;
+      }
+
+      .category-section[data-category="7"] {
+        --cat-accent: #115e59;
+        --cat-bg: #ccfbf1;
+        --cat-bg-hover: #99f6e4;
+        --cat-border: #2dd4bf;
+        --cat-meta: #134e4a;
+      }
+
+      .category-section[data-category="8"] {
+        --cat-accent: #9a3412;
+        --cat-bg: #ffedd5;
+        --cat-bg-hover: #fed7aa;
+        --cat-border: #fb923c;
+        --cat-meta: #7c2d12;
+      }
+
+      .category-section[data-category="9"] {
+        --cat-accent: #713f12;
+        --cat-bg: #efe5d1;
+        --cat-bg-hover: #e2d1b0;
+        --cat-border: #b89b6a;
+        --cat-meta: #5c3410;
+      }
+
+      .category-section[data-category="10"] {
+        --cat-accent: #0369a1;
+        --cat-bg: #e0f2fe;
+        --cat-bg-hover: #bae6fd;
+        --cat-border: #38bdf8;
+        --cat-meta: #075985;
+      }
+
+      .category-section[data-category="11"] {
+        --cat-accent: #86198f;
+        --cat-bg: #fae8ff;
+        --cat-bg-hover: #f5d0fe;
+        --cat-border: #d946ef;
+        --cat-meta: #701a75;
+      }
+
+      .category-header {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding-bottom: 2px;
+        margin-bottom: 4px;
+        border-bottom: 2px solid var(--cat-accent);
+      }
+
+      .category-title {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(9px, 0.68vw, 11px);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--cat-accent);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .category-swatch {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background-color: var(--cat-accent);
+        flex-shrink: 0;
+      }
+
+      .category-title-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .category-index {
+        font-family: "IBM Plex Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(9px, 0.66vw, 10.5px);
+        font-weight: 600;
+        color: var(--cat-accent);
+        flex-shrink: 0;
+      }
+
+      .category-count {
+        font-family: "IBM Plex Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(8.5px, 0.62vw, 10px);
+        font-weight: 600;
+        color: var(--cat-meta);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      /* CUADRÍCULA COMPACTA DE INVITADOS */
+      .guest-grid {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .guest-card {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        min-width: 0;
+        text-align: left;
+        font-family: inherit;
+        text-transform: uppercase;
+        background-color: var(--cat-bg);
+        border: 1px solid var(--cat-border);
+        border-radius: var(--radius-sm);
+        padding: 4px 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2px;
+        overflow: hidden;
+        cursor: pointer;
+        color: var(--pending-text);
+        transition:
+          transform 130ms var(--ease),
+          background-color 130ms var(--ease),
+          border-color 130ms var(--ease),
+          box-shadow 130ms var(--ease);
+      }
+
+      .guest-card:hover {
+        background-color: var(--cat-bg-hover);
+        border-color: var(--cat-accent);
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(15, 27, 43, 0.14);
+        z-index: 2;
+      }
+
+      .guest-card:focus-visible {
+        outline: 2px solid var(--navy);
+        outline-offset: 1px;
+        z-index: 3;
+      }
+
+      .guest-card.status-attend {
+        background-color: var(--attend-bg);
+        border-color: var(--attend-border);
+        color: var(--attend-text);
+        box-shadow: var(--attend-glow);
+        z-index: 1;
+      }
+
+      .guest-card.status-attend:hover {
+        background-color: var(--attend-bg-hover);
+        border-color: #056b00;
+        box-shadow: 0 0 14px rgba(57, 255, 20, 0.85);
+        z-index: 2;
+      }
+
+      .guest-card.status-absent {
+        background-color: var(--absent-bg);
+        border-color: var(--absent-border);
+        color: var(--absent-text);
+        box-shadow: var(--absent-glow);
+        z-index: 1;
+      }
+
+      .guest-card.status-absent:hover {
+        background-color: var(--absent-bg-hover);
+        border-color: #7a0018;
+        box-shadow: 0 0 14px rgba(255, 23, 68, 0.8);
+        z-index: 2;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3px;
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      .card-number {
+        font-family: "IBM Plex Mono", monospace;
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(8px, 0.56vw, 9.5px);
+        font-weight: 600;
+        color: var(--cat-meta);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+
+      .guest-card.status-attend .card-number {
+        color: var(--attend-meta);
+      }
+
+      .guest-card.status-absent .card-number {
+        color: var(--absent-meta);
+      }
+
+      .card-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        font-size: clamp(7.5px, 0.52vw, 9px);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: var(--cat-meta);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .guest-card.status-attend .card-status {
+        color: var(--attend-meta);
+      }
+
+      .guest-card.status-absent .card-status {
+        color: var(--absent-meta);
+      }
+
+      .card-status svg {
+        width: 10px;
+        height: 10px;
+        flex-shrink: 0;
+      }
+
+      .card-name {
+        font-size: clamp(8px, 0.62vw, 10.5px);
+        font-weight: 700;
+        line-height: 1.14;
+        letter-spacing: 0.01em;
+        word-break: break-word;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        margin: auto 0;
+      }
+
+      .guest-card.has-companion .card-name {
+        -webkit-line-clamp: 2;
+      }
+
+      .card-companion {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding-top: 2px;
+        border-top: 1px solid rgba(4, 41, 10, 0.3);
+        font-size: clamp(7.5px, 0.52vw, 8.8px);
+        font-weight: 700;
+        color: #04290a;
+        line-height: 1.1;
+        flex-shrink: 0;
+        min-width: 0;
+      }
+
+      .card-companion svg {
+        width: 9px;
+        height: 9px;
+        flex-shrink: 0;
+        color: #04290a;
+      }
+
+      .card-companion-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* MODAL DE CONFIRMACIÓN */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 27, 43, 0.62);
+        backdrop-filter: blur(2px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 100;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms var(--ease);
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-width: 540px;
+        background-color: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        box-shadow: 0 22px 48px rgba(15, 27, 43, 0.28);
+        overflow: hidden;
+        transform: translateY(8px) scale(0.985);
+        transition: transform 170ms var(--ease);
+        max-height: calc(100vh - 32px);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-backdrop.is-open .modal-dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-header {
+        background-color: var(--navy);
+        color: #ffffff;
+        padding: 16px 20px;
+        border-bottom: 2px solid var(--olive-accent);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .modal-header-meta {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        color: #cbd5e1;
+        letter-spacing: 0.08em;
+        margin-bottom: 4px;
+      }
+
+      .modal-guest-name {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+      }
+
+      .modal-close-btn {
+        appearance: none;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-sm);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+      }
+
+      .modal-close-btn:hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      .modal-close-btn:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .modal-body {
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .guest-info-list {
+        margin: 0;
+        padding: 12px 14px;
+        background-color: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        display: grid;
+        gap: 10px;
+      }
+
+      .info-row {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .info-row + .info-row {
+        padding-top: 9px;
+        border-top: 1px solid var(--border);
+      }
+
+      .info-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--olive);
+      }
+
+      .info-value {
+        margin: 0;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--ink);
+        line-height: 1.35;
+      }
+
+      .info-value.mono {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+      }
+
+      .options-fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .options-legend {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--navy);
+        margin-bottom: 8px;
+        padding: 0;
+      }
+
+      .option-btn {
+        appearance: none;
+        width: 100%;
+        min-height: 50px;
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background-color: var(--surface);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        transition:
+          background-color 140ms var(--ease),
+          border-color 140ms var(--ease),
+          color 140ms var(--ease);
+      }
+
+      .option-btn:hover {
+        background-color: #f8fafc;
+        border-color: var(--navy);
+      }
+
+      .option-btn:focus-visible {
+        outline: 2px solid var(--navy);
+        outline-offset: 2px;
+      }
+
+      .option-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .option-indicator {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid #94a3b8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .option-indicator::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: transparent;
+      }
+
+      .option-btn.selected-attend {
+        background-color: var(--attend-bg);
+        border-color: var(--attend-border);
+        color: var(--attend-text);
+        box-shadow: var(--attend-glow);
+      }
+
+      .option-btn.selected-attend .option-indicator {
+        border-color: var(--attend-text);
+      }
+
+      .option-btn.selected-attend .option-indicator::after {
+        background-color: var(--attend-text);
+      }
+
+      .option-btn.selected-absent {
+        background-color: var(--absent-bg);
+        border-color: var(--absent-border);
+        color: var(--absent-text);
+        box-shadow: var(--absent-glow);
+      }
+
+      .option-btn.selected-absent .option-indicator {
+        border-color: #ffffff;
+      }
+
+      .option-btn.selected-absent .option-indicator::after {
+        background-color: #ffffff;
+      }
+
+      .option-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        opacity: 0.85;
+      }
+
+      /* CAMPO DE ACOMPAÑANTE */
+      .companion-field {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        padding: 14px;
+        background-color: #f4f7f2;
+        border: 1px solid #b7c6ad;
+        border-radius: var(--radius-md);
+      }
+
+      .companion-field.is-visible {
+        display: flex;
+      }
+
+      .companion-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        color: var(--olive);
+      }
+
+      .companion-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        font-family: "Public Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--ink);
+        background-color: #ffffff;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+      }
+
+      .companion-input::placeholder {
+        color: #8492a6;
+        font-weight: 400;
+      }
+
+      .companion-input:focus {
+        outline: 2px solid var(--olive);
+        outline-offset: 1px;
+        border-color: var(--olive);
+      }
+
+      .modal-error {
+        display: none;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--absent-text);
+        background-color: var(--absent-bg);
+        border: 1px solid var(--absent-border);
+        border-radius: var(--radius-sm);
+        padding: 9px 12px;
+      }
+
+      .modal-error.is-visible {
+        display: block;
+      }
+
+      .modal-footer {
+        padding: 16px 20px;
+        background-color: #f8fafc;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .action-btn {
+        appearance: none;
+        min-height: 48px;
+        padding: 12px 20px;
+        border-radius: var(--radius-md);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 140ms var(--ease),
+          border-color 140ms var(--ease),
+          color 140ms var(--ease);
+      }
+
+      .action-btn:focus-visible {
+        outline: 2px solid var(--navy);
+        outline-offset: 2px;
+      }
+
+      .btn-cancel {
+        background-color: #ffffff;
+        border: 1px solid var(--border-strong);
+        color: var(--ink);
+      }
+
+      .btn-cancel:hover {
+        background-color: #edf1f5;
+        border-color: #94a3b8;
+      }
+
+      .btn-save {
+        background-color: var(--navy);
+        border: 1px solid var(--navy);
+        color: #ffffff;
+      }
+
+      .btn-save:hover {
+        background-color: var(--olive);
+        border-color: var(--olive);
+      }
+
+      @media (max-width: 1120px) {
+        .legend-group {
+          display: none;
+        }
+      }
+
+      @media (max-width: 960px), (max-height: 540px) {
+        body {
+          height: auto;
+          overflow: auto;
+        }
+
+        .institutional-bar {
+          flex-wrap: wrap;
+          padding: 10px 14px;
+        }
+
+        .bar-sep {
+          display: none;
+        }
+
+        .board-container {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+          padding: 14px;
+        }
+
+        .board-band {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        .guest-grid {
+          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important;
+          grid-template-rows: auto !important;
+          gap: 6px;
+        }
+
+        .guest-card {
+          min-height: 68px;
+          padding: 7px 8px;
+        }
+
+        .card-name {
+          font-size: 11px;
+        }
+
+        .modal-footer {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="institutional-bar">
+      <div class="bar-brand">
+        <h1 class="header-title">ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026</h1>
+      </div>
+
+      <div class="bar-metrics" aria-label="RESUMEN DE ASISTENCIA Y CONTROLES">
+        <div class="counters-group">
+          <div class="counter-item">
+            <span class="counter-label">TOTAL</span>
+            <span class="counter-value" id="count-total">133</span>
+          </div>
+          <div class="counter-item is-pending">
+            <span class="counter-label">PEND.</span>
+            <span class="counter-value" id="count-pending">133</span>
+          </div>
+          <div class="counter-item is-attend">
+            <span class="counter-label">ASISTEN</span>
+            <span class="counter-value" id="count-attend">0</span>
+          </div>
+          <div class="counter-item is-absent">
+            <span class="counter-label">NO ASIST.</span>
+            <span class="counter-value" id="count-absent">0</span>
+          </div>
+        </div>
+
+        <span class="bar-sep" aria-hidden="true"></span>
+
+        <div class="legend-group" aria-label="LEYENDA DE ESTADOS">
+          <span class="legend-item">
+            <span class="legend-swatch pending" aria-hidden="true"></span>
+            PENDIENTE
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch attend" aria-hidden="true"></span>
+            ASISTE
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch absent" aria-hidden="true"></span>
+            NO ASISTE
+          </span>
+        </div>
+
+        <button
+          type="button"
+          class="fullscreen-btn"
+          id="btn-fullscreen"
+          aria-label="ALTERNAR PANTALLA COMPLETA"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5" />
+          </svg>
+          <span id="fullscreen-label">PANTALLA COMPLETA</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="board-container" id="guest-directory"></main>
+
+    <!-- MODAL CENTRAL DE CONFIRMACIÓN DE ASISTENCIA -->
+    <div
+      class="modal-backdrop"
+      id="attendance-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-guest-name"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div class="modal-header-meta" id="modal-guest-meta">INVITADO N° 001</div>
+            <h2 class="modal-guest-name" id="modal-guest-name"></h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="modal-close-x"
+            aria-label="CERRAR VENTANA"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <dl class="guest-info-list">
+            <div class="info-row">
+              <dt class="info-label">CARGO</dt>
+              <dd class="info-value" id="modal-guest-cargo"></dd>
+            </div>
+            <div class="info-row">
+              <dt class="info-label">TELÉFONO CELULAR / CONTACTO</dt>
+              <dd class="info-value mono" id="modal-guest-phone"></dd>
+            </div>
+          </dl>
+
+          <fieldset class="options-fieldset">
+            <legend class="options-legend">CONFIRMACIÓN DE ASISTENCIA</legend>
+
+            <button type="button" class="option-btn" data-option="SOLO" aria-pressed="false">
+              <span class="option-left">
+                <span class="option-indicator" aria-hidden="true"></span>
+                <span>ASISTIRÁ SOLO</span>
+              </span>
+              <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </button>
+
+            <button type="button" class="option-btn" data-option="PAREJA" aria-pressed="false">
+              <span class="option-left">
+                <span class="option-indicator" aria-hidden="true"></span>
+                <span>ASISTIRÁ CON PAREJA</span>
+              </span>
+              <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </button>
+
+            <div class="companion-field" id="companion-field">
+              <label class="companion-label" for="companion-input">NOMBRE DEL ACOMPAÑANTE</label>
+              <input
+                type="text"
+                id="companion-input"
+                class="companion-input"
+                placeholder="INGRESE EL NOMBRE DEL ACOMPAÑANTE"
+                autocomplete="off"
+              />
+            </div>
+
+            <button type="button" class="option-btn" data-option="NO_ASISTE" aria-pressed="false">
+              <span class="option-left">
+                <span class="option-indicator" aria-hidden="true"></span>
+                <span>NO ASISTIRÁ</span>
+              </span>
+              <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M15 9l-6 6M9 9l6 6" />
+              </svg>
+            </button>
+          </fieldset>
+
+          <div class="modal-error" id="modal-error" role="alert">
+            SELECCIONE UNA OPCIÓN DE ASISTENCIA ANTES DE GUARDAR.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="action-btn btn-cancel" id="btn-cancel">CANCELAR</button>
+          <button type="button" class="action-btn btn-save" id="btn-save">GUARDAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FIREBASE SDK V9 COMPAT (CDN) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // =========================================================================
+        // CONFIGURACIÓN DE FIREBASE — PEGA AQUÍ LAS CREDENCIALES DE TU PROYECTO
+        // (FIREBASE CONSOLE > CONFIGURACIÓN DEL PROYECTO > TUS APPS > APP WEB)
+        // =========================================================================
+        const firebaseConfig = {
+         apiKey: "AIzaSyDPkVhrFqw-wUZlUK57Q-c0Eces_yLPpAQ",
+  authDomain: "asistencia-eceme-2026.firebaseapp.com",
+  projectId: "asistencia-eceme-2026",
+  storageBucket: "asistencia-eceme-2026.firebasestorage.app",
+  messagingSenderId: "143695723660",
+  appId: "1:143695723660:web:199b78bab05e9915a08fa9",
+        };
+
+        const FIRESTORE_COLLECTION = "asistencia_eceme_lxxix_2026";
+        const VALID_STATUSES = {
+          PENDIENTE: true,
+          SOLO: true,
+          PAREJA: true,
+          NO_ASISTE: true
+        };
+
+        let db = null;
+        let unsubscribeRealtime = null;
+        let isSaving = false;
+
+        const CATEGORIES = [
+          { id: 1, title: "AUTORIDADES POLÍTICAS", cols: 4 },
+          { id: 2, title: "AGREGADOS MILITARES EN EL ESTADO PLURINACIONAL DE BOLIVIA", cols: 2 },
+          { id: 3, title: "COMANDO EN JEFE DE LAS FF.AA.", cols: 8 },
+          { id: 4, title: "COMANDO GENERAL DEL EJÉRCITO", cols: 4 },
+          { id: 5, title: "ESTADO MAYOR COORDINADOR DEL EJÉRCITO", cols: 4 },
+          { id: 6, title: "ESTADO MAYOR PERSONAL DEL EJÉRCITO", cols: 5 },
+          { id: 7, title: "ESTADO MAYOR ESPECIAL DEL EJÉRCITO", cols: 3 },
+          { id: 8, title: "FACULTAD DE CIENCIAS Y ARTES MILITARES TERRESTRES", cols: 6 },
+          { id: 9, title: "GRANDES UNIDADES DE COMBATE DEL EJÉRCITO", cols: 6 },
+          { id: 10, title: "REPARTICIONES MILITARES Y PP. UU. GUARNICIÓN COCHABAMBA", cols: 14 },
+          { id: 11, title: "INVITADOS ESPECIALES", cols: 13 }
+        ];
+
+        const BOARD_BANDS = [
+          [1, 2, 3],
+          [4, 5, 6, 7],
+          [8, 9],
+          [10],
+          [11]
+        ];
+
+        const RAW_GUESTS = [
+          // 1. AUTORIDADES POLÍTICAS
+          [1, 1, "EXCMO. SR. LIC. RODRIGO PAZ PEREIRA", "PRESIDENTE CONSTITUCIONAL DEL ESTADO PLURINACIONAL DE BOLIVIA Y CAPITÁN GENERAL DE LAS FF.AA.", "DGCOSE"],
+          [2, 1, "SR. ING. ERNESTO JUSTINIANO URENDA", "MINISTRO DE DEFENSA", "DGCOSE"],
+          [3, 1, "SR. GRAL. BRIG. (SP.) WILLY POZO TORRICO", "VICEMINISTRO DE DEFENSA Y COOPERACIÓN AL DESARROLLO INTEGRAL", "DGCOSE"],
+          [4, 1, "SR. LIC. ROBERTO DAGNER RIVERO ZIMMERMANN", "VICEMINISTRO DE DEFENSA CIVIL", "DGCOSE"],
+          [5, 1, "SRA. DIP. XIMENA ARISPE BERNABÉ", "PRESIDENTE DE LA COMISIÓN DE GOBIERNO, DEFENSA Y FUERZAS ARMADAS", "DGCOSE"],
+          [6, 1, "SR. MANFRED ARMANDO ANTONIO REYES VILLA BACIGALUPI", "ALCALDE DEL GOBIERNO AUTÓNOMO MUNICIPAL DE COCHABAMBA", "DGCOSE"],
+          [7, 1, "SR. LIC. EDGAR VEIZAGA MONTAÑO", "DIRECTOR DEPARTAMENTAL DE EDUCACIÓN DE COCHABAMBA", "DGCOSE"],
+
+          // 2. AGREGADOS MILITARES EN EL ESTADO PLURINACIONAL DE BOLIVIA
+          [8, 2, "SR. CNL. EB. CRISTIANO ANDRADE ROCHA", "AGREGADO MILITAR DE LA REPÚBLICA FEDERATIVA DEL BRASIL", "DGCOSE"],
+          [9, 2, "SR. CNL. EA. GABRIEL PABLO ABELLO", "AGREGADO MILITAR DE LA REPÚBLICA ARGENTINA", "DGCOSE"],
+          [10, 2, "SR. CNL. EP. MIRKO RENATO KOLICH BISSO", "AGREGADO MILITAR DE LA REPÚBLICA DEL PERÚ", "DGCOSE"],
+          [11, 2, "SR. CNEL. DCEM. ERICO GUSTAVO MEDINA VERA", "AGREGADO MILITAR DE LA REPÚBLICA DEL PARAGUAY", "DGCOSE"],
+
+          // 3. COMANDO EN JEFE DE LAS FF.AA.
+          [12, 3, "SR. GRAL. EJTO. VÍCTOR HUGO BALDERRAMA QUEZADA", "COMANDANTE EN JEFE DE LAS FF.AA. DEL ESTADO", "DGCOSE"],
+          [13, 3, "SR. GRAL. FZA. AÉ. GONZALO RUIZ CISNEROS", "JEFE DE ESTADO MAYOR GENERAL DE LAS FF.AA. DEL ESTADO", "DGCOSE"],
+          [14, 3, "SR. ALMTE. ALBERTO PÍO LOZA MACHACA", "INSPECTOR GENERAL DE LAS FF.AA. DEL ESTADO", "DGCOSE"],
+          [15, 3, "SR. GRAL. DIV. AÉ. SERGIO FERNANDO LORA ARAOZ", "COMANDANTE GENERAL DE LA FUERZA AÉREA BOLIVIANA", "DGCOSE"],
+          [16, 3, "SR. V. ALMTE. ERNESTO ADALID ALFARO PALMA", "COMANDANTE GENERAL DE LA ARMADA BOLIVIANA", "DGCOSE"],
+          [17, 3, "SR. GRAL. DIV. AÉ. WILLIAM RICARDO FUNES DELGADILLO", "RECTOR DE LA UNIVERSIDAD MILITAR DE LAS FF.AA.", "DGCOSE"],
+          [18, 3, "SR. C. ALMTE. AMÉRICO QUINTEROS CHÁVEZ", "JEFE DEL DEPARTAMENTO I “PERSONAL” – EMG. DE LAS FF.AA.", "DGCOSE"],
+          [19, 3, "SR. C. ALMTE. WILLIAM ORLANDO CAMACHO MARTÍNEZ", "JEFE DEL DEPARTAMENTO II “INTELIGENCIA” – EMG. DE LAS FF.AA.", "DGCOSE"],
+          [20, 3, "SR. GRAL. DIV. MARCO HUMBERTO JALDÍN GALLARDO", "JEFE DEL DEPARTAMENTO III “OPERACIONES” – EMG. DE LAS FF.AA.", "DGCOSE"],
+          [21, 3, "SR. GRAL. BRIG. AÉ. JULIO JORGE CÉSPEDES QUEVEDO", "JEFE DEL DEPARTAMENTO IV “LOGÍSTICA” – EMG. DE LAS FF.AA.", "DGCOSE"],
+          [22, 3, "SR. GRAL. BRIG. AÉ. MARCELO GUSTAVO BEJARANO MARTÍNEZ", "JEFE DEL DEPARTAMENTO V “ACCIÓN CÍVICA Y APOYO AL DESARROLLO” – EMG. DE LAS FF.AA.", "DGCOSE"],
+          [23, 3, "SR. C. ALMTE. CLEMENTE NIVER ARGANDOÑA PEÑALOZA", "JEFE DEL DEPARTAMENTO VI “TRANSFORMACIÓN DE LA FUERZA” – EMG. DE LAS FF.AA.", "DGCOSE"],
+          [24, 3, "SR. GRAL. BRIG. MIGUEL GERMÁN HEREDIA MENDIZÁBAL", "JEFE DEL DEPARTAMENTO VII “CIBERDEFENSA” – EMG. DE LAS FF.AA. Y DIRECTOR NACIONAL DE LA ESCUELA DE ALTOS ESTUDIOS NACIONALES “CNL. EDUARDO AVAROA”", "DGCOSE"],
+          [25, 3, "SR. SOF. MTRE. GABRIEL PARICAGUA CHAMBI", "SUBOFICIAL DE COMANDO DEL COMANDO DE LAS FF.AA. DEL ESTADO", "DGCOSE"],
+          [26, 3, "SR. GRAL. BRIG. MARCO ANTONIO CABERO MARTÍNEZ", "DIRECTOR DE DOCTRINA DEL COMANDO EN JEFE DE LAS FF.AA.", "DGCOSE"],
+
+          // 4. COMANDO GENERAL DEL EJÉRCITO
+          [27, 4, "SR. GRAL. DIV. HÉCTOR ALEJANDRO ALARCÓN ANTEZANA", "COMANDANTE GENERAL DEL EJÉRCITO", "DGCOSE"],
+          [28, 4, "SR. GRAL. BRIG. ROSSMER FRANCISCO GUTIÉRREZ LÓPEZ", "JEFE DE ESTADO MAYOR GENERAL DEL EJÉRCITO", "DGCOSE"],
+          [29, 4, "SR. GRAL. BRIG. JAVIER ERWIN FERNÁNDEZ REVOLLO", "INSPECTOR GENERAL DEL EJÉRCITO", "DGCOSE"],
+          [30, 4, "SR. SOF. MTRE. ELÍAS FLORES LEÓN", "SUBOFICIAL DE COMANDO DEL COMANDO GENERAL DEL EJÉRCITO", "DGCOSE"],
+          [31, 4, "SR. CNL. DAEN. ALFREDO MARIO IRRAZABAL GUZMÁN", "DIRECTOR GENERAL DE COMUNICACIÓN SOCIAL DEL EJÉRCITO", "71539875 - TTE. CANQUI"],
+          [32, 4, "SR. CNL. DAEN. JAIME RODRIGO PAZ SOLDÁN PINTO", "COMANDANTE DEL INSTITUTO GEOGRÁFICO MILITAR", "74919607 - SOF. MAMANI AYDTE"],
+          [33, 4, "SR. GRAL. DIV. JHONNY ANTEZANA CÁCERES", "RECTOR DE LA ESCUELA MILITAR DE INGENIERÍA", "67008750 - SOF. CUTILI AYDTE"],
+          [34, 4, "SR. GRAL. BRIG. MARIO RAÚL SANDOVAL NAVA", "VICERRECTOR DE LA ESCUELA MILITAR DE INGENIERÍA", "77753821 - SRA. MARINA STRIA."],
+
+          // 5. ESTADO MAYOR COORDINADOR DEL EJÉRCITO
+          [35, 5, "SR. GRAL. BRIG. FÉLIX MARCELO VILLARROEL SANJINEZ", "JEFE DEL DEPARTAMENTO I – PERSONAL", "67402480 TCNL. MORALES / 71544744 MY. ESTÉN"],
+          [36, 5, "SR. GRAL. BRIG. JOSÉ ANTONIO CAMACHO ARANCIBIA", "JEFE DEL DEPARTAMENTO II – INTELIGENCIA", "71313199 - CAP. CANAVIRI"],
+          [37, 5, "SR. GRAL. BRIG. VÍCTOR HUGO SORIA GALVARRO CHAVARRÍA", "JEFE DEL DEPARTAMENTO III – OPERACIONES", "67006455 - MY ROCABADO"],
+          [38, 5, "SR. GRAL. BRIG. EDMUNDO GUERY SORIA RODRIGO", "JEFE DEL DEPARTAMENTO IV – LOGÍSTICA", "71298551 - SOF. QUISPE"],
+          [39, 5, "SR. GRAL. BRIG. AIBEN VLADIMIR BALDIVIEZO BALDIVIEZO", "JEFE DEL DEPARTAMENTO V – AC/OC PARTICIPACIÓN EN EL DESARROLLO", "71559590 - MY. MARTINEZ"],
+          [40, 5, "SR. GRAL. BRIG. AMILCAR ÁLVAREZ VACA", "JEFE DEL DEPARTAMENTO VI – TRANSFORMACIÓN DE LA FUERZA", "71526855 - MY. NUÑEZ AYDTE"],
+          [41, 5, "SR. GRAL. BRIG. BORIS EIVER GUTIÉRREZ NAVA", "COMANDANTE DE UNIDADES DEPENDIENTES DEL EJÉRCITO", "73362244 - MY. FERRUFINO"],
+
+          // 6. ESTADO MAYOR PERSONAL DEL EJÉRCITO
+          [42, 6, "SR. MY. DIM. GUIDO MARISCAL TERCEROS", "DIRECTOR GENERAL ADMINISTRATIVO Y FINANCIERO DEL EJÉRCITO", "76525363 - SOF. RUDY QUISPE"],
+          [43, 6, "SR. GRAL. BRIG. ROBERTO MIRANDA ROJAS", "DIRECTOR GENERAL DE INVESTIGACIÓN Y ESTUDIOS ESTRATÉGICOS DEL EJÉRCITO", "77704039 - SRA. MARINA"],
+          [44, 6, "SR. CNL. DAEN. BORIS GONZALO MEDRANO MARTÍNEZ", "DIRECTOR GENERAL DE BIENESTAR Y SEGURIDAD SOCIAL DEL EJÉRCITO", "74365272 - CNL. MEDRANO"],
+          [45, 6, "SR. CNL. DAEN. RUBÉN NICOLÁS VARGAS VILLA", "DIRECTOR GENERAL DE JURÍDICA DEL EJÉRCITO", "67007833 - SOF. LOPEZ"],
+          [46, 6, "SR. CNL. DAEN. ERICK BLANCO RODRÍGUEZ", "DIRECTOR GENERAL DE BIENES Y PATRIMONIO DEL EJÉRCITO", "68214780 - SOF. LÓPEZ AYDTE."],
+          [47, 6, "SR. CNL. COM. SAÚL LEONARDO ZÁRATE SUXO", "DIRECTOR GENERAL DE PSICOLOGÍA DEL EJÉRCITO", "67197115 - CNL. ZARATE"],
+          [48, 6, "SR. TCNL. DAEN. RONNALD DOUGLAS BUSTILLOS SALVATIERRA", "DIRECTOR GENERAL DE INFRAESTRUCTURA DEL EJÉRCITO", "68210499 - SOF. BRITCHER AYDTE."],
+          [49, 6, "SR. CAP. INF. JORGE ÁLVARO CRUZ WILCARANI", "DIRECTOR GENERAL ACC. DE ESTUDIOS ESTRATÉGICOS DEL EJÉRCITO", "77704039 - SRA. MARINA"],
+          [50, 6, "SR. GRAL. BRIG. MIGUEL ÁNGEL CORONADO SANJINÉS", "DIRECTOR GENERAL TERRITORIAL MILITAR", "2610425 SRA. NATALY / 71560326 CAP. QUISPE"],
+
+          // 7. ESTADO MAYOR ESPECIAL DEL EJÉRCITO
+          [51, 7, "SR. GRAL. BRIG. ROBERT NERIO JORDÁN FUNK", "COMANDANTE DE PRODUCCIÓN Y ECOLOGÍA DEL EJÉRCITO", "71542103 - CAP. QUISBERT"],
+          [52, 7, "SR. GRAL. BRIG. EDSON OMAR PEÑARANDA ASTURIZAGA", "COMANDANTE DE INFORMACIÓN Y CIBERESPACIO DEL EJÉRCITO", "72099190 - CAP. ROJAS"],
+          [53, 7, "SR. CNL. DAEN. WILLMAR JOAQUÍN ROJAS AYLLÓN", "COMANDANTE DE ARTILLERÍA DEL EJÉRCITO", "72032839 - SOF. HUAYGUA"],
+          [54, 7, "SR. CNL. DAEN. GONZALO CRUZ CHUQUIMIA RADA", "COMANDANTE DE COMUNICACIONES DEL EJÉRCITO", "67346887 - CAP. RUIZ"],
+          [55, 7, "SR. CNL. DAEN. MARCELO ANGULO ANTEZANA", "COMANDANTE DE AVIACIÓN DEL EJÉRCITO", "71227031 - CAP. BRAÑEZ"],
+          [56, 7, "SR. TCNL. ING. NELSON ALBERTO DAZA GARCÍA", "COMANDANTE ACC. DE INGENIEROS MILITARES DEL EJÉRCITO", "67145546 - TCNL. DAZA"],
+
+          // 8. FACULTAD DE CIENCIAS Y ARTES MILITARES TERRESTRES
+          [57, 8, "SR. GRAL. BRIG. CARMELO EDUARDO ARDAYA FARÍA", "DECANO DE LA FACULTAD DE CIENCIAS Y ARTES MILITARES TERRESTRES", "71420177 - CAP. ACEBEDO"],
+          [58, 8, "SR. CNL. DAEN. WILMAR FERNANDO CLAROS CORIA", "VICEDECANO DE LA FACULTAD DE CIENCIAS Y ARTES MILITARES TERRESTRES", "71420177 - CAP. ACEBEDO"],
+          [59, 8, "SR. CNL. DAEN. JHORS DOUGLAS ALAVE GUZMÁN", "COMANDANTE DE LA ESCUELA DE APLICACIÓN DE ARMAS DEL EJÉRCITO", ""],
+          [60, 8, "SR. CNL. DAEN. JORGE RONALD ZELAYA JEREZ", "COMANDANTE DE LA EMIE.", "68031449 TTE. TITO / 71656693 SOF. COLQUE"],
+          [61, 8, "SR. GRAL. BRIG. ÁLVARO ARMANDO ALARCÓN ANTEZANA", "COMANDANTE DEL COLEGIO MILITAR DEL EJÉRCITO", "63202419 CAP. TORRICO / 68063204 MY. RENGEL"],
+          [62, 8, "SR. CNL. DAEN. MARCO ANTONIO CANDIA PEÑALOZA", "COMANDANTE DE LA ESCUELA MILITAR DE SARGENTOS DEL EJÉRCITO", ""],
+          [63, 8, "SR. CNL. DAEN. DANIEL GONZALO SAAVEDRA BADANI", "COMANDANTE DE LA ESCUELA MILITAR DE MÚSICA DEL EJÉRCITO", "71571606 - SOF. QUISPE AYDTE"],
+          [64, 8, "SR. CNL. DAEN. RONALD FÉLIX ZÁRATE AYLLÓN", "COMANDANTE DE LA ESCUELA MILITAR DE TOPOGRAFÍA DEL EJÉRCITO", "67348954 - CNL. ZÁRATE"],
+          [65, 8, "SR. TCNL. DEM. PAOLO CÉSAR GARCÍA LLANOS", "COMANDANTE DE LA ESCUELA MILITAR DE EQUITACIÓN DEL EJÉRCITO", ""],
+          [66, 8, "SR. CNL. DAEN. RUBÉN DARÍO RUEDA PARDO", "COMANDANTE DE LA ESCUELA DE IDIOMAS DEL EJÉRCITO", "73362905 - MY ARECO"],
+          [67, 8, "SR. TCNL. DEM. SERGIO CRISTOPHER ANTEZANA SARDÓN", "COMANDANTE DEL LICEO MILITAR DEL EJÉRCITO", ""],
+
+          // 9. GRANDES UNIDADES DE COMBATE DEL EJÉRCITO
+          [68, 9, "SR. GRAL. BRIG. OMAR FREDDY PÉREZ MENDIZÁBAL", "COMANDANTE DE LA DIVISIÓN MECANIZADA 1", ""],
+          [69, 9, "SR. CNL. DAEN. RICARDO DAVID ESCALERA RIVERO", "COMANDANTE DE LA PRIMERA DIVISIÓN DEL EJÉRCITO", ""],
+          [70, 9, "SR. GRAL. BRIG. WILLIAM EDGAR REVUELTA ROSALES", "COMANDANTE DE LA SEGUNDA DIVISIÓN DEL EJÉRCITO", ""],
+          [71, 9, "SR. CNL. DAEN. LUIS ALBERTO ARAOZ MARTÍNEZ", "COMANDANTE DE LA TERCERA DIVISIÓN DEL EJÉRCITO", ""],
+          [72, 9, "SR. GRAL. BRIG. JOSÉ GILBER BALDERRAMA SASARI", "COMANDANTE DE LA CUARTA DIVISIÓN DEL EJÉRCITO", ""],
+          [73, 9, "SR. CNL. DAEN. CARLOS JAVIER VALVERDE FERRUFINO", "COMANDANTE DE LA QUINTA DIVISIÓN DEL EJÉRCITO", ""],
+          [74, 9, "SR. GRAL. BRIG. LUIS FERNANDO ORTIZ ANTEZANA", "COMANDANTE DE LA SEXTA DIVISIÓN DEL EJÉRCITO", ""],
+          [75, 9, "SR. GRAL. BRIG. JUAN JAVIER ZEBALLOS CABALLERO", "COMANDANTE DE LA SÉPTIMA DIVISIÓN DEL EJÉRCITO Y CEO “CENTRAL”", ""],
+          [76, 9, "SR. SOF. MTRE. ROBERTO RAFAEL CHÁVEZ SEMPÉRTEGUI", "SUBOFICIAL DE COMANDO DE LA SÉPTIMA DIVISIÓN DEL EJÉRCITO", ""],
+          [77, 9, "SR. GRAL. BRIG. RIDER BISMARK CALZADILLA GUTIÉRREZ", "COMANDANTE DE LA OCTAVA DIVISIÓN DEL EJÉRCITO", ""],
+          [78, 9, "SR. GRAL. BRIG. FRANZ LUCIO ANDRADE LOZA", "COMANDANTE DE LA NOVENA DIVISIÓN DEL EJÉRCITO", ""],
+          [79, 9, "SR. CNL. DAEN. HENRY GERMÁN SANDOVAL LÓPEZ", "COMANDANTE DE LA DÉCIMA DIVISIÓN DEL EJÉRCITO", ""],
+
+          // 10. REPARTICIONES MILITARES Y PP. UU. GUARNICIÓN COCHABAMBA
+          [80, 10, "SR. CNL. DAEN. GERSON RENÉ BRITO PÉREZ", "JEFE DE ESTADO MAYOR DE LA SÉPTIMA DIVISIÓN DEL EJÉRCITO", ""],
+          [81, 10, "SR. CNL. DAEN. DANY TORRICO MONTAÑO", "INSPECTOR DE LA SÉPTIMA DIVISIÓN DEL EJÉRCITO", ""],
+          [82, 10, "SR. TCNL. DEM. MIGUEL EDUARDO SANTIESTEBAN STROEBEL", "COMANDANTE DEL RIAEROTRANS-18 “VICTORIA”", ""],
+          [83, 10, "SR. TCNL. DEM. MARCO ANTONIO PARDO GANDARILLAS", "COMANDANTE DEL RAA-7 “TUMUSLA”", ""],
+          [84, 10, "SR. TCNL. DEM. ARIEL ESCOBAR MOLINA", "COMANDANTE DEL BAT. ING. V “TCNL. OVANDO”", ""],
+          [85, 10, "SR. TCNL. DEM. OLIVER DAIVIS CRESPO CARVAJAL", "COMANDANTE DEL RI-2 “MCAL. SUCRE”", ""],
+          [86, 10, "SR. TCNL. DEM. CRISTIAN REVOLLO BECERRA", "COMANDANTE DEL RI-26 “AZURDUY”", ""],
+          [87, 10, "SR. TCNL. DEM. STEVENS ABNER FARFÁN TAPIA", "COMANDANTE DEL RPM-3 “MCAL. E. ARZE”", ""],
+          [88, 10, "SR. CNL. DAEN. JHONNY HUMBERTO CAMACHO FORO", "DIRECTOR DE GRADO DE LA UNIDAD ACADÉMICA COCHABAMBA – EMI", ""],
+          [89, 10, "SR. CNL. DAEN. JIMMY WILDERH VELARDE CAMACHO", "COMANDANTE DEL DISTRITO GEOGRÁFICO MILITAR", ""],
+          [90, 10, "SR. CNL. DAEN. FÉLIX EDUARDO HERRERA TORREZ", "COMANDANTE DE LA REGIÓN MILITAR N° 7", ""],
+          [91, 10, "SR. TCNL. DEM. FRANZ JHOVANNY PARRADO CLAROS", "COMANDANTE DEL GCAE-I “GRAL. APÓSTOL SANTIAGO”", ""],
+          [92, 10, "SR. TCNL. DEM. MARCELO AVALOS ORTUÑO", "COMANDANTE DE LA ETOME.", ""],
+          [93, 10, "SR. TCNL. DIM. DAVID TERRAZAS CHÁVEZ", "COMANDANTE DEL BPE. “TTE. VÍCTOR EDUARDO”", ""],
+          [94, 10, "SR. TCNL. DIM. JESÚS CALDERÓN BOTELLO", "COMANDANTE DEL BPE. I “DR. MARTÍN CÁRDENAS”", ""],
+          [95, 10, "SR. TCNL. DEM. RAÚL VILLANUEVA JAITA", "COMANDANTE DEL BAT. TRANS-III “SOF. RAÚL CORNEJO”", ""],
+          [96, 10, "SR. CNL. DAEN. JOSÉ LUIS TABOADA BARRIENTOS", "COMANDANTE DE LA SEGUNDA BRIGADA AÉREA", ""],
+          [97, 10, "SR. CNL. DAEN. RONALD MARCELO FUNES DELGADILLO", "COMANDANTE DEL POLITÉCNICO AERONÁUTICO", ""],
+          [98, 10, "SR. CAP. NAV. DAEN. FRANKIE SILVER VILLEGAS SANDOVAL", "DIRECTOR DE LA ESCUELA DE ALTOS ESTUDIOS NACIONALES – COCHABAMBA", ""],
+          [99, 10, "SR. CAP. NAV. DAEN. VÍCTOR HUGO VEGA GARECA", "COMANDANTE DEL ÁREA NAVAL N° 1 COCHABAMBA", ""],
+          [100, 10, "SR. CAP. NAV. DAEN. FRANCO JAIME PARDO CASSAB", "DIRECTOR DE LA ESCUELA NAVAL MILITAR “EDUARDO AVAROA HIDALGO”", ""],
+          [101, 10, "SR. CNL. DAEN. JULIO CÉSAR ALCÓN GUARACHI", "COMANDANTE DE LA ESCUELA DE COMANDO Y ESTADO MAYOR AÉREO", ""],
+          [102, 10, "SR. GRAL. BRIG. EDUARDO GONZALO NOGALES GRAGEDA", "COMANDANTE DEL CEO “CENTRAL”", ""],
+          [103, 10, "SR. GRAL. BRIG. MIGUEL GERMÁN HEREDIA MENDIZABAL", "DIRECTOR NACIONAL DE LA ESCUELA DE ALTOS ESTUDIOS NACIONALES", "71860365 - CAP. JIMENEZ"],
+          [104, 10, "SR. CNL. DAEN. ÁNGEL FEDERICO PABÓN GUTIÉRREZ", "SUBDIRECTOR NACIONAL DE LA ACADEMIA DE HISTORIA MILITAR", ""],
+          [105, 10, "SR. CNL. DAEN. JUAN CARLOS BETANCOUR RIVERO", "SEGUNDO COMANDANTE DEL CEO “CENTRAL”", ""],
+          [106, 10, "SR. CNL. DAEN. JERÓNIMO WILFREDO JORDÁN PANOZO", "JEFE DE ESTUDIOS DE LA ESCUELA DE APLICACIÓN DE ARMAS DEL EJÉRCITO", ""],
+          [107, 10, "SR. CNL. DAEN. BORIS JUAN VÉLEZ OLAGUIBEL", "COMANDANTE DE LA ESCUELA DE PERFECCIONAMIENTO TÉCNICO AERONÁUTICO", ""],
+
+          // 11. INVITADOS ESPECIALES
+          [108, 11, "SR. GRAL. BRIG. JUAN JOSÉ GARCÍA PAZ", "GERENTE GENERAL DE LA CORPORACIÓN DEL SEGURO SOCIAL MILITAR", "68210605 - SOF. PACHECO"],
+          [109, 11, "SR. GRAL. BRIG. MOISÉS JOSÉ SHIRIQUI RAPP", "JEFE DE LA CASA MILITAR DE SU EXCELENCIA", "DGCOSE"],
+          [110, 11, "SR. CNL. DAEN. (RA.) JOSÉ MAURICE CASTRO PAUTRAT", "VICEMINISTRO DE LUCHA CONTRA EL CONTRABANDO", "DGCOSE"],
+          [111, 11, "SR. GRAL. EJTO. (SP.) FERNANDO ARAMAYO MERCADO", "PRESIDENTE DE LA UNIÓN DEL CUERPO DE GENERALES Y ALMIRANTES FILIAL COCHABAMBA", ""],
+          [112, 11, "SR. GRAL. BRIG. (SP.) ERICK FERRUFINO MENECES", "PRESIDENTE DE LA UNIÓN DEL CUERPO DE GENERALES Y ALMIRANTES DEL SERVICIO PASIVO DE LAS FF.AA.", ""],
+          [113, 11, "SR. CORONEL MSC. CAD. HENRY RAMIRO ONTIVEROS GAMBARTE", "COMANDANTE DEPARTAMENTAL DE LA POLICÍA DE COCHABAMBA", ""],
+          [114, 11, "SR. CNL. DAEN. DANNY OSVALDO CUADROS ROJAS", "JEFE DE ESTADO MAYOR DE LA OCTAVA DIVISIÓN DEL EJÉRCITO", ""],
+          [115, 11, "SR. CNL. DAEN. EDSON YURI SEJAS CRESPO", "INSPECTOR DIVISIONARIO DE LA OCTAVA DIVISIÓN DEL EJÉRCITO", ""],
+          [116, 11, "SR. CNL. DAEN. ÁLVARO RENÉ VARGAS RODRÍGUEZ", "DIRECTOR GENERAL DE ZONAS FRONTERIZAS DEL MINISTERIO DE DEFENSA", "DGCOSE"],
+          [117, 11, "SR. CNL. DAEN. (SP.) JUAN CARLOS SOLIZ TORRICO", "PRESIDENTE DE LA UNIÓN DE MILITARES DEL SERVICIO PASIVO FILIAL COCHABAMBA", ""],
+          [118, 11, "SR. MY. INT. OEMA. RICARDO DO SANTOS SALES", "PROFESOR INVITADO DE LA REPÚBLICA FEDERATIVA DEL BRASIL", ""],
+          [119, 11, "SR. TTE. CRL. OEM. MICHEL JOSEPH LATORRE SOSAYA", "PROFESOR INVITADO DE LA REPÚBLICA DEL PERÚ", ""],
+          [120, 11, "SR. TC. OEM. CRISTIAN JAVIER SILVA", "PROFESOR INVITADO DE LA REPÚBLICA ARGENTINA", ""],
+          [121, 11, "SR. GRAL. BRIG. (SP.) JOSÉ SOLIZ GEMIO", "", ""],
+          [122, 11, "SR. GRAL. BRIG. (SP.) RAÚL RUBÍN DE CELIS VATTUONE", "VICEPRESIDENTE NACIONAL DEL CUERPO DE GENERALES Y ALMIRANTES DEL SERVICIO PASIVO", ""],
+          [123, 11, "SR. CNL. DAEN. (SP.) PACÍFICO ZÚÑIGA", "", ""],
+          [124, 11, "SR. CNL. DAEN. GIOVANNI BARRERA TEJERINA", "JEFE SECCIÓN DESTINOS DEL DPTO. I – PERS", "71544744 - MY. ESTÉN"],
+          [125, 11, "SR. GRAL. (SP) WALTER PANOZO CASTEL", "", ""],
+          [126, 11, "SR. GRAL. (SP) ENRIQUE ALBÁN SEJAS", "", ""],
+          [127, 11, "SR. GRAL. (SP) LUIS ALBERTO PACHECO MONTAÑO", "", ""],
+          [128, 11, "SRA. GRAL. (SP) GINA ERICKA FÁTIMA REQUE TERÁN GUMUCIO", "", ""],
+          [129, 11, "SR. GRAL. (SP) RAÚL RUBÍN DE CELIS BATUANE", "VICEPRESIDENTE DE LA UNIÓN DEL CUERPO DE GENERALES Y ALMIRANTES DEL SERVICIO PASIVO DE LAS FF.AA.", ""],
+          [130, 11, "SR. GRAL. (SP) JUAN CAROS MASSI GUZMÁN", "VICEPRESIDENTE DE LA UNIÓN DEL CUERPO DE GENERALES Y ALMIRANTES FILIAL COCHABAMBA", ""],
+          [131, 11, "SR. ALMTE. (SP) JOSÉ LUIS CABAS VILLEGAS", "VICEPRESIDENTE DE LA UNIÓN DE MILITARES DEL SERVICIO PASIVO FILIAL COCHABAMBA", ""],
+          [132, 11, "SR. CNL. DAEN. JOSÉ LUIS MIRANDA HERRERA", "AGENTE MACROREGIONAL COCHABAMBA", ""],
+          [133, 11, "SR. GRAL. JOSÉ LUIS SUAREZ LANDIVAR", "SECRETARIO DE HACIENDAS", ""]
+        ];
+
+        // ESTADO TEMPORAL EN MEMORIA
+        const guests = RAW_GUESTS.map(function (item) {
+          return {
+            id: item[0],
+            categoryId: item[1],
+            name: item[2],
+            cargo: item[3],
+            phone: item[4],
+            status: "PENDIENTE", // "PENDIENTE" | "SOLO" | "PAREJA" | "NO_ASISTE"
+            companion: ""
+          };
+        });
+
+        const guestsById = {};
+        guests.forEach(function (g) {
+          guestsById[g.id] = g;
+        });
+
+        const categoriesById = {};
+        CATEGORIES.forEach(function (c) {
+          categoriesById[c.id] = c;
+        });
+
+        // REFERENCIAS DEL DOM
+        const directoryEl = document.getElementById("guest-directory");
+        const countTotalEl = document.getElementById("count-total");
+        const countPendingEl = document.getElementById("count-pending");
+        const countAttendEl = document.getElementById("count-attend");
+        const countAbsentEl = document.getElementById("count-absent");
+
+        const modalBackdrop = document.getElementById("attendance-modal");
+        const modalMetaEl = document.getElementById("modal-guest-meta");
+        const modalNameEl = document.getElementById("modal-guest-name");
+        const modalCargoEl = document.getElementById("modal-guest-cargo");
+        const modalPhoneEl = document.getElementById("modal-guest-phone");
+        const modalCloseX = document.getElementById("modal-close-x");
+        const companionField = document.getElementById("companion-field");
+        const companionInput = document.getElementById("companion-input");
+        const modalError = document.getElementById("modal-error");
+        const btnCancel = document.getElementById("btn-cancel");
+        const btnSave = document.getElementById("btn-save");
+        const optionButtons = Array.prototype.slice.call(
+          document.querySelectorAll(".option-btn[data-option]")
+        );
+
+        let activeGuestId = null;
+        let tempSelection = null;
+        let lastFocusedCard = null;
+
+        function padNumber(num, size) {
+          let str = String(num);
+          while (str.length < size) {
+            str = "0" + str;
+          }
+          return str;
+        }
+
+        function createSvgIcon(type) {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "currentColor");
+          svg.setAttribute("stroke-width", "2.2");
+          svg.setAttribute("stroke-linecap", "round");
+          svg.setAttribute("stroke-linejoin", "round");
+          svg.setAttribute("aria-hidden", "true");
+
+          if (type === "check") {
+            const path = document.createElementNS(ns, "path");
+            path.setAttribute("d", "M20 6L9 17l-5-5");
+            svg.appendChild(path);
+          } else if (type === "couple") {
+            const p1 = document.createElementNS(ns, "path");
+            p1.setAttribute("d", "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2");
+            const c1 = document.createElementNS(ns, "circle");
+            c1.setAttribute("cx", "9");
+            c1.setAttribute("cy", "7");
+            c1.setAttribute("r", "4");
+            const p2 = document.createElementNS(ns, "path");
+            p2.setAttribute("d", "M22 21v-2a4 4 0 0 0-3-3.87");
+            const p3 = document.createElementNS(ns, "path");
+            p3.setAttribute("d", "M16 3.13a4 4 0 0 1 0 7.75");
+            svg.appendChild(p1);
+            svg.appendChild(c1);
+            svg.appendChild(p2);
+            svg.appendChild(p3);
+          } else if (type === "absent") {
+            const p1 = document.createElementNS(ns, "path");
+            p1.setAttribute("d", "M18 6L6 18M6 6l12 12");
+            svg.appendChild(p1);
+          }
+
+          return svg;
+        }
+
+        const btnFullscreen = document.getElementById("btn-fullscreen");
+        const fullscreenLabel = document.getElementById("fullscreen-label");
+
+        function updateFullscreenLabel() {
+          if (!fullscreenLabel) return;
+          fullscreenLabel.textContent = document.fullscreenElement
+            ? "SALIR PANTALLA"
+            : "PANTALLA COMPLETA";
+        }
+
+        if (btnFullscreen) {
+          btnFullscreen.addEventListener("click", function () {
+            try {
+              if (!document.fullscreenElement) {
+                if (document.documentElement.requestFullscreen) {
+                  document.documentElement.requestFullscreen().catch(function () {});
+                }
+              } else if (document.exitFullscreen) {
+                document.exitFullscreen().catch(function () {});
+              }
+            } catch (_) {
+              // IGNORAR SI EL CONTENEDOR RESTRINGE FULLSCREEN
+            }
+          });
+          document.addEventListener("fullscreenchange", updateFullscreenLabel);
+        }
+
+        function populateGuestCard(cardEl, guest) {
+          cardEl.className = "guest-card";
+          if (guest.status === "SOLO" || guest.status === "PAREJA") {
+            cardEl.classList.add("status-attend");
+          } else if (guest.status === "NO_ASISTE") {
+            cardEl.classList.add("status-absent");
+          }
+
+          if (guest.status === "PAREJA") {
+            cardEl.classList.add("has-companion");
+          }
+
+          let tooltip = "N° " + padNumber(guest.id, 3) + " — " + guest.name;
+          if (guest.status === "PAREJA") {
+            tooltip += guest.companion
+              ? " (CON PAREJA: " + guest.companion + ")"
+              : " (ASISTE CON PAREJA)";
+          } else if (guest.status === "SOLO") {
+            tooltip += " (ASISTIRÁ SOLO)";
+          } else if (guest.status === "NO_ASISTE") {
+            tooltip += " (NO ASISTIRÁ)";
+          } else {
+            tooltip += " (PENDIENTE)";
+          }
+          cardEl.title = tooltip;
+
+          while (cardEl.firstChild) {
+            cardEl.removeChild(cardEl.firstChild);
+          }
+
+          const topRow = document.createElement("div");
+          topRow.className = "card-top";
+
+          const numberEl = document.createElement("span");
+          numberEl.className = "card-number";
+          numberEl.textContent = padNumber(guest.id, 3);
+
+          const statusEl = document.createElement("span");
+          statusEl.className = "card-status";
+
+          if (guest.status === "PENDIENTE") {
+            statusEl.textContent = "PEND.";
+          } else if (guest.status === "SOLO") {
+            statusEl.appendChild(createSvgIcon("check"));
+            const txt = document.createElement("span");
+            txt.textContent = "SOLO";
+            statusEl.appendChild(txt);
+          } else if (guest.status === "PAREJA") {
+            statusEl.appendChild(createSvgIcon("couple"));
+            const txt = document.createElement("span");
+            txt.textContent = "PAREJA";
+            statusEl.appendChild(txt);
+          } else if (guest.status === "NO_ASISTE") {
+            statusEl.appendChild(createSvgIcon("absent"));
+            const txt = document.createElement("span");
+            txt.textContent = "NO";
+            statusEl.appendChild(txt);
+          }
+
+          topRow.appendChild(numberEl);
+          topRow.appendChild(statusEl);
+          cardEl.appendChild(topRow);
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "card-name";
+          nameEl.textContent = guest.name;
+          cardEl.appendChild(nameEl);
+
+          if (guest.status === "PAREJA") {
+            const compEl = document.createElement("div");
+            compEl.className = "card-companion";
+            compEl.appendChild(createSvgIcon("couple"));
+
+            const compText = document.createElement("span");
+            compText.className = "card-companion-text";
+            compText.textContent = guest.companion
+              ? guest.companion
+              : "CON PAREJA";
+            compEl.appendChild(compText);
+            cardEl.appendChild(compEl);
+          }
+        }
+
+        function updateCounters() {
+          let pending = 0;
+          let attend = 0;
+          let absent = 0;
+
+          guests.forEach(function (g) {
+            if (g.status === "PENDIENTE") {
+              pending += 1;
+            } else if (g.status === "SOLO" || g.status === "PAREJA") {
+              attend += 1;
+            } else if (g.status === "NO_ASISTE") {
+              absent += 1;
+            }
+          });
+
+          countTotalEl.textContent = String(guests.length);
+          countPendingEl.textContent = String(pending);
+          countAttendEl.textContent = String(attend);
+          countAbsentEl.textContent = String(absent);
+        }
+
+        function renderDirectory() {
+          const fragment = document.createDocumentFragment();
+
+          BOARD_BANDS.forEach(function (bandCategoryIds) {
+            const band = document.createElement("div");
+            band.className = "board-band";
+
+            const colWeights = bandCategoryIds.map(function (catId) {
+              return categoriesById[catId].cols + "fr";
+            });
+            band.style.gridTemplateColumns = colWeights.join(" ");
+
+            bandCategoryIds.forEach(function (catId) {
+              const category = categoriesById[catId];
+              const categoryGuests = guests.filter(function (g) {
+                return g.categoryId === category.id;
+              });
+
+              const section = document.createElement("section");
+              section.className = "category-section";
+              section.dataset.category = String(category.id);
+
+              const header = document.createElement("div");
+              header.className = "category-header";
+              header.title = padNumber(category.id, 2) + ". " + category.title;
+
+              const title = document.createElement("h2");
+              title.className = "category-title";
+
+              const swatchSpan = document.createElement("span");
+              swatchSpan.className = "category-swatch";
+              swatchSpan.setAttribute("aria-hidden", "true");
+
+              const indexSpan = document.createElement("span");
+              indexSpan.className = "category-index";
+              indexSpan.textContent = padNumber(category.id, 2) + ".";
+
+              const textSpan = document.createElement("span");
+              textSpan.className = "category-title-text";
+              textSpan.textContent = category.title;
+
+              title.appendChild(swatchSpan);
+              title.appendChild(indexSpan);
+              title.appendChild(textSpan);
+
+              const countSpan = document.createElement("span");
+              countSpan.className = "category-count";
+              countSpan.textContent = "(" + categoryGuests.length + ")";
+
+              header.appendChild(title);
+              header.appendChild(countSpan);
+              section.appendChild(header);
+
+              const grid = document.createElement("div");
+              grid.className = "guest-grid";
+              grid.style.setProperty("--cols", String(category.cols));
+
+              categoryGuests.forEach(function (guest) {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.dataset.guestId = String(guest.id);
+                populateGuestCard(card, guest);
+                card.addEventListener("click", function () {
+                  openModal(guest.id, card);
+                });
+                grid.appendChild(card);
+              });
+
+              section.appendChild(grid);
+              band.appendChild(section);
+            });
+
+            fragment.appendChild(band);
+          });
+
+          directoryEl.appendChild(fragment);
+          updateCounters();
+        }
+
+        function setModalSelection(optionValue, shouldFocusInput) {
+          tempSelection = optionValue;
+          modalError.classList.remove("is-visible");
+
+          optionButtons.forEach(function (btn) {
+            const val = btn.dataset.option;
+            const isSelected = val === optionValue;
+            btn.classList.remove("selected-attend", "selected-absent");
+            btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+            if (isSelected) {
+              if (val === "NO_ASISTE") {
+                btn.classList.add("selected-absent");
+              } else {
+                btn.classList.add("selected-attend");
+              }
+            }
+          });
+
+          if (optionValue === "PAREJA") {
+            companionField.classList.add("is-visible");
+            if (shouldFocusInput) {
+              setTimeout(function () {
+                companionInput.focus();
+              }, 30);
+            }
+          } else {
+            companionField.classList.remove("is-visible");
+          }
+        }
+
+        function openModal(guestId, triggerEl) {
+          const guest = guestsById[guestId];
+          if (!guest) return;
+
+          activeGuestId = guestId;
+          lastFocusedCard = triggerEl || null;
+
+          const category = categoriesById[guest.categoryId];
+          modalMetaEl.textContent =
+            "INVITADO N° " +
+            padNumber(guest.id, 3) +
+            " · " +
+            (category ? category.title : "");
+          modalNameEl.textContent = guest.name;
+          modalCargoEl.textContent = guest.cargo || "NO ESPECIFICADO";
+          modalPhoneEl.textContent = guest.phone || "SIN REGISTRO";
+          companionInput.value = guest.companion || "";
+
+          if (guest.status === "PENDIENTE") {
+            setModalSelection(null, false);
+          } else {
+            setModalSelection(guest.status, false);
+          }
+
+          modalBackdrop.classList.add("is-open");
+          modalBackdrop.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+          modalCloseX.focus();
+        }
+
+        function closeModal() {
+          modalBackdrop.classList.remove("is-open");
+          modalBackdrop.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
+          modalError.classList.remove("is-visible");
+          activeGuestId = null;
+          tempSelection = null;
+
+          if (lastFocusedCard) {
+            lastFocusedCard.focus();
+            lastFocusedCard = null;
+          }
+        }
+
+        function showModalError(message) {
+          modalError.textContent = message;
+          modalError.classList.add("is-visible");
+        }
+
+        function applyGuestState(guest, status, companion) {
+          const changed =
+            guest.status !== status || guest.companion !== companion;
+
+          guest.status = status;
+          guest.companion = status === "PAREJA" ? companion : "";
+
+          if (changed) {
+            const cardEl = directoryEl.querySelector(
+              '.guest-card[data-guest-id="' + guest.id + '"]'
+            );
+            if (cardEl) {
+              populateGuestCard(cardEl, guest);
+            }
+          }
+
+          return changed;
+        }
+
+        function isFirebaseConfigured(config) {
+          if (!config || !config.apiKey || !config.projectId) return false;
+          const apiKey = String(config.apiKey).trim();
+          const projectId = String(config.projectId).trim();
+          if (!apiKey || !projectId) return false;
+          if (apiKey.indexOf("TU_") === 0 || projectId.indexOf("TU_") === 0) {
+            return false;
+          }
+          return true;
+        }
+
+        function initFirebaseSync() {
+          if (typeof firebase === "undefined" || !firebase.firestore) {
+            console.warn(
+              "Firebase SDK no disponible. Operando en modo local temporal."
+            );
+            return;
+          }
+
+          if (!isFirebaseConfigured(firebaseConfig)) {
+            console.info(
+              "Firebase pendiente de configuración: pega tus credenciales reales en firebaseConfig para activar la sincronización en tiempo real."
+            );
+            return;
+          }
+
+          try {
+            const app = firebase.apps.length
+              ? firebase.app()
+              : firebase.initializeApp(firebaseConfig);
+            db = app.firestore();
+
+            // ESCUCHA EN TIEMPO REAL DE TODOS LOS CAMBIOS EN FIRESTORE
+            unsubscribeRealtime = db
+              .collection(FIRESTORE_COLLECTION)
+              .onSnapshot(
+                function (snapshot) {
+                  const remoteRecords = {};
+
+                  snapshot.forEach(function (doc) {
+                    const data = doc.data() || {};
+                    const parsedId = Number(
+                      data.id !== undefined ? data.id : doc.id
+                    );
+                    if (!Number.isInteger(parsedId) || !guestsById[parsedId]) {
+                      return;
+                    }
+
+                    const rawStatus =
+                      typeof data.status === "string"
+                        ? data.status.trim().toUpperCase()
+                        : "PENDIENTE";
+                    const safeStatus = VALID_STATUSES[rawStatus]
+                      ? rawStatus
+                      : "PENDIENTE";
+                    const safeCompanion =
+                      safeStatus === "PAREJA" &&
+                      typeof data.companion === "string"
+                        ? data.companion.trim().toUpperCase().slice(0, 120)
+                        : "";
+
+                    remoteRecords[parsedId] = {
+                      status: safeStatus,
+                      companion: safeCompanion
+                    };
+                  });
+
+                  let anyChanged = false;
+                  guests.forEach(function (guest) {
+                    const remote = remoteRecords[guest.id];
+                    const nextStatus = remote ? remote.status : "PENDIENTE";
+                    const nextCompanion = remote ? remote.companion : "";
+                    if (applyGuestState(guest, nextStatus, nextCompanion)) {
+                      anyChanged = true;
+                    }
+                  });
+
+                  if (anyChanged) {
+                    updateCounters();
+                  }
+                },
+                function (error) {
+                  console.error(
+                    "Error en la sincronización en tiempo real con Firestore:",
+                    error
+                  );
+                }
+              );
+          } catch (error) {
+            console.error("Error al inicializar Firebase:", error);
+            db = null;
+          }
+        }
+
+        function saveAttendance() {
+          if (activeGuestId === null || isSaving) return;
+
+          if (!tempSelection) {
+            showModalError(
+              "SELECCIONE UNA OPCIÓN DE ASISTENCIA ANTES DE GUARDAR."
+            );
+            return;
+          }
+
+          const guest = guestsById[activeGuestId];
+          if (!guest) return;
+
+          const nextStatus = VALID_STATUSES[tempSelection]
+            ? tempSelection
+            : "PENDIENTE";
+          const nextCompanion =
+            nextStatus === "PAREJA"
+              ? companionInput.value.trim().toUpperCase().slice(0, 120)
+              : "";
+
+          if (!db) {
+            applyGuestState(guest, nextStatus, nextCompanion);
+            updateCounters();
+            closeModal();
+            return;
+          }
+
+          isSaving = true;
+          btnSave.disabled = true;
+          btnSave.textContent = "GUARDANDO...";
+          modalError.classList.remove("is-visible");
+
+          db.collection(FIRESTORE_COLLECTION)
+            .doc(String(guest.id))
+            .set(
+              {
+                id: guest.id,
+                nombre: guest.name,
+                categoriaId: guest.categoryId,
+                status: nextStatus,
+                companion: nextCompanion,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              },
+              { merge: true }
+            )
+            .then(function () {
+              applyGuestState(guest, nextStatus, nextCompanion);
+              updateCounters();
+              closeModal();
+            })
+            .catch(function (error) {
+              console.error("Error al guardar en Firestore:", error);
+              showModalError(
+                "ERROR AL GUARDAR EN FIREBASE. VERIFIQUE CONEXIÓN O REGLAS DE FIRESTORE."
+              );
+            })
+            .finally(function () {
+              isSaving = false;
+              btnSave.disabled = false;
+              btnSave.textContent = "GUARDAR";
+            });
+        }
+
+        // EVENTOS DEL MODAL
+        optionButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setModalSelection(btn.dataset.option, true);
+          });
+        });
+
+        companionInput.addEventListener("input", function () {
+          const start = companionInput.selectionStart;
+          const end = companionInput.selectionEnd;
+          companionInput.value = companionInput.value.toUpperCase();
+          if (typeof start === "number" && typeof end === "number") {
+            companionInput.setSelectionRange(start, end);
+          }
+        });
+
+        companionInput.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            saveAttendance();
+          }
+        });
+
+        btnSave.addEventListener("click", saveAttendance);
+        btnCancel.addEventListener("click", closeModal);
+        modalCloseX.addEventListener("click", closeModal);
+
+        modalBackdrop.addEventListener("click", function (event) {
+          if (event.target === modalBackdrop) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && activeGuestId !== null) {
+            closeModal();
+          }
+        });
+
+        window.addEventListener("beforeunload", function () {
+          if (typeof unsubscribeRealtime === "function") {
+            unsubscribeRealtime();
+          }
+        });
+
+        // INICIALIZACIÓN
+        renderDirectory();
+        initFirebaseSync();
+      })();
+    </script>
+  </body>
+</html>
