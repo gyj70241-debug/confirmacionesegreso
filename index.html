@@ -1846,6 +1846,16 @@
           return true;
         }
 
+        let firestoreDisabledError = "";
+
+        function isFirestoreDisabledError(error) {
+          const msg = error && error.message ? String(error.message) : "";
+          return (
+            msg.indexOf("has not been used") !== -1 ||
+            msg.indexOf("is disabled") !== -1
+          );
+        }
+
         function initFirebaseSync() {
           if (typeof firebase === "undefined" || !firebase.firestore) {
             console.warn(
@@ -1866,12 +1876,21 @@
               ? firebase.app()
               : firebase.initializeApp(firebaseConfig);
             db = app.firestore();
+            try {
+              db.settings({
+                experimentalAutoDetectLongPolling: true,
+                merge: true
+              });
+            } catch (_) {
+              // IGNORAR SI LA INSTANCIA YA FUE CONFIGURADA
+            }
 
             // ESCUCHA EN TIEMPO REAL DE TODOS LOS CAMBIOS EN FIRESTORE
             unsubscribeRealtime = db
               .collection(FIRESTORE_COLLECTION)
               .onSnapshot(
                 function (snapshot) {
+                  firestoreDisabledError = "";
                   const remoteRecords = {};
 
                   snapshot.forEach(function (doc) {
@@ -1917,6 +1936,12 @@
                   }
                 },
                 function (error) {
+                  if (isFirestoreDisabledError(error)) {
+                    firestoreDisabledError =
+                      "HABILITE CLOUD FIRESTORE EN FIREBASE CONSOLE (PROYECTO " +
+                      String(firebaseConfig.projectId || "").toUpperCase() +
+                      ") Y RECARGUE LA PÁGINA.";
+                  }
                   console.error(
                     "Error en la sincronización en tiempo real con Firestore:",
                     error
@@ -1957,10 +1982,27 @@
             return;
           }
 
+          if (firestoreDisabledError) {
+            showModalError(firestoreDisabledError);
+            return;
+          }
+
           isSaving = true;
           btnSave.disabled = true;
           btnSave.textContent = "GUARDANDO...";
           modalError.classList.remove("is-visible");
+
+          let settled = false;
+          const timeoutId = setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            isSaving = false;
+            btnSave.disabled = false;
+            btnSave.textContent = "GUARDAR";
+            showModalError(
+              "NO SE PUDO CONECTAR CON CLOUD FIRESTORE. VERIFIQUE QUE LA BASE DE DATOS ESTÉ CREADA Y HABILITADA EN FIREBASE CONSOLE."
+            );
+          }, 8000);
 
           db.collection(FIRESTORE_COLLECTION)
             .doc(String(guest.id))
@@ -1976,17 +2018,32 @@
               { merge: true }
             )
             .then(function () {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timeoutId);
               applyGuestState(guest, nextStatus, nextCompanion);
               updateCounters();
               closeModal();
             })
             .catch(function (error) {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timeoutId);
               console.error("Error al guardar en Firestore:", error);
-              showModalError(
-                "ERROR AL GUARDAR EN FIREBASE. VERIFIQUE CONEXIÓN O REGLAS DE FIRESTORE."
-              );
+              if (isFirestoreDisabledError(error)) {
+                showModalError(
+                  "HABILITE CLOUD FIRESTORE EN FIREBASE CONSOLE (PROYECTO " +
+                    String(firebaseConfig.projectId || "").toUpperCase() +
+                    ") Y RECARGUE LA PÁGINA."
+                );
+              } else {
+                showModalError(
+                  "ERROR AL GUARDAR EN FIREBASE. VERIFIQUE CONEXIÓN O REGLAS DE FIRESTORE."
+                );
+              }
             })
             .finally(function () {
+              clearTimeout(timeoutId);
               isSaving = false;
               btnSave.disabled = false;
               btnSave.textContent = "GUARDAR";
