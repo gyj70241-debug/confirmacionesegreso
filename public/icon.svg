@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ECEME PROMOCIÓN LXXIX">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#720c1f" />
+      <stop offset="100%" stop-color="#2f030b" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4b8" />
+      <stop offset="48%" stop-color="#e8bd42" />
+      <stop offset="100%" stop-color="#9e6d10" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="url(#gold)" stroke-width="14" />
+  <path d="M256 96 L388 152 V264 C388 346 332 404 256 428 C180 404 124 346 124 264 V152 Z" fill="rgba(18,3,7,0.72)" stroke="url(#gold)" stroke-width="12" />
+  <text x="256" y="244" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="68" fill="url(#gold)" letter-spacing="4">LXXIX</text>
+  <text x="256" y="310" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="40" fill="#fff6cc" letter-spacing="6">ECEME</text>
+  <line x1="176" y1="336" x2="336" y2="336" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" />
+  <text x="256" y="376" text-anchor="middle" font-family="monospace" font-weight="700" font-size="30" fill="#f7d66b" letter-spacing="5">2026</text>
+</svg>

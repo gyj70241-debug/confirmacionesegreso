@@ -2,12 +2,23 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>CONTROL DE ASISTENCIA — ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026</title>
     <meta
       name="description"
       content="SISTEMA DE GESTIÓN Y CONFIRMACIÓN DE ASISTENCIA AL ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026."
     />
+    <meta name="theme-color" content="#38050f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ECEME LXXIX" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <meta
       property="og:title"
       content="CONTROL DE ASISTENCIA — PROMOCIÓN LXXIX ECEME 2026"
@@ -77,20 +88,24 @@
         padding: 0;
         height: 100%;
         width: 100%;
-        background-color: var(--canvas);
+        background-color: #1b0308;
         color: var(--ink);
         font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         text-transform: uppercase;
         -webkit-font-smoothing: antialiased;
         line-height: 1.25;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
       }
 
       body {
         display: flex;
         flex-direction: column;
         height: 100vh;
+        height: 100dvh;
         width: 100vw;
         overflow: hidden;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
       }
 
       body.modal-open {
@@ -117,7 +132,9 @@
         color: #ffe373;
         border-top: 2px solid #f7da79;
         border-bottom: 3px solid #d4a638;
-        padding: 5px 14px;
+        padding: calc(5px + env(safe-area-inset-top, 0px))
+          calc(14px + env(safe-area-inset-right, 0px)) 5px
+          calc(14px + env(safe-area-inset-left, 0px));
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1876,9 +1893,33 @@
         flex: 1;
         min-height: 0;
         width: 100%;
-        overflow-y: auto;
-        padding: 20px 24px 36px;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-width: auto;
+        scrollbar-color: #e6b83c #24040b;
+        padding: 20px 76px 36px 24px;
         background: linear-gradient(180deg, #e8edf3 0%, #f3f6f9 100%);
+      }
+
+      .spouses-view::-webkit-scrollbar {
+        width: 14px;
+      }
+
+      .spouses-view::-webkit-scrollbar-track {
+        background: linear-gradient(90deg, #1b0308 0%, #2e060f 55%, #1b0308 100%);
+        border-left: 1.5px solid rgba(232, 190, 76, 0.55);
+      }
+
+      .spouses-view::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #fff0a3 0%, #e6b432 48%, #a67212 100%);
+        border: 2px solid #2b050d;
+        border-radius: 7px;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+
+      .spouses-view::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #fff7c9 0%, #ffd04d 50%, #c48818 100%);
       }
 
       .spouses-inner {
@@ -3951,7 +3992,7 @@
         }
 
         .spouses-view {
-          padding: 14px;
+          padding: 14px 64px 20px 14px;
         }
 
         .spouses-grid {
@@ -4222,6 +4263,283 @@
         }
       }
 
+      /* =====================================================================
+         PWA INSTALABLE NATIVA: BOTONES DE INSTALACIÓN, GUÍA Y AVISO OFFLINE
+         ===================================================================== */
+      .pwa-install-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 11px;
+        border-radius: 5px;
+        border: 1.5px solid #fff3b0;
+        border-bottom: 2.5px solid #8a5607;
+        background: linear-gradient(180deg, #fff1a6 0%, #eab936 48%, #b37810 100%);
+        color: #290309;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.72),
+          0 2px 8px rgba(0, 0, 0, 0.52),
+          0 0 12px rgba(255, 215, 64, 0.34);
+        transition:
+          transform 130ms var(--ease),
+          filter 130ms var(--ease),
+          box-shadow 130ms var(--ease);
+      }
+
+      .pwa-install-btn:hover {
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.85),
+          0 4px 12px rgba(0, 0, 0, 0.62),
+          0 0 16px rgba(255, 224, 92, 0.56);
+      }
+
+      .pwa-install-btn:active {
+        transform: translateY(1px);
+      }
+
+      .pwa-install-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .pwa-install-btn[hidden],
+      .pwa-entry-install-btn[hidden] {
+        display: none !important;
+      }
+
+      .pwa-entry-install-btn {
+        position: fixed;
+        top: calc(14px + env(safe-area-inset-top, 0px));
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        z-index: 960;
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 6px;
+        border: 1.5px solid #f7d972;
+        border-bottom: 2.5px solid #8c5a0d;
+        background: linear-gradient(
+          180deg,
+          rgba(98, 10, 26, 0.9) 0%,
+          rgba(48, 4, 13, 0.94) 100%
+        );
+        color: #ffe88a;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 244, 196, 0.4),
+          0 4px 16px rgba(0, 0, 0, 0.68),
+          0 0 14px rgba(242, 198, 68, 0.3);
+        transition:
+          transform 130ms var(--ease),
+          background 140ms var(--ease),
+          box-shadow 140ms var(--ease);
+      }
+
+      .pwa-entry-install-btn:hover {
+        transform: translateY(-1px);
+        background: linear-gradient(
+          180deg,
+          rgba(128, 14, 34, 0.95) 0%,
+          rgba(66, 6, 18, 0.98) 100%
+        );
+        color: #fff8d1;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 250, 220, 0.55),
+          0 6px 20px rgba(0, 0, 0, 0.78),
+          0 0 18px rgba(255, 215, 64, 0.5);
+      }
+
+      .pwa-entry-install-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      @media (display-mode: standalone), (display-mode: fullscreen) {
+        .pwa-install-btn,
+        .pwa-entry-install-btn {
+          display: none !important;
+        }
+      }
+
+      .pwa-install-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(12, 3, 7, 0.8);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .pwa-install-modal[hidden] {
+        display: none !important;
+      }
+
+      .pwa-install-dialog {
+        width: 100%;
+        max-width: 460px;
+        border-radius: 10px;
+        border: 1.5px solid #f4cf65;
+        border-bottom: 3px solid #9c6a12;
+        background: linear-gradient(180deg, #4b0613 0%, #260209 100%);
+        color: #fff6d6;
+        padding: 20px 22px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 245, 200, 0.35),
+          0 20px 48px rgba(0, 0, 0, 0.82),
+          0 0 26px rgba(242, 198, 68, 0.25);
+      }
+
+      .pwa-install-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(244, 207, 101, 0.32);
+      }
+
+      .pwa-install-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .pwa-install-brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid #f4cf65;
+        flex-shrink: 0;
+      }
+
+      .pwa-install-title {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: #ffe88a;
+        line-height: 1.25;
+      }
+
+      .pwa-install-close {
+        appearance: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        border: 1px solid rgba(244, 207, 101, 0.45);
+        background: rgba(20, 2, 7, 0.65);
+        color: #ffe88a;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .pwa-install-close:hover {
+        background: rgba(130, 14, 34, 0.8);
+      }
+
+      .pwa-install-steps {
+        margin: 14px 0 18px;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .pwa-install-steps li {
+        padding: 10px 12px;
+        border-radius: 6px;
+        background: rgba(16, 2, 6, 0.65);
+        border: 1px solid rgba(244, 207, 101, 0.28);
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: #f8fafc;
+        letter-spacing: 0.03em;
+      }
+
+      .pwa-install-done {
+        appearance: none;
+        width: 100%;
+        height: 38px;
+        border-radius: 6px;
+        border: 1.5px solid #fff3b0;
+        border-bottom: 2.5px solid #8a5607;
+        background: linear-gradient(180deg, #fff1a6 0%, #eab936 52%, #b37810 100%);
+        color: #260208;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+
+      .pwa-install-done:hover {
+        filter: brightness(1.06);
+      }
+
+      .pwa-offline-banner {
+        position: fixed;
+        left: calc(14px + env(safe-area-inset-left, 0px));
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 1050;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid #f7d972;
+        background: rgba(58, 7, 17, 0.96);
+        color: #ffe88a;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.68);
+      }
+
+      .pwa-offline-banner[hidden] {
+        display: none !important;
+      }
+
+      .pwa-offline-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #fbbf24;
+        box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -4250,6 +4568,21 @@
         ></video>
         <div class="auth-bg-scrim"></div>
       </div>
+
+      <button
+        type="button"
+        class="pwa-entry-install-btn"
+        id="btn-install-pwa-entry"
+        aria-label="INSTALAR APLICACIÓN EN EL DISPOSITIVO"
+        title="INSTALAR COMO APP NATIVA EN PANTALLA COMPLETA"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>INSTALAR APP</span>
+      </button>
 
       <div class="auth-stage">
         <div
@@ -4372,6 +4705,21 @@
             NO ASISTE
           </span>
         </div>
+
+        <button
+          type="button"
+          class="pwa-install-btn"
+          id="btn-install-pwa"
+          aria-label="INSTALAR APLICACIÓN NATIVA"
+          title="INSTALAR COMO APP NATIVA EN PANTALLA COMPLETA"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>INSTALAR APP</span>
+        </button>
 
         <button
           type="button"
@@ -5054,20 +5402,29 @@
         const boardScrollThumb = document.getElementById("board-scroll-thumb");
         const boardScrollPct = document.getElementById("board-scroll-pct");
 
-        function usesDirectoryScroll() {
+        function getActiveScrollContainer() {
+          if (activeTab === "attending") return attendingViewEl;
+          if (activeTab === "spouses") return spousesViewEl;
+          if (activeTab === "absent") return absentViewEl;
+          return directoryEl;
+        }
+
+        function usesActiveContainerScroll(container) {
           return (
-            directoryEl &&
-            directoryEl.scrollHeight > directoryEl.clientHeight + 4
+            container &&
+            !container.hidden &&
+            container.scrollHeight > container.clientHeight + 4
           );
         }
 
         function getBoardScrollMetrics() {
-          if (usesDirectoryScroll()) {
+          const activeContainer = getActiveScrollContainer();
+          if (usesActiveContainerScroll(activeContainer)) {
             return {
-              scrollTop: directoryEl.scrollTop,
+              scrollTop: activeContainer.scrollTop,
               maxScroll: Math.max(
                 0,
-                directoryEl.scrollHeight - directoryEl.clientHeight
+                activeContainer.scrollHeight - activeContainer.clientHeight
               )
             };
           }
@@ -5078,10 +5435,11 @@
         }
 
         function setBoardScrollTop(targetTop, smooth) {
+          const activeContainer = getActiveScrollContainer();
           const metrics = getBoardScrollMetrics();
           const clamped = Math.max(0, Math.min(metrics.maxScroll, targetTop));
-          if (usesDirectoryScroll()) {
-            directoryEl.scrollTo({
+          if (usesActiveContainerScroll(activeContainer)) {
+            activeContainer.scrollTo({
               top: clamped,
               behavior: smooth ? "smooth" : "auto"
             });
@@ -5095,9 +5453,7 @@
 
         function syncBoardScrollCursor() {
           if (!boardScrollDock || !boardScrollTrack || !boardScrollThumb) return;
-          const isBoard = activeTab === "board";
-          boardScrollDock.hidden = !isBoard;
-          if (!isBoard) return;
+          boardScrollDock.hidden = false;
 
           const metrics = getBoardScrollMetrics();
           const ratio =
@@ -5170,7 +5526,10 @@
               return;
             }
             const metrics = getBoardScrollMetrics();
-            const stepPx = Math.max(260, Math.round((directoryEl.clientHeight || 600) * 0.45));
+            const activeContainer = getActiveScrollContainer();
+            const viewportH =
+              (activeContainer && activeContainer.clientHeight) || 600;
+            const stepPx = Math.max(260, Math.round(viewportH * 0.45));
             setBoardScrollTop(metrics.scrollTop + direction * stepPx, true);
           });
         }
@@ -5245,11 +5604,15 @@
           });
         }
 
-        if (directoryEl) {
-          directoryEl.addEventListener("scroll", syncBoardScrollCursor, {
-            passive: true
-          });
-        }
+        [directoryEl, attendingViewEl, spousesViewEl, absentViewEl].forEach(
+          function (viewEl) {
+            if (viewEl) {
+              viewEl.addEventListener("scroll", syncBoardScrollCursor, {
+                passive: true
+              });
+            }
+          }
+        );
         window.addEventListener("scroll", syncBoardScrollCursor, {
           passive: true
         });
@@ -5257,7 +5620,6 @@
 
         document.addEventListener("keydown", function (event) {
           if (document.body.classList.contains("auth-locked")) return;
-          if (activeTab !== "board") return;
           if (document.body.classList.contains("modal-open")) return;
           const tag =
             event.target && event.target.tagName
@@ -5266,16 +5628,19 @@
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
           const metrics = getBoardScrollMetrics();
+          const activeContainer = getActiveScrollContainer();
+          const viewportH =
+            (activeContainer && activeContainer.clientHeight) || 600;
           if (event.key === "PageDown") {
             event.preventDefault();
             setBoardScrollTop(
-              metrics.scrollTop + Math.round((directoryEl.clientHeight || 600) * 0.8),
+              metrics.scrollTop + Math.round(viewportH * 0.8),
               true
             );
           } else if (event.key === "PageUp") {
             event.preventDefault();
             setBoardScrollTop(
-              metrics.scrollTop - Math.round((directoryEl.clientHeight || 600) * 0.8),
+              metrics.scrollTop - Math.round(viewportH * 0.8),
               true
             );
           } else if (event.key === "ArrowDown") {
@@ -5293,9 +5658,15 @@
           }
         });
 
+        function isDocumentFullscreen() {
+          return Boolean(
+            document.fullscreenElement || document.webkitFullscreenElement
+          );
+        }
+
         function updateFullscreenLabel() {
           if (fullscreenLabel) {
-            fullscreenLabel.textContent = document.fullscreenElement
+            fullscreenLabel.textContent = isDocumentFullscreen()
               ? "SALIR PANTALLA"
               : "PANTALLA COMPLETA";
           }
@@ -5305,18 +5676,32 @@
         if (btnFullscreen) {
           btnFullscreen.addEventListener("click", function () {
             try {
-              if (!document.fullscreenElement) {
-                if (document.documentElement.requestFullscreen) {
-                  document.documentElement.requestFullscreen().catch(function () {});
+              const rootEl = document.documentElement;
+              if (!isDocumentFullscreen()) {
+                if (rootEl.requestFullscreen) {
+                  rootEl.requestFullscreen().catch(function () {});
+                } else if (rootEl.webkitRequestFullscreen) {
+                  rootEl.webkitRequestFullscreen();
+                } else {
+                  const installBtn = document.getElementById("btn-install-pwa");
+                  if (installBtn && !installBtn.hidden) {
+                    installBtn.click();
+                  }
                 }
               } else if (document.exitFullscreen) {
                 document.exitFullscreen().catch(function () {});
+              } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
               }
             } catch (_) {
               // IGNORAR SI EL CONTENEDOR RESTRINGE FULLSCREEN
             }
           });
           document.addEventListener("fullscreenchange", updateFullscreenLabel);
+          document.addEventListener(
+            "webkitfullscreenchange",
+            updateFullscreenLabel
+          );
         }
 
         function populateGuestCard(cardEl, guest) {
@@ -5450,6 +5835,7 @@
           spousesViewEl.hidden = !isSpouses;
           absentViewEl.hidden = !isAbsent;
           syncBoardScrollCursor();
+          requestAnimationFrame(syncBoardScrollCursor);
         }
 
         function buildRowHeader(detailColLabel) {
@@ -5789,6 +6175,7 @@
           renderAttendingView();
           renderSpousesView();
           renderAbsentView();
+          syncBoardScrollCursor();
         }
 
         function renderDirectory() {
@@ -6292,5 +6679,50 @@
         startAuthHeroVideo();
       })();
     </script>
+
+    <div
+      class="pwa-install-modal"
+      id="pwa-install-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pwa-install-title"
+      hidden
+    >
+      <div class="pwa-install-dialog">
+        <div class="pwa-install-header">
+          <div class="pwa-install-brand">
+            <img src="/pwa-192x192.png" alt="ÍCONO ECEME LXXIX" />
+            <h2 class="pwa-install-title" id="pwa-install-title">
+              INSTALAR COMO APLICACIÓN NATIVA
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="pwa-install-close"
+            id="pwa-install-close"
+            aria-label="CERRAR GUÍA DE INSTALACIÓN"
+          >
+            ×
+          </button>
+        </div>
+        <ul class="pwa-install-steps" id="pwa-install-steps"></ul>
+        <button type="button" class="pwa-install-done" id="pwa-install-done">
+          ENTENDIDO
+        </button>
+      </div>
+    </div>
+
+    <div
+      class="pwa-offline-banner"
+      id="pwa-offline-banner"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="pwa-offline-dot" aria-hidden="true"></span>
+      <span>MODO SIN CONEXIÓN — USANDO DATOS EN CACHÉ</span>
+    </div>
+
+    <script type="module" src="/src/pwa.ts"></script>
   </body>
 </html>
