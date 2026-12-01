@@ -115,6 +115,7 @@
       /* BARRA SUPERIOR INSTITUCIONAL GUINDO Y DORADO EN RELIEVE */
       .institutional-bar {
         flex-shrink: 0;
+        width: 100%;
         background-color: #4a0411;
         background-image:
           radial-gradient(
@@ -132,26 +133,29 @@
         color: #ffe373;
         border-top: 2px solid #f7da79;
         border-bottom: 3px solid #d4a638;
-        padding: calc(5px + env(safe-area-inset-top, 0px))
-          calc(14px + env(safe-area-inset-right, 0px)) 5px
-          calc(14px + env(safe-area-inset-left, 0px));
+        padding: calc(6px + env(safe-area-inset-top, 0px))
+          calc(16px + env(safe-area-inset-right, 0px)) 6px
+          calc(16px + env(safe-area-inset-left, 0px));
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        row-gap: 7px;
+        column-gap: 14px;
         min-height: 58px;
         box-shadow:
           inset 0 1px 0 rgba(255, 242, 184, 0.52),
           inset 0 -1px 0 rgba(36, 1, 8, 0.85),
           0 4px 16px rgba(0, 0, 0, 0.65);
         position: relative;
-        z-index: 10;
+        z-index: 65;
       }
 
       .bar-brand {
         display: flex;
         align-items: center;
         gap: 12px;
+        flex: 1 1 auto;
         min-width: 0;
       }
 
@@ -171,7 +175,7 @@
       .header-title {
         margin: 0;
         font-family: "Plus Jakarta Sans", sans-serif;
-        font-size: clamp(0.82rem, 1.12vw, 1.08rem);
+        font-size: clamp(0.84rem, 1.08vw, 1.14rem);
         font-weight: 800;
         letter-spacing: 0.045em;
         line-height: 1.18;
@@ -184,8 +188,6 @@
           0 4px 8px rgba(0, 0, 0, 0.96),
           0 0 14px rgba(255, 215, 64, 0.55);
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
 
       /* PESTAÑAS DE NAVEGACIÓN EN BARRA SUPERIOR */
@@ -311,9 +313,12 @@
 
       .bar-metrics {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 11px;
-        flex-shrink: 0;
+        justify-content: flex-start;
+        gap: 8px 11px;
+        flex: 1 0 100%;
+        width: 100%;
       }
 
       .counters-group {
@@ -504,19 +509,18 @@
         inset: 0;
       }
 
-      body.app-fullscreen .institutional-bar {
-        display: none !important;
-      }
-
       body.app-fullscreen .board-container,
-      body.app-fullscreen .spouses-view {
+      body.app-fullscreen .attending-view,
+      body.app-fullscreen .spouses-view,
+      body.app-fullscreen .absent-view,
+      body.app-fullscreen .manage-view {
         flex: 1;
         min-height: 0;
         overflow-y: scroll;
         -webkit-overflow-scrolling: touch;
       }
 
-      /* BARRA FLOTANTE COMPACTA EN MODO PANTALLA COMPLETA (CELULAR, TABLET Y ESCRITORIO) */
+      /* BARRA FLOTANTE COMPACTA SOLO EN PANTALLAS COMPACTAS/MÓVILES EN MODO PANTALLA COMPLETA */
       .fs-floating-bar {
         display: none;
         flex-shrink: 0;
@@ -533,11 +537,17 @@
         );
         border-bottom: 2px solid #e6b83c;
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.72);
-        z-index: 60;
+        z-index: 70;
       }
 
-      body.app-fullscreen:not(.auth-locked) .fs-floating-bar {
-        display: flex;
+      @media (max-width: 900px), (max-height: 540px) {
+        body.app-fullscreen .institutional-bar {
+          display: none !important;
+        }
+
+        body.app-fullscreen:not(.auth-locked) .fs-floating-bar {
+          display: flex;
+        }
       }
 
       .fs-floating-tabs {
@@ -858,7 +868,10 @@
       }
 
       .board-container[hidden],
-      .spouses-view[hidden] {
+      .spouses-view[hidden],
+      .board-column[hidden],
+      .category-section[hidden],
+      .guest-card[hidden] {
         display: none !important;
       }
 
@@ -4308,10 +4321,9 @@
         }
       }
 
-      @media (max-width: 1380px) {
-        .institutional-bar {
-          flex-wrap: wrap;
-          row-gap: 6px;
+      @media (max-width: 1180px) {
+        .header-title {
+          white-space: normal;
         }
 
         .view-tabs {
@@ -4549,6 +4561,308 @@
           grid-column: 3;
           align-self: end;
         }
+      }
+
+      /* =====================================================================
+         BUSCADOR SUTIL EN BARRA SUPERIOR (ANTES DEL BOTÓN SALIR)
+         ===================================================================== */
+      .topbar-search {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .topbar-search-icon {
+        position: absolute;
+        left: 9px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 13px;
+        height: 13px;
+        color: #f4cf65;
+        opacity: 0.85;
+        pointer-events: none;
+      }
+
+      .topbar-search-input {
+        width: clamp(168px, 15vw, 224px);
+        height: 31px;
+        padding: 4px 26px 4px 28px;
+        border-radius: 5px;
+        border: 1px solid rgba(244, 207, 101, 0.48);
+        background: rgba(20, 2, 7, 0.68);
+        color: #fff3c4;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        outline: none;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.52);
+        transition:
+          width 180ms var(--ease),
+          border-color 140ms var(--ease),
+          background-color 140ms var(--ease),
+          box-shadow 140ms var(--ease);
+      }
+
+      .topbar-search-input::placeholder {
+        color: rgba(255, 228, 150, 0.62);
+        font-weight: 600;
+      }
+
+      .topbar-search-input:focus {
+        width: clamp(205px, 18.5vw, 265px);
+        border-color: #ffe885;
+        background: rgba(14, 1, 5, 0.9);
+        box-shadow:
+          inset 0 1px 3px rgba(0, 0, 0, 0.65),
+          0 0 10px rgba(255, 220, 90, 0.28);
+      }
+
+      .topbar-search.is-fs .topbar-search-input {
+        width: clamp(118px, 26vw, 175px);
+        height: 30px;
+        font-size: 10px;
+        padding: 3px 24px 3px 25px;
+      }
+
+      .topbar-search.is-fs .topbar-search-input:focus {
+        width: clamp(140px, 34vw, 210px);
+      }
+
+      .topbar-search-clear {
+        position: absolute;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        border: none;
+        border-radius: 3px;
+        background: rgba(244, 207, 101, 0.18);
+        color: #ffe885;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .topbar-search-clear:hover {
+        background: rgba(244, 207, 101, 0.36);
+      }
+
+      .topbar-search-clear[hidden] {
+        display: none;
+      }
+
+      .topbar-search-popover {
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 0;
+        width: min(410px, calc(100vw - 24px));
+        max-height: min(360px, 60vh);
+        display: flex;
+        flex-direction: column;
+        border-radius: 8px;
+        background: linear-gradient(
+          180deg,
+          rgba(32, 4, 11, 0.98) 0%,
+          rgba(16, 2, 6, 0.99) 100%
+        );
+        border: 1.5px solid #e6b83c;
+        border-bottom: 3px solid #9c6a12;
+        box-shadow:
+          0 16px 36px rgba(0, 0, 0, 0.84),
+          0 0 18px rgba(230, 184, 60, 0.22);
+        overflow: hidden;
+        z-index: 120;
+      }
+
+      .topbar-search-popover[hidden] {
+        display: none !important;
+      }
+
+      .topbar-search-popover-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 11px;
+        background: rgba(74, 8, 22, 0.72);
+        border-bottom: 1px solid rgba(230, 184, 60, 0.35);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #f4d67c;
+      }
+
+      .topbar-search-list {
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 5px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .topbar-search-item {
+        appearance: none;
+        width: 100%;
+        text-align: left;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.02);
+        padding: 7px 9px;
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        color: #f8fafc;
+        font-family: inherit;
+        transition:
+          background-color 110ms var(--ease),
+          border-color 110ms var(--ease);
+      }
+
+      .topbar-search-item:hover,
+      .topbar-search-item:focus-visible {
+        background: rgba(140, 14, 38, 0.56);
+        border-color: rgba(255, 224, 112, 0.55);
+        outline: none;
+      }
+
+      .topbar-search-item-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 800;
+        color: #ffe373;
+        background: rgba(0, 0, 0, 0.42);
+        border: 1px solid rgba(230, 184, 60, 0.4);
+        border-radius: 4px;
+        padding: 2px 5px;
+        white-space: nowrap;
+      }
+
+      .topbar-search-item-info {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .topbar-search-item-name {
+        font-size: 11px;
+        font-weight: 800;
+        color: #fff2be;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-search-item-sub {
+        font-size: 9.5px;
+        font-weight: 600;
+        color: #d6dde6;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-search-item-status {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: 3px;
+        white-space: nowrap;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        color: #f5d882;
+        background: rgba(24, 18, 12, 0.85);
+      }
+
+      .topbar-search-item-status.is-attend {
+        border-color: #4ade80;
+        color: #86efac;
+        background: rgba(8, 52, 24, 0.88);
+      }
+
+      .topbar-search-item-status.is-absent {
+        border-color: #ff4d6d;
+        color: #fda4af;
+        background: rgba(68, 10, 22, 0.88);
+      }
+
+      .topbar-search-empty {
+        padding: 14px 10px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #f3d780;
+      }
+
+      .search-empty-box {
+        grid-column: 1 / -1;
+        position: relative;
+        z-index: 2;
+        margin: 8px auto 0;
+        width: 100%;
+        max-width: 560px;
+        padding: 18px 18px;
+        border-radius: 10px;
+        text-align: center;
+        background: rgba(20, 6, 11, 0.9);
+        border: 1.5px solid #e6b83c;
+        border-bottom: 3.5px solid #9c6a12;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      }
+
+      .search-empty-box[hidden] {
+        display: none !important;
+      }
+
+      .search-empty-title {
+        margin: 0 0 6px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 14.5px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #ffe373;
+      }
+
+      .search-empty-desc {
+        margin: 0 0 12px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #f3e2a7;
+      }
+
+      .search-empty-btn {
+        appearance: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1.5px solid #fff2b2;
+        border-bottom: 3px solid #8f5c06;
+        background: linear-gradient(180deg, #ffe770 0%, #e8b423 100%);
+        color: #1f0c00;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      .search-empty-btn:hover {
+        filter: brightness(1.06);
       }
 
       @media (max-width: 1120px) {
@@ -5384,6 +5698,38 @@
           <span>INSTALAR APP</span>
         </button>
 
+        <div class="topbar-search" id="topbar-search" role="search">
+          <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            class="topbar-search-input"
+            id="topbar-search-input"
+            maxlength="100"
+            placeholder="BUSCAR INVITADO..."
+            aria-label="BUSCAR INVITADO POR GRADO, NOMBRE O CARGO"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="topbar-search-clear"
+            id="topbar-search-clear"
+            aria-label="LIMPIAR BÚSQUEDA"
+            hidden
+          >
+            ×
+          </button>
+          <div class="topbar-search-popover" id="topbar-search-popover" hidden>
+            <div class="topbar-search-popover-head">
+              <span id="topbar-search-scope">TABLERO GENERAL</span>
+              <span id="topbar-search-count">133</span>
+            </div>
+            <div class="topbar-search-list" id="topbar-search-list" role="listbox"></div>
+          </div>
+        </div>
+
         <button
           type="button"
           class="logout-btn"
@@ -5424,6 +5770,37 @@
           GESTIONAR (<span id="fs-count-manage">133</span>)
         </button>
       </div>
+      <div class="topbar-search is-fs" id="fs-topbar-search" role="search">
+        <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="text"
+          class="topbar-search-input"
+          id="fs-topbar-search-input"
+          maxlength="100"
+          placeholder="BUSCAR..."
+          aria-label="BUSCAR INVITADO POR GRADO, NOMBRE O CARGO"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          class="topbar-search-clear"
+          id="fs-topbar-search-clear"
+          aria-label="LIMPIAR BÚSQUEDA"
+          hidden
+        >
+          ×
+        </button>
+        <div class="topbar-search-popover" id="fs-topbar-search-popover" hidden>
+          <div class="topbar-search-popover-head">
+            <span id="fs-topbar-search-scope">TABLERO GENERAL</span>
+            <span id="fs-topbar-search-count">133</span>
+          </div>
+          <div class="topbar-search-list" id="fs-topbar-search-list" role="listbox"></div>
+        </div>
+      </div>
       <button
         type="button"
         class="fs-exit-btn"
@@ -5452,6 +5829,16 @@
           alt=""
         />
         <div class="board-bg-scrim"></div>
+      </div>
+
+      <div class="search-empty-box" id="board-search-empty" hidden>
+        <p class="search-empty-title">NO SE ENCONTRARON INVITADOS CON ESA BÚSQUEDA</p>
+        <p class="search-empty-desc">
+          VERIFIQUE EL GRADO, NOMBRE, CARGO O NÚMERO INGRESADO O LIMPIE EL BUSCADOR PARA VER TODO EL TABLERO.
+        </p>
+        <button type="button" class="search-empty-btn" id="btn-clear-board-search">
+          MOSTRAR TODOS LOS INVITADOS
+        </button>
       </div>
     </main>
 
@@ -5540,6 +5927,16 @@
           hidden
         ></div>
 
+        <div class="search-empty-box" id="attending-search-empty" hidden>
+          <p class="search-empty-title">NO HAY COINCIDENCIAS EN ASISTEN</p>
+          <p class="search-empty-desc">
+            NO SE ENCONTRARON INVITADOS CONFIRMADOS CON ESE CRITERIO DE BÚSQUEDA.
+          </p>
+          <button type="button" class="search-empty-btn" id="btn-clear-attending-search">
+            LIMPIAR BÚSQUEDA
+          </button>
+        </div>
+
         <div class="spouses-empty" id="attending-empty">
           <p class="spouses-empty-title">AÚN NO HAY INVITADOS CONFIRMADOS COMO ASISTE</p>
           <p class="spouses-empty-desc">
@@ -5586,6 +5983,16 @@
           hidden
         ></div>
 
+        <div class="search-empty-box" id="spouses-search-empty" hidden>
+          <p class="search-empty-title">NO HAY COINCIDENCIAS EN CON ESPOSA</p>
+          <p class="search-empty-desc">
+            NO SE ENCONTRARON INVITADOS O ESPOSAS CON ESE CRITERIO DE BÚSQUEDA.
+          </p>
+          <button type="button" class="search-empty-btn" id="btn-clear-spouses-search">
+            LIMPIAR BÚSQUEDA
+          </button>
+        </div>
+
         <div class="spouses-empty" id="spouses-empty">
           <p class="spouses-empty-title">AÚN NO HAY INVITADOS CONFIRMADOS CON ESPOSA</p>
           <p class="spouses-empty-desc">
@@ -5631,6 +6038,16 @@
           aria-label="CUADROS DE INVITADOS QUE NO ASISTIRÁN"
           hidden
         ></div>
+
+        <div class="search-empty-box" id="absent-search-empty" hidden>
+          <p class="search-empty-title">NO HAY COINCIDENCIAS EN NO ASISTEN</p>
+          <p class="search-empty-desc">
+            NO SE ENCONTRARON INVITADOS REGISTRADOS COMO NO ASISTE CON ESE CRITERIO DE BÚSQUEDA.
+          </p>
+          <button type="button" class="search-empty-btn" id="btn-clear-absent-search">
+            LIMPIAR BÚSQUEDA
+          </button>
+        </div>
 
         <div class="spouses-empty" id="absent-empty">
           <p class="spouses-empty-title">AÚN NO HAY INVITADOS REGISTRADOS COMO NO ASISTIRÁ</p>
@@ -6133,6 +6550,31 @@
         const manageGridEl = document.getElementById("manage-grid");
         const manageEmptyEl = document.getElementById("manage-empty");
 
+        const topbarSearchWrap = document.getElementById("topbar-search");
+        const topbarSearchInput = document.getElementById("topbar-search-input");
+        const topbarSearchClear = document.getElementById("topbar-search-clear");
+        const topbarSearchPopover = document.getElementById("topbar-search-popover");
+        const topbarSearchScopeEl = document.getElementById("topbar-search-scope");
+        const topbarSearchCountEl = document.getElementById("topbar-search-count");
+        const topbarSearchListEl = document.getElementById("topbar-search-list");
+
+        const fsTopbarSearchWrap = document.getElementById("fs-topbar-search");
+        const fsTopbarSearchInput = document.getElementById("fs-topbar-search-input");
+        const fsTopbarSearchClear = document.getElementById("fs-topbar-search-clear");
+        const fsTopbarSearchPopover = document.getElementById("fs-topbar-search-popover");
+        const fsTopbarSearchScopeEl = document.getElementById("fs-topbar-search-scope");
+        const fsTopbarSearchCountEl = document.getElementById("fs-topbar-search-count");
+        const fsTopbarSearchListEl = document.getElementById("fs-topbar-search-list");
+
+        const boardSearchEmptyEl = document.getElementById("board-search-empty");
+        const btnClearBoardSearch = document.getElementById("btn-clear-board-search");
+        const attendingSearchEmptyEl = document.getElementById("attending-search-empty");
+        const btnClearAttendingSearch = document.getElementById("btn-clear-attending-search");
+        const spousesSearchEmptyEl = document.getElementById("spouses-search-empty");
+        const btnClearSpousesSearch = document.getElementById("btn-clear-spouses-search");
+        const absentSearchEmptyEl = document.getElementById("absent-search-empty");
+        const btnClearAbsentSearch = document.getElementById("btn-clear-absent-search");
+
         const countTotalEl = document.getElementById("count-total");
         const countPendingEl = document.getElementById("count-pending");
         const countAttendEl = document.getElementById("count-attend");
@@ -6158,6 +6600,189 @@
         let lastOptionClick = { option: null, time: 0 };
         let lastFocusedCard = null;
         let activeTab = "board";
+        let sharedSearchQuery = "";
+        let activeSearchPopoverOpen = false;
+
+        function normalizeSearchText(value) {
+          if (!value) return "";
+          return String(value)
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase()
+            .trim();
+        }
+
+        function guestMatchesSearch(guest, normalizedQuery) {
+          if (!normalizedQuery) return true;
+          const cat = categoriesById[guest.categoryId];
+          const haystack = normalizeSearchText(
+            [
+              "N° " + padNumber(guest.id, 3),
+              String(guest.id),
+              guest.name,
+              guest.cargo,
+              guest.phone,
+              guest.companion,
+              cat ? cat.title : ""
+            ].join(" ")
+          );
+          const terms = normalizedQuery.split(/\s+/);
+          for (let i = 0; i < terms.length; i += 1) {
+            if (terms[i] && haystack.indexOf(terms[i]) === -1) {
+              return false;
+            }
+          }
+          return true;
+        }
+
+        function getStatusTagLabel(guest) {
+          if (guest.status === "SOLO") return "ASISTE SOLO";
+          if (guest.status === "PAREJA") {
+            return guest.companion && guest.companion.trim()
+              ? "CON ESPOSA: " + guest.companion
+              : "CON ESPOSA";
+          }
+          if (guest.status === "NO_ASISTE") return "NO ASISTE";
+          return "PENDIENTE";
+        }
+
+        function getScopedGuestsForCurrentTab() {
+          if (activeTab === "attending") {
+            return {
+              scopeLabel: "ASISTEN",
+              list: guests.filter(function (g) {
+                return g.status === "SOLO" || g.status === "PAREJA";
+              })
+            };
+          }
+          if (activeTab === "spouses") {
+            return {
+              scopeLabel: "CON ESPOSA",
+              list: guests.filter(function (g) {
+                return g.status === "PAREJA";
+              })
+            };
+          }
+          if (activeTab === "absent") {
+            return {
+              scopeLabel: "NO ASISTEN",
+              list: guests.filter(function (g) {
+                return g.status === "NO_ASISTE";
+              })
+            };
+          }
+          return {
+            scopeLabel: "TABLERO GENERAL",
+            list: guests
+          };
+        }
+
+        function renderTopbarSearchPopover() {
+          const normalizedQuery = normalizeSearchText(sharedSearchQuery);
+          const scoped = getScopedGuestsForCurrentTab();
+          const matched = scoped.list.filter(function (g) {
+            return guestMatchesSearch(g, normalizedQuery);
+          });
+
+          if (topbarSearchClear) topbarSearchClear.hidden = !normalizedQuery;
+          if (fsTopbarSearchClear) fsTopbarSearchClear.hidden = !normalizedQuery;
+
+          const isVisible = activeSearchPopoverOpen;
+          [
+            {
+              popover: topbarSearchPopover,
+              scopeEl: topbarSearchScopeEl,
+              countEl: topbarSearchCountEl,
+              listEl: topbarSearchListEl
+            },
+            {
+              popover: fsTopbarSearchPopover,
+              scopeEl: fsTopbarSearchScopeEl,
+              countEl: fsTopbarSearchCountEl,
+              listEl: fsTopbarSearchListEl
+            }
+          ].forEach(function (target) {
+            if (!target.popover || !target.listEl) return;
+            target.popover.hidden = !isVisible;
+            if (!isVisible) return;
+
+            if (target.scopeEl) {
+              target.scopeEl.textContent = scoped.scopeLabel;
+            }
+            if (target.countEl) {
+              target.countEl.textContent =
+                matched.length + " DE " + scoped.list.length;
+            }
+
+            while (target.listEl.firstChild) {
+              target.listEl.removeChild(target.listEl.firstChild);
+            }
+
+            if (matched.length === 0) {
+              const emptyMsg = document.createElement("div");
+              emptyMsg.className = "topbar-search-empty";
+              emptyMsg.textContent = "SIN COINCIDENCIAS EN " + scoped.scopeLabel;
+              target.listEl.appendChild(emptyMsg);
+              return;
+            }
+
+            const frag = document.createDocumentFragment();
+            matched.slice(0, 40).forEach(function (guest) {
+              const itemBtn = document.createElement("button");
+              itemBtn.type = "button";
+              itemBtn.className = "topbar-search-item";
+              itemBtn.setAttribute("role", "option");
+
+              const numSpan = document.createElement("span");
+              numSpan.className = "topbar-search-item-num";
+              numSpan.textContent = "N° " + padNumber(guest.id, 3);
+              itemBtn.appendChild(numSpan);
+
+              const infoDiv = document.createElement("div");
+              infoDiv.className = "topbar-search-item-info";
+
+              const nameDiv = document.createElement("div");
+              nameDiv.className = "topbar-search-item-name";
+              nameDiv.textContent = guest.name;
+              infoDiv.appendChild(nameDiv);
+
+              const subParts = [];
+              if (guest.cargo) subParts.push(guest.cargo);
+              if (guest.status === "PAREJA" && guest.companion) {
+                subParts.push("ESPOSA: " + guest.companion);
+              }
+              if (subParts.length > 0) {
+                const subDiv = document.createElement("div");
+                subDiv.className = "topbar-search-item-sub";
+                subDiv.textContent = subParts.join(" · ");
+                infoDiv.appendChild(subDiv);
+              }
+              itemBtn.appendChild(infoDiv);
+
+              const statusSpan = document.createElement("span");
+              statusSpan.className = "topbar-search-item-status";
+              if (guest.status === "SOLO" || guest.status === "PAREJA") {
+                statusSpan.classList.add("is-attend");
+              } else if (guest.status === "NO_ASISTE") {
+                statusSpan.classList.add("is-absent");
+              }
+              statusSpan.textContent =
+                guest.status === "PAREJA"
+                  ? "CON ESPOSA"
+                  : getStatusTagLabel(guest);
+              itemBtn.appendChild(statusSpan);
+
+              itemBtn.addEventListener("click", function () {
+                activeSearchPopoverOpen = false;
+                renderTopbarSearchPopover();
+                openModal(guest.id, itemBtn);
+              });
+
+              frag.appendChild(itemBtn);
+            });
+            target.listEl.appendChild(frag);
+          });
+        }
 
         function padNumber(num, size) {
           let str = String(num);
@@ -6732,6 +7357,7 @@
           if (manageViewEl) {
             manageViewEl.hidden = !isManage;
           }
+          renderTopbarSearchPopover();
           syncBoardScrollCursor();
           requestAnimationFrame(syncBoardScrollCursor);
         }
@@ -6775,23 +7401,38 @@
           attendingTotalPeopleEl.textContent = String(totalPeople);
           attendingPercentEl.textContent = pct + "%";
 
+          const normalizedQuery = normalizeSearchText(sharedSearchQuery);
+
           while (attendingGridEl.firstChild) {
             attendingGridEl.removeChild(attendingGridEl.firstChild);
           }
 
           if (totalAttending === 0) {
+            if (attendingSearchEmptyEl) attendingSearchEmptyEl.hidden = true;
             attendingGridEl.hidden = true;
             attendingEmptyEl.hidden = false;
             return;
           }
 
           attendingEmptyEl.hidden = true;
+
+          const filteredAttending = attendingGuests.filter(function (guest) {
+            return guestMatchesSearch(guest, normalizedQuery);
+          });
+
+          if (filteredAttending.length === 0) {
+            attendingGridEl.hidden = true;
+            if (attendingSearchEmptyEl) attendingSearchEmptyEl.hidden = false;
+            return;
+          }
+
+          if (attendingSearchEmptyEl) attendingSearchEmptyEl.hidden = true;
           attendingGridEl.hidden = false;
 
           const fragment = document.createDocumentFragment();
           fragment.appendChild(buildRowHeader("ASISTENCIA / ESPOSA"));
 
-          attendingGuests.forEach(function (guest) {
+          filteredAttending.forEach(function (guest) {
             const category = categoriesById[guest.categoryId];
             const isCouple = guest.status === "PAREJA";
             const row = document.createElement("button");
@@ -6873,23 +7514,38 @@
           spousesTotalPairsEl.textContent = String(totalPairs);
           spousesTotalPeopleEl.textContent = String(totalPairs * 2);
 
+          const normalizedQuery = normalizeSearchText(sharedSearchQuery);
+
           while (spousesGridEl.firstChild) {
             spousesGridEl.removeChild(spousesGridEl.firstChild);
           }
 
           if (totalPairs === 0) {
+            if (spousesSearchEmptyEl) spousesSearchEmptyEl.hidden = true;
             spousesGridEl.hidden = true;
             spousesEmptyEl.hidden = false;
             return;
           }
 
           spousesEmptyEl.hidden = true;
+
+          const filteredSpouses = spouseGuests.filter(function (guest) {
+            return guestMatchesSearch(guest, normalizedQuery);
+          });
+
+          if (filteredSpouses.length === 0) {
+            spousesGridEl.hidden = true;
+            if (spousesSearchEmptyEl) spousesSearchEmptyEl.hidden = false;
+            return;
+          }
+
+          if (spousesSearchEmptyEl) spousesSearchEmptyEl.hidden = true;
           spousesGridEl.hidden = false;
 
           const fragment = document.createDocumentFragment();
           fragment.appendChild(buildRowHeader("NOMBRE DE LA ESPOSA"));
 
-          spouseGuests.forEach(function (guest) {
+          filteredSpouses.forEach(function (guest) {
             const category = categoriesById[guest.categoryId];
             const row = document.createElement("button");
             row.type = "button";
@@ -6967,23 +7623,38 @@
           absentTotalCountEl.textContent = String(totalAbsent);
           absentPercentEl.textContent = pct + "%";
 
+          const normalizedQuery = normalizeSearchText(sharedSearchQuery);
+
           while (absentGridEl.firstChild) {
             absentGridEl.removeChild(absentGridEl.firstChild);
           }
 
           if (totalAbsent === 0) {
+            if (absentSearchEmptyEl) absentSearchEmptyEl.hidden = true;
             absentGridEl.hidden = true;
             absentEmptyEl.hidden = false;
             return;
           }
 
           absentEmptyEl.hidden = true;
+
+          const filteredAbsent = absentGuests.filter(function (guest) {
+            return guestMatchesSearch(guest, normalizedQuery);
+          });
+
+          if (filteredAbsent.length === 0) {
+            absentGridEl.hidden = true;
+            if (absentSearchEmptyEl) absentSearchEmptyEl.hidden = false;
+            return;
+          }
+
+          if (absentSearchEmptyEl) absentSearchEmptyEl.hidden = true;
           absentGridEl.hidden = false;
 
           const fragment = document.createDocumentFragment();
           fragment.appendChild(buildRowHeader("ESTADO"));
 
-          absentGuests.forEach(function (guest) {
+          filteredAbsent.forEach(function (guest) {
             const category = categoriesById[guest.categoryId];
             const row = document.createElement("button");
             row.type = "button";
@@ -7703,6 +8374,7 @@
             fsCountManageEl.textContent = String(guests.length);
           }
           populateManageCategoryOptions(true);
+          applyBoardSearchFilter();
           renderAttendingView();
           renderSpousesView();
           renderAbsentView();
@@ -7791,6 +8463,55 @@
 
           directoryEl.appendChild(fragment);
           updateCounters();
+        }
+
+        function applyBoardSearchFilter() {
+          const normalizedQuery = normalizeSearchText(sharedSearchQuery);
+
+          const matchedGuests = guests.filter(function (guest) {
+            return guestMatchesSearch(guest, normalizedQuery);
+          });
+          const matchedSet = {};
+          matchedGuests.forEach(function (g) {
+            matchedSet[String(g.id)] = true;
+          });
+
+          const columns = Array.prototype.slice.call(
+            directoryEl.querySelectorAll(".board-column")
+          );
+          columns.forEach(function (colEl) {
+            let visibleSections = 0;
+            const sections = Array.prototype.slice.call(
+              colEl.querySelectorAll(".category-section")
+            );
+            sections.forEach(function (sectionEl) {
+              const cards = Array.prototype.slice.call(
+                sectionEl.querySelectorAll(".guest-card")
+              );
+              let visibleCards = 0;
+              cards.forEach(function (cardEl) {
+                const isMatch = Boolean(matchedSet[cardEl.dataset.guestId]);
+                cardEl.hidden = !isMatch;
+                if (isMatch) visibleCards += 1;
+              });
+              const countEl = sectionEl.querySelector(".category-count");
+              if (countEl) {
+                countEl.textContent = normalizedQuery
+                  ? "(" + visibleCards + "/" + cards.length + ")"
+                  : "(" + cards.length + ")";
+              }
+              sectionEl.hidden = Boolean(normalizedQuery) && visibleCards === 0;
+              if (!sectionEl.hidden) visibleSections += 1;
+            });
+            colEl.hidden = Boolean(normalizedQuery) && visibleSections === 0;
+          });
+
+          if (boardSearchEmptyEl) {
+            boardSearchEmptyEl.hidden =
+              !normalizedQuery || matchedGuests.length > 0;
+          }
+          renderTopbarSearchPopover();
+          syncBoardScrollCursor();
         }
 
         function setModalSelection(optionValue, shouldFocusInput) {
@@ -8179,6 +8900,99 @@
             syncBoardScrollCursor();
           });
         }
+
+        function setSharedSearchQuery(nextQuery, sourceInputEl) {
+          sharedSearchQuery = String(nextQuery || "").toUpperCase();
+          [topbarSearchInput, fsTopbarSearchInput].forEach(function (inp) {
+            if (inp && inp !== sourceInputEl && inp.value !== sharedSearchQuery) {
+              inp.value = sharedSearchQuery;
+            }
+          });
+          applyBoardSearchFilter();
+          renderAttendingView();
+          renderSpousesView();
+          renderAbsentView();
+          renderTopbarSearchPopover();
+          syncBoardScrollCursor();
+        }
+
+        function bindTopbarSearchInput(inputEl, clearBtn) {
+          if (inputEl) {
+            inputEl.addEventListener("focus", function () {
+              activeSearchPopoverOpen = true;
+              renderTopbarSearchPopover();
+            });
+
+            inputEl.addEventListener("input", function () {
+              const start = inputEl.selectionStart;
+              const end = inputEl.selectionEnd;
+              const upper = inputEl.value.toUpperCase();
+              if (inputEl.value !== upper) {
+                inputEl.value = upper;
+                if (typeof start === "number" && typeof end === "number") {
+                  inputEl.setSelectionRange(start, end);
+                }
+              }
+              activeSearchPopoverOpen = true;
+              setSharedSearchQuery(upper, inputEl);
+            });
+
+            inputEl.addEventListener("keydown", function (event) {
+              if (event.key === "Escape") {
+                activeSearchPopoverOpen = false;
+                renderTopbarSearchPopover();
+                inputEl.blur();
+              } else if (event.key === "Enter") {
+                const scoped = getScopedGuestsForCurrentTab();
+                const norm = normalizeSearchText(sharedSearchQuery);
+                const firstMatch = scoped.list.find(function (g) {
+                  return guestMatchesSearch(g, norm);
+                });
+                if (firstMatch) {
+                  event.preventDefault();
+                  activeSearchPopoverOpen = false;
+                  renderTopbarSearchPopover();
+                  openModal(firstMatch.id, inputEl);
+                }
+              }
+            });
+          }
+
+          if (clearBtn) {
+            clearBtn.addEventListener("click", function () {
+              setSharedSearchQuery("", null);
+              if (inputEl) inputEl.focus();
+            });
+          }
+        }
+
+        bindTopbarSearchInput(topbarSearchInput, topbarSearchClear);
+        bindTopbarSearchInput(fsTopbarSearchInput, fsTopbarSearchClear);
+
+        [
+          btnClearBoardSearch,
+          btnClearAttendingSearch,
+          btnClearSpousesSearch,
+          btnClearAbsentSearch
+        ].forEach(function (btn) {
+          if (btn) {
+            btn.addEventListener("click", function () {
+              setSharedSearchQuery("", null);
+            });
+          }
+        });
+
+        document.addEventListener("click", function (event) {
+          if (!activeSearchPopoverOpen) return;
+          const insideDesktop =
+            topbarSearchWrap && topbarSearchWrap.contains(event.target);
+          const insideMobile =
+            fsTopbarSearchWrap && fsTopbarSearchWrap.contains(event.target);
+          if (!insideDesktop && !insideMobile) {
+            activeSearchPopoverOpen = false;
+            renderTopbarSearchPopover();
+          }
+        });
 
         btnGoBoardAttending.addEventListener("click", function () {
           switchTab("board");
