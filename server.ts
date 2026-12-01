@@ -388,6 +388,41 @@ async function startServer(): Promise<void> {
   }, 10 * 60 * 1000).unref();
 
   if (process.env.NODE_ENV !== 'production') {
+    app.get('/@vite/client', (_req: Request, res: Response) => {
+      res.type('application/javascript');
+      res.send(`
+export class ErrorOverlay extends HTMLElement {}
+export function createHotContext() {
+  const noop = () => {};
+  return {
+    data: {},
+    accept: noop,
+    acceptExports: noop,
+    dispose: noop,
+    prune: noop,
+    invalidate: noop,
+    decline: noop,
+    on: noop,
+    off: noop,
+    send: noop,
+  };
+}
+export function injectQuery(id) { return id; }
+export function removeStyle(id) {
+  const el = document.querySelector(\`style[data-vite-dev-id="\${id}"]\`);
+  if (el) el.remove();
+}
+export function updateStyle(id, content) {
+  let el = document.querySelector(\`style[data-vite-dev-id="\${id}"]\`);
+  if (!el) {
+    el = document.createElement('style');
+    el.setAttribute('data-vite-dev-id', id);
+    document.head.appendChild(el);
+  }
+  el.textContent = content;
+}
+`);
+    });
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false, ws: false },
