@@ -1,4 +1,5 @@
 import { registerSW } from 'virtual:pwa-register';
+import './exportLists';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
