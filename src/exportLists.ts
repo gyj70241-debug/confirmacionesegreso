@@ -30,6 +30,13 @@ export interface ExportGuestInput {
   companion?: string;
 }
 
+export interface ExportDocumentOptions {
+  city?: string;
+  customDate?: string;
+  signerName?: string;
+  signerTitle?: string;
+}
+
 interface TableColumnSpec {
   header: string;
   widthPct: number;
@@ -140,18 +147,32 @@ const INSTITUTIONAL_LINES = [
   'BOLIVIA',
 ] as const;
 
-const COMMANDER_NAME = 'Gral. Brig. José Jhonny Pardo Pardo';
-const COMMANDER_TITLE = 'COMANDANTE DE LA ECEME.';
+const DEFAULT_CITY = 'Cochabamba';
+const DEFAULT_COMMANDER_NAME = 'Gral. Brig. José Jhonny Pardo Pardo';
+const DEFAULT_COMMANDER_TITLE = 'COMANDANTE DE LA ECEME.';
 
 function padTwo(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-function formatCochabambaDate(date: Date = new Date()): string {
+function formatDocumentDate(options?: ExportDocumentOptions, date: Date = new Date()): string {
+  const customDate = (options?.customDate || '').trim();
+  if (customDate) {
+    return customDate;
+  }
+  const city = (options?.city || '').trim() || DEFAULT_CITY;
   const day = padTwo(date.getDate());
   const month = SPANISH_MONTHS[date.getMonth()] || 'enero';
   const year = date.getFullYear();
-  return `Cochabamba, ${day} de ${month} de ${year}.`;
+  return `${city}, ${day} de ${month} de ${year}.`;
+}
+
+function resolveSignerName(options?: ExportDocumentOptions): string {
+  return (options?.signerName || '').trim() || DEFAULT_COMMANDER_NAME;
+}
+
+function resolveSignerTitle(options?: ExportDocumentOptions): string {
+  return (options?.signerTitle || '').trim().toUpperCase() || DEFAULT_COMMANDER_TITLE;
 }
 
 export function splitRankAndName(rawName: string): { grade: string; fullName: string } {
@@ -347,7 +368,8 @@ const BLACK_CELL_BORDER = {
 
 async function downloadWordDocument(
   spec: ListSpec,
-  rows: Array<[string, string, string, string, string, string]>
+  rows: Array<[string, string, string, string, string, string]>,
+  options?: ExportDocumentOptions
 ): Promise<void> {
   const headerBlockWidthDxa = 5600; // Matches exact width of line 1 at top-left
 
@@ -516,7 +538,7 @@ async function downloadWordDocument(
     keepNext: true,
     children: [
       new TextRun({
-        text: formatCochabambaDate(),
+        text: formatDocumentDate(options),
         font: 'Arial',
         size: 21, // 10.5pt
         bold: false,
@@ -531,7 +553,7 @@ async function downloadWordDocument(
     keepNext: true,
     children: [
       new TextRun({
-        text: COMMANDER_NAME,
+        text: resolveSignerName(options),
         font: 'Arial',
         size: 21, // 10.5pt
         bold: false,
@@ -545,7 +567,7 @@ async function downloadWordDocument(
     spacing: { before: 0, after: 0 },
     children: [
       new TextRun({
-        text: COMMANDER_TITLE,
+        text: resolveSignerTitle(options),
         font: 'Arial',
         size: 21, // 10.5pt
         bold: true,
@@ -589,7 +611,8 @@ async function downloadWordDocument(
 
 function downloadPdfDocument(
   spec: ListSpec,
-  rows: Array<[string, string, string, string, string, string]>
+  rows: Array<[string, string, string, string, string, string]>,
+  options?: ExportDocumentOptions
 ): void {
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -713,18 +736,18 @@ function downloadPdfDocument(
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10.5);
   doc.setTextColor(0, 0, 0);
-  doc.text(formatCochabambaDate(), pageWidth - PDF_MARGIN_LR_MM, dateY, {
+  doc.text(formatDocumentDate(options), pageWidth - PDF_MARGIN_LR_MM, dateY, {
     align: 'right',
   });
 
   const signNameY = dateY + 20;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10.5);
-  doc.text(COMMANDER_NAME, pageWidth / 2, signNameY, { align: 'center' });
+  doc.text(resolveSignerName(options), pageWidth / 2, signNameY, { align: 'center' });
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
-  doc.text(COMMANDER_TITLE, pageWidth / 2, signNameY + 4.6, { align: 'center' });
+  doc.text(resolveSignerTitle(options), pageWidth / 2, signNameY + 4.6, { align: 'center' });
 
   doc.save(`${spec.fileBase}.pdf`);
 }
@@ -732,17 +755,18 @@ function downloadPdfDocument(
 export async function exportNominalList(
   listType: ExportListType,
   format: ExportFormat,
-  guests: ExportGuestInput[]
+  guests: ExportGuestInput[],
+  options?: ExportDocumentOptions
 ): Promise<void> {
   const spec = getListSpec(listType);
   const rows = buildRowsForExport(spec, guests);
 
   if (format === 'word') {
-    await downloadWordDocument(spec, rows);
+    await downloadWordDocument(spec, rows, options);
     return;
   }
 
-  downloadPdfDocument(spec, rows);
+  downloadPdfDocument(spec, rows, options);
 }
 
 declare global {
@@ -750,7 +774,8 @@ declare global {
     ecemeExportList?: (
       listType: ExportListType,
       format: ExportFormat,
-      guests: ExportGuestInput[]
+      guests: ExportGuestInput[],
+      options?: ExportDocumentOptions
     ) => Promise<void>;
   }
 }

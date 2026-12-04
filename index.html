@@ -4279,17 +4279,8 @@
         color: #ffe4e8;
       }
 
-      .manage-toolbar {
+      .manage-toolbar-legacy-unused {
         display: grid;
-        grid-template-columns: minmax(240px, 1.15fr) minmax(240px, 1fr);
-        gap: 10px;
-        padding: 12px 14px;
-        margin-bottom: 10px;
-        border-radius: 8px;
-        background: rgba(18, 5, 10, 0.88);
-        border: 1px solid rgba(212, 175, 55, 0.45);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
       }
 
       .manage-row-header,
@@ -4461,6 +4452,344 @@
         color: #f3df9b;
       }
 
+      /* SUBPESTAÑAS Y TARJETAS DEL PANEL DE CONTROL */
+      .control-subtabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        margin-bottom: 14px;
+        border-radius: 8px;
+        background: rgba(16, 4, 9, 0.88);
+        border: 1px solid rgba(230, 184, 60, 0.48);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .control-subtab {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 38px;
+        padding: 8px 15px;
+        border-radius: 6px;
+        border: 1px solid rgba(230, 184, 60, 0.38);
+        background: rgba(34, 8, 16, 0.84);
+        color: #f4df9a;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background-color 140ms var(--ease),
+          border-color 140ms var(--ease),
+          color 140ms var(--ease),
+          box-shadow 140ms var(--ease);
+      }
+
+      .control-subtab:hover {
+        border-color: #ffe885;
+        color: #ffffff;
+        background: rgba(62, 12, 26, 0.94);
+      }
+
+      .control-subtab.is-active {
+        background: linear-gradient(180deg, #ffe770 0%, #e4b122 58%, #b37a0b 100%);
+        border-color: #fff3b5;
+        color: #1f0c00;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.65),
+          0 3px 10px rgba(0, 0, 0, 0.48);
+      }
+
+      .control-panel[hidden] {
+        display: none !important;
+      }
+
+      .manage-toolbar {
+        display: grid;
+        grid-template-columns: minmax(210px, 1fr) minmax(195px, 0.85fr) minmax(240px, 1.15fr);
+        gap: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        background: rgba(18, 5, 10, 0.88);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .manage-edited-tag {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 5px;
+        border-radius: 3px;
+        background: rgba(56, 189, 248, 0.16);
+        border: 1px solid rgba(125, 211, 252, 0.65);
+        color: #bae6fd;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9px;
+        font-weight: 800;
+        vertical-align: middle;
+      }
+
+      .manage-edit-btn {
+        appearance: none;
+        min-height: 32px;
+        padding: 0 11px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, #f3c64f 0%, #c89116 100%);
+        border: 1px solid #fff2b2;
+        border-bottom: 2.5px solid #6b4704;
+        color: #1b0a00;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          filter 120ms var(--ease),
+          transform 120ms var(--ease),
+          box-shadow 120ms var(--ease);
+      }
+
+      .manage-edit-btn:hover {
+        filter: brightness(1.08);
+        box-shadow: 0 0 12px rgba(255, 224, 102, 0.48);
+      }
+
+      .manage-input.is-mixed-case {
+        text-transform: none;
+      }
+
+      .control-settings-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .control-card {
+        background: linear-gradient(
+          180deg,
+          rgba(28, 8, 14, 0.94) 0%,
+          rgba(16, 4, 8, 0.96) 100%
+        );
+        border: 1.5px solid rgba(230, 184, 60, 0.72);
+        border-bottom: 3.5px solid #9c6a12;
+        border-radius: 10px;
+        padding: 16px 18px;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 238, 170, 0.2),
+          0 12px 28px rgba(0, 0, 0, 0.56);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .control-fields-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .control-switch-list {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .control-switch-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 10px 12px;
+        border-radius: 7px;
+        background: rgba(12, 4, 8, 0.72);
+        border: 1px solid rgba(230, 184, 60, 0.32);
+        cursor: pointer;
+      }
+
+      .control-switch-row:hover {
+        border-color: rgba(255, 224, 112, 0.6);
+      }
+
+      .control-switch-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .control-switch-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #fff3c4;
+      }
+
+      .control-switch-desc {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: rgba(244, 223, 154, 0.75);
+      }
+
+      .control-switch-input {
+        appearance: none;
+        position: relative;
+        width: 44px;
+        height: 24px;
+        flex-shrink: 0;
+        border-radius: 999px;
+        background: rgba(82, 24, 36, 0.9);
+        border: 1.5px solid rgba(230, 184, 60, 0.55);
+        cursor: pointer;
+        transition:
+          background-color 150ms var(--ease),
+          border-color 150ms var(--ease);
+      }
+
+      .control-switch-input::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #f5d26b;
+        transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+      }
+
+      .control-switch-input:checked {
+        background: #15803d;
+        border-color: #86efac;
+      }
+
+      .control-switch-input:checked::after {
+        transform: translateX(20px);
+        background: #ffffff;
+      }
+
+      .control-actions-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .control-btn-secondary {
+        appearance: none;
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 6px;
+        border: 1.5px solid rgba(230, 184, 60, 0.65);
+        background: rgba(28, 10, 16, 0.92);
+        color: #ffe373;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          border-color 140ms var(--ease),
+          background-color 140ms var(--ease);
+      }
+
+      .control-btn-secondary:hover {
+        border-color: #fff2b2;
+        background: rgba(54, 14, 24, 0.96);
+        color: #ffffff;
+      }
+
+      .control-backup-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .control-action-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 12px 14px;
+        border-radius: 7px;
+        background: rgba(12, 4, 8, 0.72);
+        border: 1px solid rgba(230, 184, 60, 0.34);
+      }
+
+      .control-action-item + .control-action-item {
+        margin-top: 10px;
+      }
+
+      .control-action-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        flex: 1;
+        min-width: 210px;
+      }
+
+      .control-action-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: #fff3c4;
+        letter-spacing: 0.04em;
+      }
+
+      .control-action-desc {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: rgba(244, 223, 154, 0.78);
+        line-height: 1.35;
+      }
+
+      .control-inline-confirm {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .control-inline-confirm[hidden] {
+        display: none !important;
+      }
+
+      .edit-guest-footer {
+        grid-template-columns: auto 1fr 1fr;
+      }
+
+      .btn-restore-guest {
+        background-color: #fffbeb;
+        border: 1px solid #d97706;
+        color: #92400e;
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+
+      .btn-restore-guest:hover {
+        background-color: #fef3c7;
+        border-color: #b45309;
+      }
+
+      .btn-restore-guest[hidden] {
+        display: none !important;
+      }
+
       @media (max-width: 1180px) {
         .manage-form-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4473,7 +4802,13 @@
 
       @media (max-width: 920px) {
         .manage-form-grid,
-        .manage-toolbar {
+        .manage-toolbar,
+        .control-settings-grid,
+        .control-backup-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .edit-guest-footer {
           grid-template-columns: 1fr;
         }
 
@@ -5818,7 +6153,7 @@
           aria-selected="false"
           aria-controls="manage-view"
         >
-          <span>AÑADIR / ELIMINAR</span>
+          <span>PANEL DE CONTROL</span>
           <span class="tab-count" id="tab-manage-count">133</span>
         </button>
       </nav>
@@ -5944,7 +6279,7 @@
           NO ASIST. (<span id="fs-count-absent">0</span>)
         </button>
         <button type="button" class="fs-mini-tab" data-fs-tab="manage">
-          GESTIONAR (<span id="fs-count-manage">133</span>)
+          CONTROL (<span id="fs-count-manage">133</span>)
         </button>
       </div>
       <div class="topbar-search is-fs" id="fs-topbar-search" role="search">
@@ -6341,9 +6676,9 @@
       <div class="spouses-inner">
         <div class="spouses-header">
           <div class="spouses-heading">
-            <h2 class="spouses-title">AÑADIR O ELIMINAR INVITADOS POR CATEGORÍA</h2>
+            <h2 class="spouses-title">PANEL DE CONTROL — DIRECTORIO Y AJUSTES</h2>
             <p class="spouses-subtitle">
-              AGREGUE NUEVOS INVITADOS EN LA CATEGORÍA CORRESPONDIENTE O ELIMINE REGISTROS DEL TABLERO GENERAL CON ACTUALIZACIÓN INMEDIATA
+              AÑADA, EDITE O ELIMINE INVITADOS POR CATEGORÍA, CONFIGURE EL COMPORTAMIENTO DE LA APLICACIÓN Y PERSONALICE LOS DOCUMENTOS WORD / PDF
             </p>
           </div>
           <div class="spouses-summary">
@@ -6352,93 +6687,353 @@
               <span class="spouses-metric-value" id="manage-total-count">133</span>
             </div>
             <div class="spouses-metric">
+              <span class="spouses-metric-label">EDITADOS / AÑADIDOS</span>
+              <span class="spouses-metric-value" id="manage-modified-count">0</span>
+            </div>
+            <div class="spouses-metric">
               <span class="spouses-metric-label">MOSTRANDO EN LISTA</span>
               <span class="spouses-metric-value" id="manage-filtered-count">133</span>
             </div>
           </div>
         </div>
 
-        <form class="manage-add-card" id="manage-add-form" novalidate>
-          <div class="manage-card-head">
-            <h3 class="manage-card-title">AÑADIR NUEVO INVITADO AL TABLERO GENERAL</h3>
-            <span class="manage-card-hint">SE INCORPORARÁ AUTOMÁTICAMENTE EN LA CATEGORÍA ELEGIDA</span>
-          </div>
-          <div class="manage-form-grid">
-            <div class="manage-field">
-              <label class="manage-label" for="manage-category-select">CATEGORÍA *</label>
-              <select class="manage-input manage-select" id="manage-category-select" required></select>
-            </div>
-            <div class="manage-field">
-              <label class="manage-label" for="manage-name-input">GRADO Y NOMBRE COMPLETO *</label>
-              <input
-                type="text"
-                class="manage-input"
-                id="manage-name-input"
-                maxlength="160"
-                placeholder="EJ. SR. CNL. DAEN. JUAN PÉREZ MAMANI"
-                autocomplete="off"
-                required
-              />
-            </div>
-            <div class="manage-field">
-              <label class="manage-label" for="manage-cargo-input">CARGO / INSTITUCIÓN (OPCIONAL)</label>
-              <input
-                type="text"
-                class="manage-input"
-                id="manage-cargo-input"
-                maxlength="200"
-                placeholder="EJ. COMANDANTE DE UNIDAD"
-                autocomplete="off"
-              />
-            </div>
-            <div class="manage-field">
-              <label class="manage-label" for="manage-phone-input">TELÉFONO / ENLACE (OPCIONAL)</label>
-              <input
-                type="text"
-                class="manage-input"
-                id="manage-phone-input"
-                maxlength="100"
-                placeholder="EJ. 71500000 - AYUDANTE"
-                autocomplete="off"
-              />
-            </div>
-            <button type="submit" class="manage-add-btn" id="btn-add-guest">
-              + AÑADIR AL TABLERO
-            </button>
-          </div>
-          <p class="manage-feedback" id="manage-feedback" role="status" aria-live="polite" hidden></p>
-        </form>
+        <div class="control-subtabs" role="tablist" aria-label="SECCIONES DEL PANEL DE CONTROL">
+          <button
+            type="button"
+            class="control-subtab is-active"
+            id="control-subtab-guests"
+            data-control-subtab="guests"
+            role="tab"
+            aria-selected="true"
+            aria-controls="control-panel-guests"
+          >
+            INVITADOS (AÑADIR / EDITAR)
+          </button>
+          <button
+            type="button"
+            class="control-subtab"
+            id="control-subtab-settings"
+            data-control-subtab="settings"
+            role="tab"
+            aria-selected="false"
+            aria-controls="control-panel-settings"
+          >
+            AJUSTES DEL SISTEMA Y DOCUMENTOS
+          </button>
+          <button
+            type="button"
+            class="control-subtab"
+            id="control-subtab-backup"
+            data-control-subtab="backup"
+            role="tab"
+            aria-selected="false"
+            aria-controls="control-panel-backup"
+          >
+            RESPALDO Y REINICIO
+          </button>
+        </div>
 
-        <div class="manage-toolbar" aria-label="FILTROS DE INVITADOS">
-          <div class="manage-field">
-            <label class="manage-label" for="manage-filter-category">FILTRAR POR CATEGORÍA</label>
-            <select class="manage-input manage-select" id="manage-filter-category"></select>
+        <div class="control-panel" id="control-panel-guests" role="tabpanel" aria-labelledby="control-subtab-guests">
+          <form class="manage-add-card" id="manage-add-form" novalidate>
+            <div class="manage-card-head">
+              <h3 class="manage-card-title">AÑADIR NUEVO INVITADO AL TABLERO GENERAL</h3>
+              <span class="manage-card-hint">SE INCORPORARÁ AUTOMÁTICAMENTE EN LA CATEGORÍA ELEGIDA</span>
+            </div>
+            <div class="manage-form-grid">
+              <div class="manage-field">
+                <label class="manage-label" for="manage-category-select">CATEGORÍA *</label>
+                <select class="manage-input manage-select" id="manage-category-select" required></select>
+              </div>
+              <div class="manage-field">
+                <label class="manage-label" for="manage-name-input">GRADO Y NOMBRE COMPLETO *</label>
+                <input
+                  type="text"
+                  class="manage-input"
+                  id="manage-name-input"
+                  maxlength="160"
+                  placeholder="EJ. SR. CNL. DAEN. JUAN PÉREZ MAMANI"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="manage-field">
+                <label class="manage-label" for="manage-cargo-input">CARGO / INSTITUCIÓN (OPCIONAL)</label>
+                <input
+                  type="text"
+                  class="manage-input"
+                  id="manage-cargo-input"
+                  maxlength="200"
+                  placeholder="EJ. COMANDANTE DE UNIDAD"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="manage-field">
+                <label class="manage-label" for="manage-phone-input">TELÉFONO / ENLACE (OPCIONAL)</label>
+                <input
+                  type="text"
+                  class="manage-input"
+                  id="manage-phone-input"
+                  maxlength="100"
+                  placeholder="EJ. 71500000 - AYUDANTE"
+                  autocomplete="off"
+                />
+              </div>
+              <button type="submit" class="manage-add-btn" id="btn-add-guest">
+                + AÑADIR AL TABLERO
+              </button>
+            </div>
+            <p class="manage-feedback" id="manage-feedback" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <div class="manage-toolbar" aria-label="FILTROS DE INVITADOS">
+            <div class="manage-field">
+              <label class="manage-label" for="manage-filter-category">FILTRAR POR CATEGORÍA</label>
+              <select class="manage-input manage-select" id="manage-filter-category"></select>
+            </div>
+            <div class="manage-field">
+              <label class="manage-label" for="manage-filter-status">FILTRAR POR ESTADO / ORIGEN</label>
+              <select class="manage-input manage-select" id="manage-filter-status">
+                <option value="ALL">TODOS LOS INVITADOS</option>
+                <option value="MODIFIED">SOLO EDITADOS O AÑADIDOS</option>
+                <option value="PENDIENTE">PENDIENTES DE CONFIRMAR</option>
+                <option value="ATTEND">CONFIRMADOS (ASISTEN)</option>
+                <option value="PAREJA">ASISTEN CON ESPOSA</option>
+                <option value="NO_ASISTE">NO ASISTEN</option>
+              </select>
+            </div>
+            <div class="manage-field">
+              <label class="manage-label" for="manage-search-input">BUSCAR INVITADO PARA EDITAR O ELIMINAR</label>
+              <input
+                type="search"
+                class="manage-input"
+                id="manage-search-input"
+                maxlength="100"
+                placeholder="ESCRIBA NOMBRE, CARGO O NÚMERO..."
+                autocomplete="off"
+              />
+            </div>
           </div>
-          <div class="manage-field">
-            <label class="manage-label" for="manage-search-input">BUSCAR INVITADO PARA EDITAR O ELIMINAR</label>
-            <input
-              type="search"
-              class="manage-input"
-              id="manage-search-input"
-              maxlength="100"
-              placeholder="ESCRIBA NOMBRE, CARGO O NÚMERO..."
-              autocomplete="off"
-            />
+
+          <div
+            class="spouses-grid"
+            id="manage-grid"
+            aria-label="LISTA DE INVITADOS POR CATEGORÍA PARA ADMINISTRACIÓN"
+            hidden
+          ></div>
+
+          <div class="spouses-empty" id="manage-empty" hidden>
+            <p class="spouses-empty-title">NO SE ENCONTRARON INVITADOS CON ESE FILTRO</p>
+            <p class="spouses-empty-desc">
+              CAMBIE LA CATEGORÍA SELECCIONADA O LIMPIE EL BUSCADOR PARA VER LOS INVITADOS DEL TABLERO GENERAL.
+            </p>
           </div>
         </div>
 
-        <div
-          class="spouses-grid"
-          id="manage-grid"
-          aria-label="LISTA DE INVITADOS POR CATEGORÍA PARA ADMINISTRACIÓN"
-          hidden
-        ></div>
+        <div class="control-panel" id="control-panel-settings" role="tabpanel" aria-labelledby="control-subtab-settings" hidden>
+          <form id="control-settings-form" novalidate>
+            <div class="control-settings-grid">
+              <div class="control-card">
+                <div class="manage-card-head">
+                  <h3 class="manage-card-title">AJUSTES DEL TABLERO Y CONFIRMACIÓN</h3>
+                  <span class="manage-card-hint">SINCRONIZADO EN TIEMPO REAL</span>
+                </div>
+                <div class="control-fields-stack">
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-event-title">TÍTULO PRINCIPAL DEL ENCABEZADO</label>
+                    <input
+                      type="text"
+                      class="manage-input"
+                      id="setting-event-title"
+                      maxlength="160"
+                      placeholder="ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026"
+                      autocomplete="off"
+                    />
+                  </div>
 
-        <div class="spouses-empty" id="manage-empty" hidden>
-          <p class="spouses-empty-title">NO SE ENCONTRARON INVITADOS CON ESE FILTRO</p>
-          <p class="spouses-empty-desc">
-            CAMBIE LA CATEGORÍA SELECCIONADA O LIMPIE EL BUSCADOR PARA VER LOS INVITADOS DEL TABLERO GENERAL.
-          </p>
+                  <div class="control-switch-list">
+                    <label class="control-switch-row" for="setting-show-phone-board">
+                      <span class="control-switch-info">
+                        <span class="control-switch-title">MOSTRAR TELÉFONO / CONTACTO EN EL TABLERO GENERAL</span>
+                        <span class="control-switch-desc">OCULTARLO MANTIENE LAS TARJETAS MÁS COMPACTAS SIN AFECTAR MODAL NI EXPORTACIONES</span>
+                      </span>
+                      <input type="checkbox" class="control-switch-input" id="setting-show-phone-board" />
+                    </label>
+
+                    <label class="control-switch-row" for="setting-require-spouse-name">
+                      <span class="control-switch-info">
+                        <span class="control-switch-title">EXIGIR NOMBRE DE LA ESPOSA AL CONFIRMAR CON PAREJA</span>
+                        <span class="control-switch-desc">IMPIDE GUARDAR "ASISTIRÁ CON PAREJA" SI EL NOMBRE DEL ACOMPAÑANTE ESTÁ VACÍO</span>
+                      </span>
+                      <input type="checkbox" class="control-switch-input" id="setting-require-spouse-name" />
+                    </label>
+
+                    <label class="control-switch-row" for="setting-auto-fullscreen">
+                      <span class="control-switch-info">
+                        <span class="control-switch-title">PANTALLA COMPLETA AUTOMÁTICA EN CELULARES Y TABLETS</span>
+                        <span class="control-switch-desc">ACTIVA EL MODO COMPACTO EN PANTALLAS TÁCTILES PEQUEÑAS PARA MAYOR ESPACIO</span>
+                      </span>
+                      <input type="checkbox" class="control-switch-input" id="setting-auto-fullscreen" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-card">
+                <div class="manage-card-head">
+                  <h3 class="manage-card-title">FORMATO DE DOCUMENTOS WORD Y PDF</h3>
+                  <span class="manage-card-hint">PIE DE FECHA Y FIRMA OFICIAL</span>
+                </div>
+                <div class="control-fields-stack">
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-doc-city">CIUDAD DE EMISIÓN EN DOCUMENTOS</label>
+                    <input
+                      type="text"
+                      class="manage-input is-mixed-case"
+                      id="setting-doc-city"
+                      maxlength="80"
+                      placeholder="Cochabamba"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-doc-date-mode">FECHA EN LISTAS EXPORTADAS</label>
+                    <select class="manage-input manage-select" id="setting-doc-date-mode">
+                      <option value="auto">FECHA ACTUAL AUTOMÁTICA (EJ. COCHABAMBA, 04 DE DICIEMBRE DE 2026.)</option>
+                      <option value="custom">FECHA PERSONALIZADA FIJA</option>
+                    </select>
+                  </div>
+
+                  <div class="manage-field" id="setting-doc-custom-date-wrap" hidden>
+                    <label class="manage-label" for="setting-doc-custom-date">TEXTO DE FECHA PERSONALIZADA</label>
+                    <input
+                      type="text"
+                      class="manage-input is-mixed-case"
+                      id="setting-doc-custom-date"
+                      maxlength="120"
+                      placeholder="Ej. Cochabamba, 12 de diciembre de 2026."
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-signer-name">NOMBRE DE LA AUTORIDAD FIRMANTE</label>
+                    <input
+                      type="text"
+                      class="manage-input is-mixed-case"
+                      id="setting-signer-name"
+                      maxlength="140"
+                      placeholder="Gral. Brig. José Jhonny Pardo Pardo"
+                      autocomplete="off"
+                    />
+                  </div>
+
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-signer-title">CARGO DE LA AUTORIDAD FIRMANTE</label>
+                    <input
+                      type="text"
+                      class="manage-input"
+                      id="setting-signer-title"
+                      maxlength="140"
+                      placeholder="COMANDANTE DE LA ECEME."
+                      autocomplete="off"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="control-actions-bar">
+                <button type="button" class="control-btn-secondary" id="btn-reset-settings">
+                  RESTABLECER VALORES POR DEFECTO
+                </button>
+                <button type="submit" class="manage-add-btn" id="btn-save-settings">
+                  GUARDAR AJUSTES
+                </button>
+              </div>
+              <p class="manage-feedback" id="settings-feedback" role="status" aria-live="polite" hidden></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="control-panel" id="control-panel-backup" role="tabpanel" aria-labelledby="control-subtab-backup" hidden>
+          <div class="control-backup-grid">
+            <div class="control-card">
+              <div class="manage-card-head">
+                <h3 class="manage-card-title">COPIA DE SEGURIDAD (JSON)</h3>
+                <span class="manage-card-hint">ASISTENCIAS, INVITADOS Y AJUSTES</span>
+              </div>
+
+              <div class="control-action-item">
+                <div class="control-action-meta">
+                  <span class="control-action-title">EXPORTAR RESPALDO COMPLETO</span>
+                  <span class="control-action-desc">DESCARGA UN ARCHIVO .JSON CON TODAS LAS CONFIRMACIONES, EDICIONES, ALTAS Y AJUSTES ACTUALES.</span>
+                </div>
+                <button type="button" class="manage-add-btn" id="btn-export-backup">
+                  DESCARGAR .JSON
+                </button>
+              </div>
+
+              <div class="control-action-item">
+                <div class="control-action-meta">
+                  <span class="control-action-title">IMPORTAR RESPALDO DESDE ARCHIVO</span>
+                  <span class="control-action-desc">RESTAURA LOS DATOS DE UN ARCHIVO .JSON EXPORTADO PREVIAMENTE EN ESTA APLICACIÓN.</span>
+                </div>
+                <button type="button" class="control-btn-secondary" id="btn-import-backup">
+                  CARGAR ARCHIVO .JSON
+                </button>
+                <input type="file" id="backup-file-input" accept=".json,application/json" hidden />
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="manage-card-head">
+                <h3 class="manage-card-title">REINICIO Y RESTAURACIÓN</h3>
+                <span class="manage-card-hint">REQUIERE DOBLE CONFIRMACIÓN</span>
+              </div>
+
+              <div class="control-action-item">
+                <div class="control-action-meta">
+                  <span class="control-action-title">REINICIAR CONFIRMACIONES A PENDIENTE</span>
+                  <span class="control-action-desc">PONE A TODOS LOS INVITADOS EN ESTADO PENDIENTE SIN BORRAR LA LISTA NI NOMBRES EDITADOS.</span>
+                </div>
+                <button type="button" class="manage-delete-btn" id="btn-reset-attendance-step1">
+                  REINICIAR ASISTENCIAS
+                </button>
+                <div class="control-inline-confirm" id="reset-attendance-confirm-group" hidden>
+                  <button type="button" class="manage-confirm-btn" id="btn-reset-attendance-confirm">
+                    CONFIRMAR REINICIO
+                  </button>
+                  <button type="button" class="manage-cancel-btn" id="btn-reset-attendance-cancel">
+                    CANCELAR
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-action-item">
+                <div class="control-action-meta">
+                  <span class="control-action-title">RESTAURAR LISTA ORIGINAL DE 133 INVITADOS</span>
+                  <span class="control-action-desc">ELIMINA ALTAS, BAJAS Y EDICIONES DE NOMBRES PARA VOLVER AL DIRECTORIO BASE DE LA ECEME.</span>
+                </div>
+                <button type="button" class="manage-delete-btn" id="btn-reset-directory-step1">
+                  RESTAURAR LISTA BASE
+                </button>
+                <div class="control-inline-confirm" id="reset-directory-confirm-group" hidden>
+                  <button type="button" class="manage-confirm-btn" id="btn-reset-directory-confirm">
+                    CONFIRMAR RESTAURACIÓN
+                  </button>
+                  <button type="button" class="manage-cancel-btn" id="btn-reset-directory-cancel">
+                    CANCELAR
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-card" id="backup-feedback-card" style="margin-top: 14px;" hidden>
+            <p class="manage-feedback" id="backup-feedback" role="status" aria-live="polite" style="margin-top: 0;"></p>
+          </div>
         </div>
       </div>
     </section>
@@ -6551,6 +7146,101 @@
           <button type="button" class="action-btn btn-cancel" id="btn-cancel">CANCELAR</button>
           <button type="button" class="action-btn btn-save" id="btn-save">GUARDAR</button>
         </div>
+      </div>
+    </div>
+
+    <!-- MODAL DE EDICIÓN DE DATOS DEL INVITADO -->
+    <div
+      class="modal-backdrop"
+      id="edit-guest-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edit-guest-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <div class="modal-header-meta" id="edit-guest-meta">INVITADO N° 001</div>
+            <h2 class="modal-guest-name" id="edit-guest-modal-title">EDITAR DATOS DEL INVITADO</h2>
+          </div>
+          <button
+            type="button"
+            class="modal-close-btn"
+            id="edit-guest-close-x"
+            aria-label="CERRAR EDICIÓN"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="edit-guest-form" novalidate>
+          <div class="modal-body">
+            <div class="guest-info-list">
+              <div class="info-row">
+                <label class="info-label" for="edit-guest-category">CATEGORÍA *</label>
+                <select id="edit-guest-category" class="modal-phone-input" required></select>
+              </div>
+              <div class="info-row">
+                <label class="info-label" for="edit-guest-name">GRADO Y NOMBRE COMPLETO *</label>
+                <input
+                  type="text"
+                  id="edit-guest-name"
+                  class="modal-phone-input"
+                  maxlength="160"
+                  placeholder="INGRESE EL GRADO Y NOMBRE COMPLETO"
+                  autocomplete="off"
+                  required
+                />
+              </div>
+              <div class="info-row">
+                <label class="info-label" for="edit-guest-cargo">CARGO / INSTITUCIÓN (OPCIONAL)</label>
+                <input
+                  type="text"
+                  id="edit-guest-cargo"
+                  class="modal-phone-input"
+                  maxlength="200"
+                  placeholder="CARGO O INSTITUCIÓN"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="info-row">
+                <label class="info-label" for="edit-guest-phone">TELÉFONO CELULAR / CONTACTO (OPCIONAL)</label>
+                <input
+                  type="text"
+                  id="edit-guest-phone"
+                  class="modal-phone-input"
+                  maxlength="100"
+                  placeholder="NÚMERO DE CELULAR O CONTACTO"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="modal-error" id="edit-guest-error" role="alert">
+              INGRESE EL GRADO Y NOMBRE COMPLETO DEL INVITADO.
+            </div>
+          </div>
+
+          <div class="modal-footer edit-guest-footer">
+            <button
+              type="button"
+              class="action-btn btn-restore-guest"
+              id="btn-edit-guest-restore"
+              hidden
+            >
+              RESTAURAR ORIGINAL
+            </button>
+            <button type="button" class="action-btn btn-cancel" id="btn-edit-guest-cancel">
+              CANCELAR
+            </button>
+            <button type="submit" class="action-btn btn-save" id="btn-edit-guest-save">
+              GUARDAR CAMBIOS
+            </button>
+          </div>
+        </form>
       </div>
     </div>
 
@@ -6768,22 +7458,44 @@
         ];
 
         const LOCAL_DIRECTORY_STORAGE_KEY = "eceme_lxxix_2026_directory_v1";
+        const LOCAL_SETTINGS_STORAGE_KEY = "eceme_lxxix_2026_settings_v1";
+
+        const DEFAULT_APP_SETTINGS = {
+          eventTitle: "ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026",
+          showPhoneOnBoard: true,
+          requireSpouseName: false,
+          autoMobileFullscreen: true,
+          docCity: "Cochabamba",
+          docDateMode: "auto",
+          docCustomDate: "",
+          signerName: "Gral. Brig. José Jhonny Pardo Pardo",
+          signerTitle: "COMANDANTE DE LA ECEME."
+        };
 
         const categoriesById = {};
         CATEGORIES.forEach(function (c) {
           categoriesById[c.id] = c;
         });
 
-        // ESTADO EN MEMORIA (LISTA BASE + ALTAS / BAJAS EN TIEMPO REAL)
+        // ESTADO EN MEMORIA (LISTA BASE + ALTAS / EDICIONES / BAJAS EN TIEMPO REAL)
         const guests = [];
         const guestsById = {};
         let customGuestsMap = {};
+        let editedGuestsMap = {};
         let deletedGuestsMap = {};
+        let lastRawAttendanceMap = {};
         let lastDirectorySignature = "";
+        let lastSettingsSignature = "";
+        let appSettings = Object.assign({}, DEFAULT_APP_SETTINGS);
         let pendingDeleteGuestId = null;
         let isDirectorySaving = false;
+        let isSettingsSaving = false;
+        let activeControlSubtab = "guests";
+        let editingGuestId = null;
+        let lastEditTriggerEl = null;
 
         // REFERENCIAS DEL DOM
+        const headerTitleEl = document.querySelector(".header-title");
         const directoryEl = document.getElementById("guest-directory");
         const attendingViewEl = document.getElementById("attending-view");
         const spousesViewEl = document.getElementById("spouses-view");
@@ -6816,7 +7528,15 @@
         const btnGoBoardAbsent = document.getElementById("btn-go-board-absent");
 
         const manageTotalCountEl = document.getElementById("manage-total-count");
+        const manageModifiedCountEl = document.getElementById("manage-modified-count");
         const manageFilteredCountEl = document.getElementById("manage-filtered-count");
+        const controlSubtabButtons = Array.prototype.slice.call(
+          document.querySelectorAll("[data-control-subtab]")
+        );
+        const controlPanelGuestsEl = document.getElementById("control-panel-guests");
+        const controlPanelSettingsEl = document.getElementById("control-panel-settings");
+        const controlPanelBackupEl = document.getElementById("control-panel-backup");
+
         const manageAddForm = document.getElementById("manage-add-form");
         const manageCategorySelect = document.getElementById("manage-category-select");
         const manageNameInput = document.getElementById("manage-name-input");
@@ -6825,9 +7545,52 @@
         const btnAddGuest = document.getElementById("btn-add-guest");
         const manageFeedbackEl = document.getElementById("manage-feedback");
         const manageFilterCategory = document.getElementById("manage-filter-category");
+        const manageFilterStatus = document.getElementById("manage-filter-status");
         const manageSearchInput = document.getElementById("manage-search-input");
         const manageGridEl = document.getElementById("manage-grid");
         const manageEmptyEl = document.getElementById("manage-empty");
+
+        const editGuestModal = document.getElementById("edit-guest-modal");
+        const editGuestForm = document.getElementById("edit-guest-form");
+        const editGuestMetaEl = document.getElementById("edit-guest-meta");
+        const editGuestCloseX = document.getElementById("edit-guest-close-x");
+        const editGuestCategorySelect = document.getElementById("edit-guest-category");
+        const editGuestNameInput = document.getElementById("edit-guest-name");
+        const editGuestCargoInput = document.getElementById("edit-guest-cargo");
+        const editGuestPhoneInput = document.getElementById("edit-guest-phone");
+        const editGuestErrorEl = document.getElementById("edit-guest-error");
+        const btnEditGuestRestore = document.getElementById("btn-edit-guest-restore");
+        const btnEditGuestCancel = document.getElementById("btn-edit-guest-cancel");
+        const btnEditGuestSave = document.getElementById("btn-edit-guest-save");
+
+        const controlSettingsForm = document.getElementById("control-settings-form");
+        const settingEventTitleInput = document.getElementById("setting-event-title");
+        const settingShowPhoneBoardInput = document.getElementById("setting-show-phone-board");
+        const settingRequireSpouseInput = document.getElementById("setting-require-spouse-name");
+        const settingAutoFullscreenInput = document.getElementById("setting-auto-fullscreen");
+        const settingDocCityInput = document.getElementById("setting-doc-city");
+        const settingDocDateModeSelect = document.getElementById("setting-doc-date-mode");
+        const settingDocCustomDateWrap = document.getElementById("setting-doc-custom-date-wrap");
+        const settingDocCustomDateInput = document.getElementById("setting-doc-custom-date");
+        const settingSignerNameInput = document.getElementById("setting-signer-name");
+        const settingSignerTitleInput = document.getElementById("setting-signer-title");
+        const btnSaveSettings = document.getElementById("btn-save-settings");
+        const btnResetSettings = document.getElementById("btn-reset-settings");
+        const settingsFeedbackEl = document.getElementById("settings-feedback");
+
+        const btnExportBackup = document.getElementById("btn-export-backup");
+        const btnImportBackup = document.getElementById("btn-import-backup");
+        const backupFileInput = document.getElementById("backup-file-input");
+        const btnResetAttendanceStep1 = document.getElementById("btn-reset-attendance-step1");
+        const resetAttendanceConfirmGroup = document.getElementById("reset-attendance-confirm-group");
+        const btnResetAttendanceConfirm = document.getElementById("btn-reset-attendance-confirm");
+        const btnResetAttendanceCancel = document.getElementById("btn-reset-attendance-cancel");
+        const btnResetDirectoryStep1 = document.getElementById("btn-reset-directory-step1");
+        const resetDirectoryConfirmGroup = document.getElementById("reset-directory-confirm-group");
+        const btnResetDirectoryConfirm = document.getElementById("btn-reset-directory-confirm");
+        const btnResetDirectoryCancel = document.getElementById("btn-reset-directory-cancel");
+        const backupFeedbackCard = document.getElementById("backup-feedback-card");
+        const backupFeedbackEl = document.getElementById("backup-feedback");
 
         const topbarSearchWrap = document.getElementById("topbar-search");
         const topbarSearchInput = document.getElementById("topbar-search-input");
@@ -7442,7 +8205,9 @@
         }
 
         function applyAutoMobileFullscreen() {
-          const shouldAutoFs = isMobileOrTabletDevice() || isNativeFullscreen();
+          const shouldAutoFs =
+            (appSettings.autoMobileFullscreen && isMobileOrTabletDevice()) ||
+            isNativeFullscreen();
           document.documentElement.classList.toggle(
             "is-app-fullscreen",
             shouldAutoFs
@@ -7458,6 +8223,7 @@
         }
 
         function tryAutoNativeFullscreenOnGesture() {
+          if (!appSettings.autoMobileFullscreen) return;
           if (!isMobileOrTabletDevice()) return;
           if (isNativeFullscreen()) return;
           requestNativeFullscreen();
@@ -7578,7 +8344,11 @@
             mainCol.appendChild(cargoEl);
           }
 
-          if (guest.phone && guest.phone.trim().length > 0) {
+          if (
+            appSettings.showPhoneOnBoard &&
+            guest.phone &&
+            guest.phone.trim().length > 0
+          ) {
             const phoneEl = document.createElement("div");
             phoneEl.className = "card-phone";
             phoneEl.appendChild(createSvgIcon("phone"));
@@ -8036,8 +8806,16 @@
         }
 
         const RAW_GUEST_IDS = {};
+        const RAW_GUESTS_BY_ID = {};
         RAW_GUESTS.forEach(function (item) {
           RAW_GUEST_IDS[String(item[0])] = true;
+          RAW_GUESTS_BY_ID[String(item[0])] = {
+            id: item[0],
+            categoryId: item[1],
+            name: item[2],
+            cargo: item[3] || "",
+            phone: item[4] || ""
+          };
         });
 
         function sanitizeCustomGuestRecord(key, rawEntry) {
@@ -8065,12 +8843,14 @@
             name: name,
             cargo: cargo,
             phone: phone,
-            createdAt: Number(rawEntry.createdAt) || 0
+            createdAt: Number(rawEntry.createdAt) || 0,
+            updatedAt: Number(rawEntry.updatedAt) || 0
           };
         }
 
-        function sanitizeDirectoryMaps(rawCustomObj, rawDeletedObj) {
+        function sanitizeDirectoryMaps(rawCustomObj, rawDeletedObj, rawEditedObj) {
           const nextCustom = {};
+          const nextEdited = {};
           const nextDeleted = {};
 
           if (rawDeletedObj && typeof rawDeletedObj === "object") {
@@ -8093,11 +8873,27 @@
             });
           }
 
-          return { custom: nextCustom, deleted: nextDeleted };
+          if (rawEditedObj && typeof rawEditedObj === "object") {
+            Object.keys(rawEditedObj).forEach(function (key) {
+              const rec = sanitizeCustomGuestRecord(key, rawEditedObj[key]);
+              if (
+                rec &&
+                RAW_GUEST_IDS[String(rec.id)] &&
+                !nextDeleted[String(rec.id)]
+              ) {
+                nextEdited[String(rec.id)] = rec;
+              }
+            });
+          }
+
+          return { custom: nextCustom, deleted: nextDeleted, edited: nextEdited };
         }
 
-        function computeDirectorySignature(customObj, deletedObj) {
+        function computeDirectorySignature(customObj, deletedObj, editedObj) {
           const customKeys = Object.keys(customObj || {}).sort(function (a, b) {
+            return Number(a) - Number(b);
+          });
+          const editedKeys = Object.keys(editedObj || {}).sort(function (a, b) {
             return Number(a) - Number(b);
           });
           const deletedKeys = Object.keys(deletedObj || {}).sort(function (a, b) {
@@ -8106,6 +8902,10 @@
           return JSON.stringify({
             c: customKeys.map(function (k) {
               const r = customObj[k];
+              return [r.id, r.categoryId, r.name, r.cargo, r.phone];
+            }),
+            e: editedKeys.map(function (k) {
+              const r = editedObj[k];
               return [r.id, r.categoryId, r.name, r.cargo, r.phone];
             }),
             d: deletedKeys
@@ -8120,10 +8920,12 @@
             if (!parsed || typeof parsed !== "object") return;
             const sanitized = sanitizeDirectoryMaps(
               parsed.customGuests,
-              parsed.deletedGuests
+              parsed.deletedGuests,
+              parsed.editedGuests
             );
             customGuestsMap = sanitized.custom;
             deletedGuestsMap = sanitized.deleted;
+            editedGuestsMap = sanitized.edited;
           } catch (_) {}
         }
 
@@ -8133,10 +8935,196 @@
               LOCAL_DIRECTORY_STORAGE_KEY,
               JSON.stringify({
                 customGuests: customGuestsMap,
+                editedGuests: editedGuestsMap,
                 deletedGuests: deletedGuestsMap
               })
             );
           } catch (_) {}
+        }
+
+        function sanitizeAppSettings(raw) {
+          const source = raw && typeof raw === "object" ? raw : {};
+          const eventTitle =
+            typeof source.eventTitle === "string" && source.eventTitle.trim()
+              ? source.eventTitle.trim().toUpperCase().slice(0, 160)
+              : DEFAULT_APP_SETTINGS.eventTitle;
+          const showPhoneOnBoard =
+            typeof source.showPhoneOnBoard === "boolean"
+              ? source.showPhoneOnBoard
+              : DEFAULT_APP_SETTINGS.showPhoneOnBoard;
+          const requireSpouseName =
+            typeof source.requireSpouseName === "boolean"
+              ? source.requireSpouseName
+              : DEFAULT_APP_SETTINGS.requireSpouseName;
+          const autoMobileFullscreen =
+            typeof source.autoMobileFullscreen === "boolean"
+              ? source.autoMobileFullscreen
+              : DEFAULT_APP_SETTINGS.autoMobileFullscreen;
+          const docCity =
+            typeof source.docCity === "string" && source.docCity.trim()
+              ? source.docCity.trim().slice(0, 80)
+              : DEFAULT_APP_SETTINGS.docCity;
+          const docDateMode = source.docDateMode === "custom" ? "custom" : "auto";
+          const docCustomDate =
+            typeof source.docCustomDate === "string"
+              ? source.docCustomDate.trim().slice(0, 120)
+              : "";
+          const signerName =
+            typeof source.signerName === "string" && source.signerName.trim()
+              ? source.signerName.trim().slice(0, 140)
+              : DEFAULT_APP_SETTINGS.signerName;
+          const signerTitle =
+            typeof source.signerTitle === "string" && source.signerTitle.trim()
+              ? source.signerTitle.trim().toUpperCase().slice(0, 140)
+              : DEFAULT_APP_SETTINGS.signerTitle;
+
+          return {
+            eventTitle: eventTitle,
+            showPhoneOnBoard: showPhoneOnBoard,
+            requireSpouseName: requireSpouseName,
+            autoMobileFullscreen: autoMobileFullscreen,
+            docCity: docCity,
+            docDateMode: docDateMode,
+            docCustomDate: docCustomDate,
+            signerName: signerName,
+            signerTitle: signerTitle
+          };
+        }
+
+        function computeSettingsSignature(settingsObj) {
+          return JSON.stringify(sanitizeAppSettings(settingsObj));
+        }
+
+        function loadLocalAppSettings() {
+          try {
+            const raw = window.localStorage.getItem(LOCAL_SETTINGS_STORAGE_KEY);
+            if (!raw) {
+              appSettings = Object.assign({}, DEFAULT_APP_SETTINGS);
+            } else {
+              appSettings = sanitizeAppSettings(JSON.parse(raw));
+            }
+          } catch (_) {
+            appSettings = Object.assign({}, DEFAULT_APP_SETTINGS);
+          }
+          lastSettingsSignature = computeSettingsSignature(appSettings);
+        }
+
+        function saveLocalAppSettings() {
+          try {
+            window.localStorage.setItem(
+              LOCAL_SETTINGS_STORAGE_KEY,
+              JSON.stringify(appSettings)
+            );
+          } catch (_) {}
+        }
+
+        function syncSettingsFormFromState() {
+          if (settingEventTitleInput) {
+            settingEventTitleInput.value = appSettings.eventTitle;
+          }
+          if (settingShowPhoneBoardInput) {
+            settingShowPhoneBoardInput.checked = appSettings.showPhoneOnBoard;
+          }
+          if (settingRequireSpouseInput) {
+            settingRequireSpouseInput.checked = appSettings.requireSpouseName;
+          }
+          if (settingAutoFullscreenInput) {
+            settingAutoFullscreenInput.checked = appSettings.autoMobileFullscreen;
+          }
+          if (settingDocCityInput) {
+            settingDocCityInput.value = appSettings.docCity;
+          }
+          if (settingDocDateModeSelect) {
+            settingDocDateModeSelect.value = appSettings.docDateMode;
+          }
+          if (settingDocCustomDateWrap) {
+            settingDocCustomDateWrap.hidden = appSettings.docDateMode !== "custom";
+          }
+          if (settingDocCustomDateInput) {
+            settingDocCustomDateInput.value = appSettings.docCustomDate;
+          }
+          if (settingSignerNameInput) {
+            settingSignerNameInput.value = appSettings.signerName;
+          }
+          if (settingSignerTitleInput) {
+            settingSignerTitleInput.value = appSettings.signerTitle;
+          }
+        }
+
+        function applyAppSettingsToUI(reRenderCards) {
+          if (headerTitleEl) {
+            headerTitleEl.textContent = appSettings.eventTitle;
+          }
+          document.title = "CONTROL DE ASISTENCIA — " + appSettings.eventTitle;
+          applyAutoMobileFullscreen();
+          syncSettingsFormFromState();
+
+          if (reRenderCards && directoryEl) {
+            guests.forEach(function (guest) {
+              const cardEl = directoryEl.querySelector(
+                '.guest-card[data-guest-id="' + guest.id + '"]'
+              );
+              if (cardEl) {
+                populateGuestCard(cardEl, guest);
+              }
+            });
+          }
+        }
+
+        function getExportOptionsFromSettings() {
+          return {
+            city: appSettings.docCity,
+            customDate:
+              appSettings.docDateMode === "custom" ? appSettings.docCustomDate : "",
+            signerName: appSettings.signerName,
+            signerTitle: appSettings.signerTitle
+          };
+        }
+
+        function showSettingsFeedback(message, isError) {
+          if (!settingsFeedbackEl) return;
+          settingsFeedbackEl.textContent = message;
+          settingsFeedbackEl.classList.remove("is-success", "is-error");
+          settingsFeedbackEl.classList.add(isError ? "is-error" : "is-success");
+          settingsFeedbackEl.hidden = false;
+        }
+
+        function showBackupFeedback(message, isError) {
+          if (!backupFeedbackEl || !backupFeedbackCard) return;
+          backupFeedbackEl.textContent = message;
+          backupFeedbackEl.classList.remove("is-success", "is-error");
+          backupFeedbackEl.classList.add(isError ? "is-error" : "is-success");
+          backupFeedbackEl.hidden = false;
+          backupFeedbackCard.hidden = false;
+        }
+
+        function switchControlSubtab(subtabName) {
+          if (subtabName === "settings" || subtabName === "backup") {
+            activeControlSubtab = subtabName;
+          } else {
+            activeControlSubtab = "guests";
+          }
+
+          const isGuests = activeControlSubtab === "guests";
+          const isSettings = activeControlSubtab === "settings";
+          const isBackup = activeControlSubtab === "backup";
+
+          controlSubtabButtons.forEach(function (btn) {
+            const match = btn.getAttribute("data-control-subtab") === activeControlSubtab;
+            btn.classList.toggle("is-active", match);
+            btn.setAttribute("aria-selected", match ? "true" : "false");
+          });
+
+          if (controlPanelGuestsEl) controlPanelGuestsEl.hidden = !isGuests;
+          if (controlPanelSettingsEl) controlPanelSettingsEl.hidden = !isSettings;
+          if (controlPanelBackupEl) controlPanelBackupEl.hidden = !isBackup;
+
+          if (isSettings) {
+            syncSettingsFormFromState();
+          }
+
+          syncBoardScrollCursor();
+          requestAnimationFrame(syncBoardScrollCursor);
         }
 
         function computeNextGuestId() {
@@ -8185,6 +9173,10 @@
         }
 
         function rebuildGuestsDirectory(rawAttendanceMap) {
+          if (rawAttendanceMap && typeof rawAttendanceMap === "object") {
+            lastRawAttendanceMap = rawAttendanceMap;
+          }
+
           const prevStates = {};
           guests.forEach(function (g) {
             prevStates[g.id] = {
@@ -8199,11 +9191,12 @@
           RAW_GUESTS.forEach(function (item) {
             const id = item[0];
             if (deletedGuestsMap[String(id)]) return;
+            const editedRec = editedGuestsMap[String(id)];
             const prev = prevStates[id];
             const fromRtdb = rawAttendanceMap
               ? parseAttendanceEntry(rawAttendanceMap[id] || rawAttendanceMap[String(id)])
               : null;
-            const basePhone = item[4] || "";
+            const basePhone = editedRec ? editedRec.phone : item[4] || "";
             const resolvedPhone =
               fromRtdb && fromRtdb.hasPhoneOverride
                 ? fromRtdb.phone
@@ -8212,12 +9205,13 @@
                 : basePhone;
             nextList.push({
               id: id,
-              categoryId: item[1],
-              name: item[2],
-              cargo: item[3],
+              categoryId: editedRec ? editedRec.categoryId : item[1],
+              name: editedRec ? editedRec.name : item[2],
+              cargo: editedRec ? editedRec.cargo : item[3],
               basePhone: basePhone,
               phone: resolvedPhone,
               isCustom: false,
+              isEdited: Boolean(editedRec),
               status: fromRtdb ? fromRtdb.status : prev ? prev.status : "PENDIENTE",
               companion: fromRtdb ? fromRtdb.companion : prev ? prev.companion : ""
             });
@@ -8250,6 +9244,7 @@
               basePhone: basePhone,
               phone: resolvedPhone,
               isCustom: true,
+              isEdited: false,
               status: fromRtdb ? fromRtdb.status : prev ? prev.status : "PENDIENTE",
               companion: fromRtdb ? fromRtdb.companion : prev ? prev.companion : ""
             });
@@ -8267,7 +9262,8 @@
 
           lastDirectorySignature = computeDirectorySignature(
             customGuestsMap,
-            deletedGuestsMap
+            deletedGuestsMap,
+            editedGuestsMap
           );
         }
 
@@ -8286,6 +9282,10 @@
 
           const prevAddVal = preserveSelection ? manageCategorySelect.value : "";
           const prevFilterVal = preserveSelection ? manageFilterCategory.value : "ALL";
+          const prevEditVal =
+            editGuestCategorySelect && preserveSelection
+              ? editGuestCategorySelect.value
+              : "";
 
           while (manageCategorySelect.firstChild) {
             manageCategorySelect.removeChild(manageCategorySelect.firstChild);
@@ -8304,6 +9304,21 @@
           });
           if (prevAddVal && categoriesById[Number(prevAddVal)]) {
             manageCategorySelect.value = prevAddVal;
+          }
+
+          if (editGuestCategorySelect) {
+            while (editGuestCategorySelect.firstChild) {
+              editGuestCategorySelect.removeChild(editGuestCategorySelect.firstChild);
+            }
+            CATEGORIES.forEach(function (c) {
+              const opt = document.createElement("option");
+              opt.value = String(c.id);
+              opt.textContent = padNumber(c.id, 2) + ". " + c.title;
+              editGuestCategorySelect.appendChild(opt);
+            });
+            if (prevEditVal && categoriesById[Number(prevEditVal)]) {
+              editGuestCategorySelect.value = prevEditVal;
+            }
           }
 
           while (manageFilterCategory.firstChild) {
@@ -8349,14 +9364,44 @@
           if (!manageGridEl || !manageEmptyEl) return;
 
           const filterCatVal = manageFilterCategory ? manageFilterCategory.value : "ALL";
+          const filterStatusVal = manageFilterStatus ? manageFilterStatus.value : "ALL";
           const query = manageSearchInput
             ? manageSearchInput.value.trim().toUpperCase()
             : "";
+
+          let modifiedCount = 0;
+          guests.forEach(function (g) {
+            if (g.isCustom || g.isEdited) {
+              modifiedCount += 1;
+            }
+          });
 
           const filtered = guests.filter(function (guest) {
             if (filterCatVal !== "ALL" && String(guest.categoryId) !== filterCatVal) {
               return false;
             }
+            if (filterStatusVal === "MODIFIED" && !guest.isCustom && !guest.isEdited) {
+              return false;
+            } else if (
+              filterStatusVal === "PENDIENTE" &&
+              guest.status !== "PENDIENTE"
+            ) {
+              return false;
+            } else if (
+              filterStatusVal === "ATTEND" &&
+              guest.status !== "SOLO" &&
+              guest.status !== "PAREJA"
+            ) {
+              return false;
+            } else if (filterStatusVal === "PAREJA" && guest.status !== "PAREJA") {
+              return false;
+            } else if (
+              filterStatusVal === "NO_ASISTE" &&
+              guest.status !== "NO_ASISTE"
+            ) {
+              return false;
+            }
+
             if (!query) return true;
             const cat = categoriesById[guest.categoryId];
             const haystack = [
@@ -8374,6 +9419,9 @@
 
           if (manageTotalCountEl) {
             manageTotalCountEl.textContent = String(guests.length);
+          }
+          if (manageModifiedCountEl) {
+            manageModifiedCountEl.textContent = String(modifiedCount);
           }
           if (manageFilteredCountEl) {
             manageFilteredCountEl.textContent = String(filtered.length);
@@ -8396,7 +9444,7 @@
           const header = document.createElement("div");
           header.className = "manage-row-header";
           header.setAttribute("aria-hidden", "true");
-          ["N°", "INVITADO Y CARGO", "CATEGORÍA", "ESTADO ACTUAL", "ACCIÓN"].forEach(
+          ["N°", "INVITADO Y CARGO", "CATEGORÍA", "ESTADO ACTUAL", "ACCIONES"].forEach(
             function (label) {
               const span = document.createElement("span");
               span.textContent = label;
@@ -8427,6 +9475,11 @@
               const tagEl = document.createElement("span");
               tagEl.className = "manage-custom-tag";
               tagEl.textContent = "AÑADIDO";
+              nameEl.appendChild(tagEl);
+            } else if (guest.isEdited) {
+              const tagEl = document.createElement("span");
+              tagEl.className = "manage-edited-tag";
+              tagEl.textContent = "EDITADO";
               nameEl.appendChild(tagEl);
             }
             personEl.appendChild(nameEl);
@@ -8495,6 +9548,16 @@
               actionsEl.appendChild(confirmBtn);
               actionsEl.appendChild(cancelBtn);
             } else {
+              const editBtn = document.createElement("button");
+              editBtn.type = "button";
+              editBtn.className = "manage-edit-btn";
+              editBtn.textContent = "EDITAR";
+              editBtn.setAttribute("aria-label", "EDITAR DATOS DE " + guest.name);
+              editBtn.addEventListener("click", function () {
+                pendingDeleteGuestId = null;
+                openEditGuestModal(guest.id, editBtn);
+              });
+
               const delBtn = document.createElement("button");
               delBtn.type = "button";
               delBtn.className = "manage-delete-btn";
@@ -8504,6 +9567,8 @@
                 pendingDeleteGuestId = guest.id;
                 renderManageView();
               });
+
+              actionsEl.appendChild(editBtn);
               actionsEl.appendChild(delBtn);
             }
 
@@ -8512,6 +9577,305 @@
           });
 
           manageGridEl.appendChild(fragment);
+        }
+
+        function openEditGuestModal(guestId, triggerEl) {
+          const guest = guestsById[guestId];
+          if (!guest || !editGuestModal) return;
+
+          editingGuestId = guestId;
+          lastEditTriggerEl = triggerEl || null;
+
+          if (editGuestErrorEl) {
+            editGuestErrorEl.classList.remove("is-visible");
+          }
+
+          if (editGuestMetaEl) {
+            editGuestMetaEl.textContent =
+              "INVITADO N° " +
+              padNumber(guest.id, 3) +
+              (guest.isCustom ? " · AÑADIDO" : guest.isEdited ? " · EDITADO" : " · LISTA BASE");
+          }
+
+          populateManageCategoryOptions(false);
+          if (editGuestCategorySelect) {
+            editGuestCategorySelect.value = String(guest.categoryId);
+          }
+          if (editGuestNameInput) {
+            editGuestNameInput.value = guest.name || "";
+          }
+          if (editGuestCargoInput) {
+            editGuestCargoInput.value = guest.cargo || "";
+          }
+          if (editGuestPhoneInput) {
+            editGuestPhoneInput.value = guest.phone || "";
+          }
+
+          if (btnEditGuestRestore) {
+            const canRestore =
+              Boolean(RAW_GUEST_IDS[String(guest.id)]) &&
+              Boolean(editedGuestsMap[String(guest.id)]);
+            btnEditGuestRestore.hidden = !canRestore;
+          }
+
+          editGuestModal.classList.add("is-open");
+          editGuestModal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+          if (editGuestNameInput) {
+            editGuestNameInput.focus();
+          }
+        }
+
+        function closeEditGuestModal() {
+          if (!editGuestModal) return;
+          editGuestModal.classList.remove("is-open");
+          editGuestModal.setAttribute("aria-hidden", "true");
+          if (!modalBackdrop || !modalBackdrop.classList.contains("is-open")) {
+            document.body.classList.remove("modal-open");
+          }
+          if (editGuestErrorEl) {
+            editGuestErrorEl.classList.remove("is-visible");
+          }
+          editingGuestId = null;
+
+          if (lastEditTriggerEl && document.body.contains(lastEditTriggerEl)) {
+            lastEditTriggerEl.focus();
+          }
+          lastEditTriggerEl = null;
+        }
+
+        function showEditGuestError(message) {
+          if (!editGuestErrorEl) return;
+          editGuestErrorEl.textContent = message;
+          editGuestErrorEl.classList.add("is-visible");
+        }
+
+        function saveEditedGuest(event) {
+          if (event) event.preventDefault();
+          if (editingGuestId === null || isDirectorySaving) return;
+
+          const guest = guestsById[editingGuestId];
+          if (!guest) return;
+
+          const categoryId = Number(editGuestCategorySelect.value);
+          const name = editGuestNameInput.value.trim().toUpperCase().slice(0, 160);
+          const cargo = editGuestCargoInput.value.trim().toUpperCase().slice(0, 200);
+          const phone = editGuestPhoneInput.value.trim().toUpperCase().slice(0, 100);
+
+          if (!categoriesById[categoryId]) {
+            showEditGuestError("SELECCIONE UNA CATEGORÍA VÁLIDA.");
+            editGuestCategorySelect.focus();
+            return;
+          }
+          if (name.length < 2) {
+            showEditGuestError("INGRESE EL GRADO Y NOMBRE COMPLETO DEL INVITADO.");
+            editGuestNameInput.focus();
+            return;
+          }
+
+          const isBuiltIn = Boolean(RAW_GUEST_IDS[String(guest.id)]);
+          const rawOrig = RAW_GUESTS_BY_ID[String(guest.id)];
+          const matchesOriginal =
+            isBuiltIn &&
+            rawOrig &&
+            rawOrig.categoryId === categoryId &&
+            rawOrig.name === name &&
+            rawOrig.cargo === cargo &&
+            rawOrig.phone === phone;
+
+          const record = {
+            id: guest.id,
+            categoryId: categoryId,
+            name: name,
+            cargo: cargo,
+            phone: phone,
+            createdAt: guest.createdAt || Date.now(),
+            updatedAt: Date.now()
+          };
+
+          if (isBuiltIn) {
+            if (matchesOriginal) {
+              delete editedGuestsMap[String(guest.id)];
+            } else {
+              editedGuestsMap[String(guest.id)] = record;
+            }
+          } else {
+            customGuestsMap[String(guest.id)] = record;
+          }
+
+          saveLocalDirectoryOverrides();
+
+          guest.categoryId = categoryId;
+          guest.name = name;
+          guest.cargo = cargo;
+          guest.basePhone = phone;
+          guest.phone = phone;
+          guest.isEdited = isBuiltIn && !matchesOriginal;
+
+          if (
+            lastRawAttendanceMap &&
+            (lastRawAttendanceMap[guest.id] || lastRawAttendanceMap[String(guest.id)])
+          ) {
+            const attKey = lastRawAttendanceMap[guest.id] ? guest.id : String(guest.id);
+            lastRawAttendanceMap[attKey] = Object.assign({}, lastRawAttendanceMap[attKey], {
+              nombre: name,
+              categoriaId: categoryId,
+              phone: phone
+            });
+          }
+
+          rebuildGuestsDirectory();
+          renderDirectory();
+          closeEditGuestModal();
+
+          if (!db) {
+            showManageFeedback(
+              "DATOS ACTUALIZADOS PARA N° " + padNumber(record.id, 3) + ": " + name + ".",
+              false
+            );
+            return;
+          }
+
+          isDirectorySaving = true;
+          if (btnEditGuestSave) {
+            btnEditGuestSave.disabled = true;
+            btnEditGuestSave.textContent = "GUARDANDO...";
+          }
+
+          const ops = [];
+          if (isBuiltIn) {
+            if (matchesOriginal) {
+              ops.push(db.ref(RTDB_PATH + "/_edited_guests/" + record.id).remove());
+            } else {
+              ops.push(db.ref(RTDB_PATH + "/_edited_guests/" + record.id).set(record));
+            }
+          } else {
+            ops.push(db.ref(RTDB_PATH + "/_custom_guests/" + record.id).set(record));
+          }
+
+          const hasAttendanceNode =
+            guest.status !== "PENDIENTE" ||
+            Boolean(
+              lastRawAttendanceMap &&
+                (lastRawAttendanceMap[record.id] ||
+                  lastRawAttendanceMap[String(record.id)])
+            );
+          if (hasAttendanceNode) {
+            ops.push(
+              db.ref(RTDB_PATH + "/" + record.id).set({
+                id: record.id,
+                nombre: name,
+                categoriaId: categoryId,
+                status: guest.status,
+                companion: guest.status === "PAREJA" ? guest.companion || "" : "",
+                phone: phone,
+                updatedAt: firebase.database.ServerValue.TIMESTAMP
+              })
+            );
+          }
+
+          Promise.all(ops)
+            .then(function () {
+              showManageFeedback(
+                "CAMBIOS GUARDADOS Y SINCRONIZADOS PARA N° " +
+                  padNumber(record.id, 3) +
+                  ": " +
+                  name +
+                  ".",
+                false
+              );
+            })
+            .catch(function (error) {
+              console.error("Error al guardar edición en Firebase:", error);
+              showManageFeedback(
+                "CAMBIOS GUARDADOS LOCALMENTE. VERIFIQUE LA CONEXIÓN CON FIREBASE.",
+                true
+              );
+            })
+            .finally(function () {
+              isDirectorySaving = false;
+              if (btnEditGuestSave) {
+                btnEditGuestSave.disabled = false;
+                btnEditGuestSave.textContent = "GUARDAR CAMBIOS";
+              }
+            });
+        }
+
+        function restoreBuiltInGuest() {
+          if (editingGuestId === null || isDirectorySaving) return;
+          const guest = guestsById[editingGuestId];
+          const rawOrig = RAW_GUESTS_BY_ID[String(editingGuestId)];
+          if (!guest || !rawOrig) return;
+
+          delete editedGuestsMap[String(guest.id)];
+          saveLocalDirectoryOverrides();
+
+          guest.categoryId = rawOrig.categoryId;
+          guest.name = rawOrig.name;
+          guest.cargo = rawOrig.cargo;
+          guest.basePhone = rawOrig.phone;
+          guest.phone = rawOrig.phone;
+          guest.isEdited = false;
+
+          if (
+            lastRawAttendanceMap &&
+            (lastRawAttendanceMap[guest.id] || lastRawAttendanceMap[String(guest.id)])
+          ) {
+            const attKey = lastRawAttendanceMap[guest.id] ? guest.id : String(guest.id);
+            lastRawAttendanceMap[attKey] = Object.assign({}, lastRawAttendanceMap[attKey], {
+              nombre: rawOrig.name,
+              categoriaId: rawOrig.categoryId,
+              phone: rawOrig.phone
+            });
+          }
+
+          rebuildGuestsDirectory();
+          renderDirectory();
+          closeEditGuestModal();
+
+          if (!db) {
+            showManageFeedback(
+              "DATOS ORIGINALES RESTAURADOS PARA N° " + padNumber(rawOrig.id, 3) + ".",
+              false
+            );
+            return;
+          }
+
+          isDirectorySaving = true;
+          const ops = [db.ref(RTDB_PATH + "/_edited_guests/" + rawOrig.id).remove()];
+          if (guest.status !== "PENDIENTE") {
+            ops.push(
+              db.ref(RTDB_PATH + "/" + rawOrig.id).set({
+                id: rawOrig.id,
+                nombre: rawOrig.name,
+                categoriaId: rawOrig.categoryId,
+                status: guest.status,
+                companion: guest.status === "PAREJA" ? guest.companion || "" : "",
+                phone: rawOrig.phone,
+                updatedAt: firebase.database.ServerValue.TIMESTAMP
+              })
+            );
+          }
+
+          Promise.all(ops)
+            .then(function () {
+              showManageFeedback(
+                "DATOS ORIGINALES RESTAURADOS Y SINCRONIZADOS PARA N° " +
+                  padNumber(rawOrig.id, 3) +
+                  ".",
+                false
+              );
+            })
+            .catch(function (error) {
+              console.error("Error al restaurar invitado en Firebase:", error);
+              showManageFeedback(
+                "DATOS RESTAURADOS LOCALMENTE. VERIFIQUE FIREBASE.",
+                true
+              );
+            })
+            .finally(function () {
+              isDirectorySaving = false;
+            });
         }
 
         function addGuestToDirectory(event) {
@@ -8620,11 +9984,15 @@
           if (activeGuestId === guestId) {
             closeModal();
           }
+          if (editingGuestId === guestId) {
+            closeEditGuestModal();
+          }
 
           const removedName = guest.name;
           const isBuiltIn = Boolean(RAW_GUEST_IDS[String(guestId)]);
 
           delete customGuestsMap[String(guestId)];
+          delete editedGuestsMap[String(guestId)];
           if (isBuiltIn) {
             deletedGuestsMap[String(guestId)] = true;
           } else {
@@ -8647,7 +10015,8 @@
           isDirectorySaving = true;
           const ops = [
             db.ref(RTDB_PATH + "/" + guestId).remove(),
-            db.ref(RTDB_PATH + "/_custom_guests/" + guestId).remove()
+            db.ref(RTDB_PATH + "/_custom_guests/" + guestId).remove(),
+            db.ref(RTDB_PATH + "/_edited_guests/" + guestId).remove()
           ];
           if (isBuiltIn) {
             ops.push(
@@ -8674,7 +10043,371 @@
             });
         }
 
-        // CARGAR RESPALDO LOCAL DE ALTAS / BAJAS E INICIALIZAR DIRECTORIO
+        function saveAppSettingsFromForm(event) {
+          if (event) event.preventDefault();
+          if (isSettingsSaving) return;
+
+          const nextSettings = sanitizeAppSettings({
+            eventTitle: settingEventTitleInput ? settingEventTitleInput.value : "",
+            showPhoneOnBoard: settingShowPhoneBoardInput
+              ? settingShowPhoneBoardInput.checked
+              : true,
+            requireSpouseName: settingRequireSpouseInput
+              ? settingRequireSpouseInput.checked
+              : false,
+            autoMobileFullscreen: settingAutoFullscreenInput
+              ? settingAutoFullscreenInput.checked
+              : true,
+            docCity: settingDocCityInput ? settingDocCityInput.value : "",
+            docDateMode: settingDocDateModeSelect
+              ? settingDocDateModeSelect.value
+              : "auto",
+            docCustomDate: settingDocCustomDateInput
+              ? settingDocCustomDateInput.value
+              : "",
+            signerName: settingSignerNameInput ? settingSignerNameInput.value : "",
+            signerTitle: settingSignerTitleInput ? settingSignerTitleInput.value : ""
+          });
+
+          if (nextSettings.docDateMode === "custom" && !nextSettings.docCustomDate) {
+            showSettingsFeedback(
+              "INGRESE EL TEXTO DE LA FECHA PERSONALIZADA PARA LOS DOCUMENTOS.",
+              true
+            );
+            if (settingDocCustomDateInput) settingDocCustomDateInput.focus();
+            return;
+          }
+
+          appSettings = nextSettings;
+          lastSettingsSignature = computeSettingsSignature(appSettings);
+          saveLocalAppSettings();
+          applyAppSettingsToUI(true);
+
+          if (!db) {
+            showSettingsFeedback(
+              "AJUSTES GUARDADOS Y APLICADOS EN EL SISTEMA.",
+              false
+            );
+            return;
+          }
+
+          isSettingsSaving = true;
+          if (btnSaveSettings) {
+            btnSaveSettings.disabled = true;
+            btnSaveSettings.textContent = "GUARDANDO...";
+          }
+
+          db.ref(RTDB_PATH + "/_app_settings")
+            .set(appSettings)
+            .then(function () {
+              showSettingsFeedback(
+                "AJUSTES GUARDADOS Y SINCRONIZADOS EN TIEMPO REAL.",
+                false
+              );
+            })
+            .catch(function (error) {
+              console.error("Error al guardar ajustes en Firebase:", error);
+              showSettingsFeedback(
+                "AJUSTES GUARDADOS LOCALMENTE. VERIFIQUE LA CONEXIÓN CON FIREBASE.",
+                true
+              );
+            })
+            .finally(function () {
+              isSettingsSaving = false;
+              if (btnSaveSettings) {
+                btnSaveSettings.disabled = false;
+                btnSaveSettings.textContent = "GUARDAR AJUSTES";
+              }
+            });
+        }
+
+        function resetAppSettingsToDefaults() {
+          if (isSettingsSaving) return;
+          appSettings = Object.assign({}, DEFAULT_APP_SETTINGS);
+          lastSettingsSignature = computeSettingsSignature(appSettings);
+          saveLocalAppSettings();
+          applyAppSettingsToUI(true);
+
+          if (!db) {
+            showSettingsFeedback(
+              "AJUSTES RESTABLECIDOS A LOS VALORES POR DEFECTO.",
+              false
+            );
+            return;
+          }
+
+          isSettingsSaving = true;
+          db.ref(RTDB_PATH + "/_app_settings")
+            .set(appSettings)
+            .then(function () {
+              showSettingsFeedback(
+                "AJUSTES RESTABLECIDOS A LOS VALORES POR DEFECTO Y SINCRONIZADOS.",
+                false
+              );
+            })
+            .catch(function (error) {
+              console.error("Error al restablecer ajustes en Firebase:", error);
+              showSettingsFeedback(
+                "AJUSTES RESTABLECIDOS LOCALMENTE. VERIFIQUE FIREBASE.",
+                true
+              );
+            })
+            .finally(function () {
+              isSettingsSaving = false;
+            });
+        }
+
+        function exportFullBackupJson() {
+          const attendanceMap = {};
+          guests.forEach(function (g) {
+            const phoneChanged = (g.phone || "") !== (g.basePhone || "");
+            if (g.status !== "PENDIENTE" || phoneChanged) {
+              attendanceMap[String(g.id)] = {
+                id: g.id,
+                nombre: g.name,
+                categoriaId: g.categoryId,
+                status: g.status,
+                companion: g.status === "PAREJA" ? g.companion || "" : "",
+                phone: g.phone || ""
+              };
+            }
+          });
+
+          const payload = {
+            app: "ASISTENCIA_ECEME_LXXIX_2026",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            settings: appSettings,
+            directory: {
+              customGuests: customGuestsMap,
+              editedGuests: editedGuestsMap,
+              deletedGuests: deletedGuestsMap
+            },
+            attendance: attendanceMap
+          };
+
+          const jsonText = JSON.stringify(payload, null, 2);
+          const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const dateTag = new Date().toISOString().slice(0, 10);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "RESPALDO_ASISTENCIA_ECEME_2026_" + dateTag + ".json";
+          link.style.display = "none";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 4000);
+
+          showBackupFeedback(
+            "RESPALDO DESCARGADO CORRECTAMENTE (" + guests.length + " INVITADOS).",
+            false
+          );
+        }
+
+        function importFullBackupJson(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            try {
+              const parsed = JSON.parse(String(reader.result || ""));
+              if (!parsed || typeof parsed !== "object" || !parsed.directory) {
+                showBackupFeedback(
+                  "EL ARCHIVO SELECCIONADO NO ES UN RESPALDO VÁLIDO DEL SISTEMA.",
+                  true
+                );
+                return;
+              }
+
+              const sanitizedDir = sanitizeDirectoryMaps(
+                parsed.directory.customGuests,
+                parsed.directory.deletedGuests,
+                parsed.directory.editedGuests
+              );
+              customGuestsMap = sanitizedDir.custom;
+              deletedGuestsMap = sanitizedDir.deleted;
+              editedGuestsMap = sanitizedDir.edited;
+              saveLocalDirectoryOverrides();
+
+              if (parsed.settings) {
+                appSettings = sanitizeAppSettings(parsed.settings);
+                lastSettingsSignature = computeSettingsSignature(appSettings);
+                saveLocalAppSettings();
+                applyAppSettingsToUI(false);
+              }
+
+              const nextAttendance = {};
+              if (parsed.attendance && typeof parsed.attendance === "object") {
+                Object.keys(parsed.attendance).forEach(function (k) {
+                  const idNum = Number(k);
+                  if (!Number.isFinite(idNum) || idNum <= 0) return;
+                  const entry = parsed.attendance[k];
+                  const parsedEntry = parseAttendanceEntry(entry);
+                  nextAttendance[String(idNum)] = {
+                    id: idNum,
+                    nombre:
+                      entry && typeof entry.nombre === "string"
+                        ? entry.nombre.trim().toUpperCase().slice(0, 160)
+                        : "",
+                    categoriaId:
+                      entry && Number(entry.categoriaId)
+                        ? Number(entry.categoriaId)
+                        : 1,
+                    status: parsedEntry.status,
+                    companion: parsedEntry.companion,
+                    phone: parsedEntry.hasPhoneOverride ? parsedEntry.phone : ""
+                  };
+                });
+              }
+
+              rebuildGuestsDirectory(nextAttendance);
+              renderDirectory();
+
+              if (!db) {
+                showBackupFeedback(
+                  "RESPALDO IMPORTADO CORRECTAMENTE EN MODO LOCAL (" +
+                    guests.length +
+                    " INVITADOS).",
+                  false
+                );
+                return;
+              }
+
+              const fullRtdbPayload = Object.assign({}, nextAttendance, {
+                _custom_guests: customGuestsMap,
+                _edited_guests: editedGuestsMap,
+                _deleted_guests: deletedGuestsMap,
+                _app_settings: appSettings
+              });
+
+              db.ref(RTDB_PATH)
+                .set(fullRtdbPayload)
+                .then(function () {
+                  showBackupFeedback(
+                    "RESPALDO IMPORTADO Y SINCRONIZADO EN FIREBASE (" +
+                      guests.length +
+                      " INVITADOS).",
+                    false
+                  );
+                })
+                .catch(function (error) {
+                  console.error("Error al importar respaldo en Firebase:", error);
+                  showBackupFeedback(
+                    "RESPALDO CARGADO LOCALMENTE. VERIFIQUE LA CONEXIÓN CON FIREBASE.",
+                    true
+                  );
+                });
+            } catch (err) {
+              console.error("Error leyendo respaldo JSON:", err);
+              showBackupFeedback(
+                "NO SE PUDO LEER EL ARCHIVO .JSON. VERIFIQUE EL FORMATO.",
+                true
+              );
+            }
+          };
+          reader.readAsText(file, "UTF-8");
+        }
+
+        function resetAllAttendanceToPending() {
+          if (isDirectorySaving) return;
+
+          guests.forEach(function (guest) {
+            applyGuestState(guest, "PENDIENTE", "", guest.basePhone || "");
+          });
+          lastRawAttendanceMap = {};
+          updateCounters();
+
+          if (resetAttendanceConfirmGroup) resetAttendanceConfirmGroup.hidden = true;
+          if (btnResetAttendanceStep1) btnResetAttendanceStep1.hidden = false;
+
+          if (!db) {
+            showBackupFeedback(
+              "TODAS LAS CONFIRMACIONES FUERON REINICIADAS A PENDIENTE.",
+              false
+            );
+            return;
+          }
+
+          isDirectorySaving = true;
+          const preservedPayload = {
+            _custom_guests: customGuestsMap,
+            _edited_guests: editedGuestsMap,
+            _deleted_guests: deletedGuestsMap,
+            _app_settings: appSettings
+          };
+
+          db.ref(RTDB_PATH)
+            .set(preservedPayload)
+            .then(function () {
+              showBackupFeedback(
+                "TODAS LAS CONFIRMACIONES FUERON REINICIADAS A PENDIENTE Y SINCRONIZADAS.",
+                false
+              );
+            })
+            .catch(function (error) {
+              console.error("Error al reiniciar asistencias en Firebase:", error);
+              showBackupFeedback(
+                "REINICIADO LOCALMENTE. VERIFIQUE LA CONEXIÓN CON FIREBASE.",
+                true
+              );
+            })
+            .finally(function () {
+              isDirectorySaving = false;
+            });
+        }
+
+        function restoreBaseDirectoryOnly() {
+          if (isDirectorySaving) return;
+
+          customGuestsMap = {};
+          editedGuestsMap = {};
+          deletedGuestsMap = {};
+          pendingDeleteGuestId = null;
+          saveLocalDirectoryOverrides();
+
+          rebuildGuestsDirectory(lastRawAttendanceMap);
+          renderDirectory();
+
+          if (resetDirectoryConfirmGroup) resetDirectoryConfirmGroup.hidden = true;
+          if (btnResetDirectoryStep1) btnResetDirectoryStep1.hidden = false;
+
+          if (!db) {
+            showBackupFeedback(
+              "LISTA ORIGINAL DE 133 INVITADOS RESTAURADA CORRECTAMENTE.",
+              false
+            );
+            return;
+          }
+
+          isDirectorySaving = true;
+          Promise.all([
+            db.ref(RTDB_PATH + "/_custom_guests").remove(),
+            db.ref(RTDB_PATH + "/_edited_guests").remove(),
+            db.ref(RTDB_PATH + "/_deleted_guests").remove()
+          ])
+            .then(function () {
+              showBackupFeedback(
+                "LISTA ORIGINAL DE 133 INVITADOS RESTAURADA Y SINCRONIZADA.",
+                false
+              );
+            })
+            .catch(function (error) {
+              console.error("Error al restaurar lista base en Firebase:", error);
+              showBackupFeedback(
+                "LISTA RESTAURADA LOCALMENTE. VERIFIQUE LA CONEXIÓN CON FIREBASE.",
+                true
+              );
+            })
+            .finally(function () {
+              isDirectorySaving = false;
+            });
+        }
+
+        // CARGAR RESPALDO LOCAL DE AJUSTES Y DIRECTORIO
+        loadLocalAppSettings();
+        applyAppSettingsToUI(false);
         loadLocalDirectoryOverrides();
         rebuildGuestsDirectory();
         populateManageCategoryOptions(false);
@@ -9006,18 +10739,36 @@
             // ESCUCHA EN TIEMPO REAL DE TODOS LOS CAMBIOS EN REALTIME DATABASE
             const handleValue = function (snapshot) {
               const rawData = snapshot.val() || {};
+              lastRawAttendanceMap = rawData;
+
+              if (rawData._app_settings && typeof rawData._app_settings === "object") {
+                const incomingSettings = sanitizeAppSettings(rawData._app_settings);
+                const incomingSig = computeSettingsSignature(incomingSettings);
+                if (incomingSig !== lastSettingsSignature) {
+                  const showPhoneChanged =
+                    incomingSettings.showPhoneOnBoard !== appSettings.showPhoneOnBoard;
+                  appSettings = incomingSettings;
+                  lastSettingsSignature = incomingSig;
+                  saveLocalAppSettings();
+                  applyAppSettingsToUI(showPhoneChanged);
+                }
+              }
+
               const sanitizedDir = sanitizeDirectoryMaps(
                 rawData._custom_guests,
-                rawData._deleted_guests
+                rawData._deleted_guests,
+                rawData._edited_guests
               );
               const nextSignature = computeDirectorySignature(
                 sanitizedDir.custom,
-                sanitizedDir.deleted
+                sanitizedDir.deleted,
+                sanitizedDir.edited
               );
 
               if (nextSignature !== lastDirectorySignature) {
                 customGuestsMap = sanitizedDir.custom;
                 deletedGuestsMap = sanitizedDir.deleted;
+                editedGuestsMap = sanitizedDir.edited;
                 saveLocalDirectoryOverrides();
                 rebuildGuestsDirectory(rawData);
                 renderDirectory();
@@ -9081,6 +10832,17 @@
             nextStatus === "PAREJA"
               ? companionInput.value.trim().toUpperCase().slice(0, 120)
               : "";
+          if (
+            nextStatus === "PAREJA" &&
+            appSettings.requireSpouseName &&
+            !nextCompanion
+          ) {
+            showModalError(
+              "INGRESE EL NOMBRE DEL ACOMPAÑANTE ANTES DE GUARDAR."
+            );
+            companionInput.focus();
+            return;
+          }
           const nextPhone = modalPhoneEl
             ? modalPhoneEl.value.trim().toUpperCase().slice(0, 100)
             : guest.phone || "";
@@ -9220,8 +10982,12 @@
         });
 
         document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape" && activeGuestId !== null) {
-            closeModal();
+          if (event.key === "Escape") {
+            if (editingGuestId !== null) {
+              closeEditGuestModal();
+            } else if (activeGuestId !== null) {
+              closeModal();
+            }
           }
         });
 
@@ -9231,7 +10997,7 @@
           }
         });
 
-        // EVENTOS DE PESTAÑAS
+        // EVENTOS DE PESTAÑAS Y PANEL DE CONTROL
         tabBoardBtn.addEventListener("click", function () {
           switchTab("board");
         });
@@ -9254,30 +11020,47 @@
           });
         }
 
+        controlSubtabButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const sub = btn.getAttribute("data-control-subtab");
+            if (sub) {
+              switchControlSubtab(sub);
+            }
+          });
+        });
+
         if (manageAddForm) {
           manageAddForm.addEventListener("submit", addGuestToDirectory);
         }
 
-        [manageNameInput, manageCargoInput, managePhoneInput, manageSearchInput].forEach(
-          function (inputEl) {
-            if (!inputEl) return;
-            inputEl.addEventListener("input", function () {
-              const start = inputEl.selectionStart;
-              const end = inputEl.selectionEnd;
-              const upper = inputEl.value.toUpperCase();
-              if (inputEl.value !== upper) {
-                inputEl.value = upper;
-                if (typeof start === "number" && typeof end === "number") {
-                  inputEl.setSelectionRange(start, end);
-                }
+        [
+          manageNameInput,
+          manageCargoInput,
+          managePhoneInput,
+          manageSearchInput,
+          editGuestNameInput,
+          editGuestCargoInput,
+          editGuestPhoneInput,
+          settingEventTitleInput,
+          settingSignerTitleInput
+        ].forEach(function (inputEl) {
+          if (!inputEl) return;
+          inputEl.addEventListener("input", function () {
+            const start = inputEl.selectionStart;
+            const end = inputEl.selectionEnd;
+            const upper = inputEl.value.toUpperCase();
+            if (inputEl.value !== upper) {
+              inputEl.value = upper;
+              if (typeof start === "number" && typeof end === "number") {
+                inputEl.setSelectionRange(start, end);
               }
-              if (inputEl === manageSearchInput) {
-                pendingDeleteGuestId = null;
-                renderManageView();
-              }
-            });
-          }
-        );
+            }
+            if (inputEl === manageSearchInput) {
+              pendingDeleteGuestId = null;
+              renderManageView();
+            }
+          });
+        });
 
         if (manageFilterCategory) {
           manageFilterCategory.addEventListener("change", function () {
@@ -9285,6 +11068,101 @@
             renderManageView();
             syncBoardScrollCursor();
           });
+        }
+
+        if (manageFilterStatus) {
+          manageFilterStatus.addEventListener("change", function () {
+            pendingDeleteGuestId = null;
+            renderManageView();
+            syncBoardScrollCursor();
+          });
+        }
+
+        if (editGuestForm) {
+          editGuestForm.addEventListener("submit", saveEditedGuest);
+        }
+        if (editGuestCloseX) {
+          editGuestCloseX.addEventListener("click", closeEditGuestModal);
+        }
+        if (btnEditGuestCancel) {
+          btnEditGuestCancel.addEventListener("click", closeEditGuestModal);
+        }
+        if (btnEditGuestRestore) {
+          btnEditGuestRestore.addEventListener("click", restoreBuiltInGuest);
+        }
+        if (editGuestModal) {
+          editGuestModal.addEventListener("click", function (event) {
+            if (event.target === editGuestModal) {
+              closeEditGuestModal();
+            }
+          });
+        }
+
+        if (settingDocDateModeSelect) {
+          settingDocDateModeSelect.addEventListener("change", function () {
+            if (settingDocCustomDateWrap) {
+              settingDocCustomDateWrap.hidden =
+                settingDocDateModeSelect.value !== "custom";
+            }
+          });
+        }
+
+        if (controlSettingsForm) {
+          controlSettingsForm.addEventListener("submit", saveAppSettingsFromForm);
+        }
+        if (btnResetSettings) {
+          btnResetSettings.addEventListener("click", resetAppSettingsToDefaults);
+        }
+
+        if (btnExportBackup) {
+          btnExportBackup.addEventListener("click", exportFullBackupJson);
+        }
+        if (btnImportBackup && backupFileInput) {
+          btnImportBackup.addEventListener("click", function () {
+            backupFileInput.value = "";
+            backupFileInput.click();
+          });
+          backupFileInput.addEventListener("change", function () {
+            const file =
+              backupFileInput.files && backupFileInput.files.length > 0
+                ? backupFileInput.files[0]
+                : null;
+            if (file) {
+              importFullBackupJson(file);
+            }
+          });
+        }
+
+        if (btnResetAttendanceStep1 && resetAttendanceConfirmGroup) {
+          btnResetAttendanceStep1.addEventListener("click", function () {
+            btnResetAttendanceStep1.hidden = true;
+            resetAttendanceConfirmGroup.hidden = false;
+          });
+        }
+        if (btnResetAttendanceCancel && resetAttendanceConfirmGroup && btnResetAttendanceStep1) {
+          btnResetAttendanceCancel.addEventListener("click", function () {
+            resetAttendanceConfirmGroup.hidden = true;
+            btnResetAttendanceStep1.hidden = false;
+          });
+        }
+        if (btnResetAttendanceConfirm) {
+          btnResetAttendanceConfirm.addEventListener("click", resetAllAttendanceToPending);
+        }
+
+        if (btnResetDirectoryStep1 && resetDirectoryConfirmGroup) {
+          btnResetDirectoryStep1.addEventListener("click", function () {
+            btnResetDirectoryStep1.hidden = true;
+            resetDirectoryConfirmGroup.hidden = false;
+          });
+        }
+        if (btnResetDirectoryCancel && resetDirectoryConfirmGroup && btnResetDirectoryStep1) {
+          btnResetDirectoryCancel.addEventListener("click", function () {
+            resetDirectoryConfirmGroup.hidden = true;
+            btnResetDirectoryStep1.hidden = false;
+          });
+        }
+        if (btnResetDirectoryConfirm) {
+          btnResetDirectoryConfirm.addEventListener("click", restoreBaseDirectoryOnly);
         }
 
         function setSharedSearchQuery(nextQuery, sourceInputEl) {
@@ -9425,7 +11303,12 @@
 
             try {
               const listGuests = getGuestsForExportList(listType);
-              await window.ecemeExportList(listType, format, listGuests);
+              await window.ecemeExportList(
+                listType,
+                format,
+                listGuests,
+                getExportOptionsFromSettings()
+              );
             } catch (err) {
               console.error("Error exportando lista:", err);
             } finally {
