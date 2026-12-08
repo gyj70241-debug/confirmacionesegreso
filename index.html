@@ -15329,6 +15329,9 @@
               );
               return;
             }
+            if (data.token) {
+              adminSessionToken = String(data.token);
+            }
             if (adminPassCurrentInput) adminPassCurrentInput.value = "";
             if (adminPassNewInput) adminPassNewInput.value = "";
             if (adminPassConfirmInput) adminPassConfirmInput.value = "";
