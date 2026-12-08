@@ -29,10 +29,40 @@ export default defineConfig(() => {
           theme_color: '#38050f',
           background_color: '#1b0308',
           display: 'standalone',
-          display_override: ['fullscreen', 'standalone'],
+          display_override: ['fullscreen', 'standalone', 'minimal-ui'],
           orientation: 'any',
           start_url: '/',
           scope: '/',
+          categories: ['productivity', 'utilities'],
+          prefer_related_applications: false,
+          shortcuts: [
+            {
+              name: 'PLANO SALÓN DORADO (TV)',
+              short_name: 'SALÓN TV',
+              description: 'ABRIR CROQUIS DEL SALÓN DORADO EN PANTALLA COMPLETA PARA TV BOX',
+              url: '/?tv=1&vista=salon-croquis',
+              icons: [
+                {
+                  src: '/pwa-192x192.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
+            },
+            {
+              name: 'TABLERO GENERAL (TV)',
+              short_name: 'TABLERO TV',
+              description: 'ABRIR TABLERO GENERAL EN MODO TV BOX',
+              url: '/?tv=1&vista=board',
+              icons: [
+                {
+                  src: '/pwa-192x192.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                },
+              ],
+            },
+          ],
           icons: [
             {
               src: '/pwa-192x192.png',

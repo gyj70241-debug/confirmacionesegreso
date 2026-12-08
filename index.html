@@ -12,6 +12,8 @@
       content="SISTEMA DE GESTIÓN Y CONFIRMACIÓN DE ASISTENCIA AL ACTO DE EGRESO DE LA PROMOCIÓN LXXIX DE LA ECEME. 2026."
     />
     <meta name="theme-color" content="#38050f" />
+    <meta name="application-name" content="ECEME LXXIX" />
+    <meta name="msapplication-TileColor" content="#38050f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -7265,17 +7267,236 @@
 
       .pwa-install-dialog {
         width: 100%;
-        max-width: 460px;
+        max-width: 540px;
+        max-height: 92vh;
+        overflow-y: auto;
         border-radius: 10px;
         border: 1.5px solid #f4cf65;
         border-bottom: 3px solid #9c6a12;
         background: linear-gradient(180deg, #4b0613 0%, #260209 100%);
         color: #fff6d6;
-        padding: 20px 22px;
+        padding: 18px 20px;
         box-shadow:
           inset 0 1px 0 rgba(255, 245, 200, 0.35),
           0 20px 48px rgba(0, 0, 0, 0.82),
           0 0 26px rgba(242, 198, 68, 0.25);
+      }
+
+      .pwa-tv-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 5px;
+        border: 1.5px solid rgba(77, 255, 166, 0.72);
+        border-bottom: 2.5px solid #064729;
+        background: linear-gradient(180deg, #0d543c 0%, #062c20 100%);
+        color: #e6ff70;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.52);
+        transition:
+          transform 130ms var(--ease),
+          filter 130ms var(--ease),
+          box-shadow 130ms var(--ease);
+      }
+
+      .pwa-tv-btn:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+
+      .pwa-tv-btn.is-tv-active,
+      .pwa-entry-tv-btn.is-tv-active {
+        background: linear-gradient(180deg, #16855c 0%, #094a33 100%);
+        border-color: #f4ff57;
+        color: #f4ff57;
+        box-shadow: 0 0 14px rgba(77, 255, 166, 0.55);
+      }
+
+      .pwa-tv-btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .pwa-platform-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .pwa-platform-tab {
+        appearance: none;
+        flex: 1 1 auto;
+        height: 30px;
+        padding: 0 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(244, 207, 101, 0.36);
+        background: rgba(16, 2, 6, 0.72);
+        color: #f8e4a0;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+
+      .pwa-platform-tab:hover {
+        border-color: #ffe885;
+        color: #ffffff;
+      }
+
+      .pwa-platform-tab.is-active {
+        background: linear-gradient(180deg, #0f6b4e 0%, #094532 100%);
+        border-color: #4dffa6;
+        color: #f4ff57;
+        box-shadow: 0 0 10px rgba(77, 255, 166, 0.35);
+      }
+
+      .pwa-install-direct-btn {
+        appearance: none;
+        width: 100%;
+        height: 40px;
+        margin-top: 12px;
+        border-radius: 6px;
+        border: 1.5px solid #4dffa6;
+        border-bottom: 2.5px solid #064729;
+        background: linear-gradient(180deg, #16855c 0%, #0a4d34 100%);
+        color: #f4ff57;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        cursor: pointer;
+        box-shadow: 0 0 16px rgba(77, 255, 166, 0.35);
+      }
+
+      .pwa-install-direct-btn[hidden] {
+        display: none !important;
+      }
+
+      .pwa-tv-tools {
+        margin-top: 12px;
+        padding: 11px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(77, 255, 166, 0.45);
+        background: rgba(5, 24, 17, 0.78);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .pwa-tv-tools[hidden] {
+        display: none !important;
+      }
+
+      .pwa-tv-url-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        color: #4dffa6;
+      }
+
+      .pwa-tv-url-box {
+        padding: 7px 9px;
+        border-radius: 5px;
+        background: rgba(0, 0, 0, 0.52);
+        border: 1px solid rgba(244, 207, 101, 0.32);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        color: #fff6d6;
+        word-break: break-all;
+        user-select: all;
+      }
+
+      .pwa-tv-btn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      @media (max-width: 520px) {
+        .pwa-tv-btn-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .pwa-tv-action-btn {
+        appearance: none;
+        height: 32px;
+        padding: 0 10px;
+        border-radius: 5px;
+        border: 1px solid #f4cf65;
+        background: rgba(84, 12, 26, 0.88);
+        color: #ffe88a;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+
+      .pwa-tv-action-btn.is-emerald {
+        border-color: #4dffa6;
+        background: rgba(8, 60, 40, 0.92);
+        color: #e6ff70;
+      }
+
+      .pwa-tv-mode-toggle {
+        appearance: none;
+        width: 100%;
+        min-height: 34px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1.5px solid #f4cf65;
+        background: rgba(34, 6, 12, 0.92);
+        color: #ffe88a;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+
+      .pwa-tv-mode-toggle.is-active {
+        border-color: #4dffa6;
+        background: linear-gradient(180deg, #106c4e 0%, #08422f 100%);
+        color: #f4ff57;
+      }
+
+      /* MODO TV BOX: NAVEGACIÓN POR CONTROL REMOTO (D-PAD) Y MARGEN OVERSCAN */
+      body.tv-box-mode button:focus,
+      body.tv-box-mode a:focus,
+      body.tv-box-mode input:focus,
+      body.tv-box-mode select:focus,
+      body.tv-box-mode textarea:focus,
+      body.tv-box-mode [tabindex]:focus {
+        outline: 3.5px solid #f4ff57 !important;
+        outline-offset: 2px;
+        box-shadow:
+          0 0 0 6px rgba(77, 255, 166, 0.45),
+          0 0 18px rgba(244, 255, 87, 0.65) !important;
+        position: relative;
+        z-index: 40;
+      }
+
+      body.tv-box-mode .salon-subview.is-croquis-fullscreen {
+        padding: 1.8vh 2.2vw;
+      }
+
+      body.tv-box-mode .auth-stage {
+        padding: 2vh 3vw;
       }
 
       .pwa-install-header {
@@ -7330,12 +7551,12 @@
       }
 
       .pwa-install-steps {
-        margin: 14px 0 18px;
+        margin: 12px 0 16px;
         padding: 0;
         list-style: none;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 9px;
       }
 
       .pwa-install-steps li {
@@ -7432,6 +7653,20 @@
       </div>
 
       <div class="entry-top-controls">
+        <button
+          type="button"
+          class="pwa-entry-install-btn pwa-entry-tv-btn"
+          id="btn-tv-box-entry"
+          aria-label="INSTALAR Y CONFIGURAR PARA TV BOX"
+          title="INSTALAR EN TV BOX / ACTIVAR CONTROL REMOTO"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="18" x2="12" y2="21" />
+          </svg>
+          <span>TV BOX</span>
+        </button>
         <button
           type="button"
           class="pwa-entry-install-btn"
@@ -7591,6 +7826,21 @@
             NO ASISTE
           </span>
         </div>
+
+        <button
+          type="button"
+          class="pwa-tv-btn"
+          id="btn-tv-box-header"
+          aria-label="INSTALAR Y ACTIVAR MODO TV BOX"
+          title="INSTALAR EN TV BOX / CONTROL REMOTO"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="18" x2="12" y2="21" />
+          </svg>
+          <span>TV BOX</span>
+        </button>
 
         <button
           type="button"
@@ -16765,10 +17015,13 @@
           authHeroVideo.pause();
         }
 
-        function enterApplication() {
+        function enterApplication(launchOptions) {
           stopAuthHeroVideo();
           document.body.classList.remove("auth-locked");
-          if (isMobileOrTabletDevice()) {
+          if (
+            isMobileOrTabletDevice() ||
+            document.body.classList.contains("tv-box-mode")
+          ) {
             requestNativeFullscreen();
             applyAutoMobileFullscreen();
           }
@@ -16777,7 +17030,25 @@
             renderDirectory();
             hasRenderedBoard = true;
           }
-          switchTab("board");
+
+          const targetVista =
+            launchOptions && launchOptions.vista ? launchOptions.vista : "";
+          if (targetVista === "salon-croquis") {
+            switchTab("salon");
+            enterCroquisFullscreen();
+          } else if (targetVista === "salon") {
+            switchTab("salon");
+          } else if (
+            targetVista === "attending" ||
+            targetVista === "spouses" ||
+            targetVista === "absent" ||
+            targetVista === "manage"
+          ) {
+            switchTab(targetVista);
+          } else {
+            switchTab("board");
+          }
+
           window.requestAnimationFrame(function () {
             syncBoardScrollCursor();
           });
@@ -16790,6 +17061,9 @@
         function returnToEntryScreen() {
           if (activeGuestId !== null) {
             closeModal();
+          }
+          if (croquisFullscreen) {
+            exitCroquisFullscreen(true);
           }
           if (typeof unsubscribeRealtime === "function") {
             unsubscribeRealtime();
@@ -16815,7 +17089,9 @@
         });
 
         if (btnEnterApp) {
-          btnEnterApp.addEventListener("click", enterApplication);
+          btnEnterApp.addEventListener("click", function () {
+            enterApplication(null);
+          });
         }
 
         if (btnLogout) {
@@ -16826,8 +17102,21 @@
           btnLogoutMobile.addEventListener("click", returnToEntryScreen);
         }
 
-        // INICIALIZACIÓN EN PANTALLA DE INGRESO
-        startAuthHeroVideo();
+        // INICIALIZACIÓN EN PANTALLA DE INGRESO O ACCESO DIRECTO DESDE TV BOX
+        const launchParams = new URLSearchParams(window.location.search);
+        const initialVista = (launchParams.get("vista") || "").toLowerCase();
+        if (
+          initialVista === "salon-croquis" ||
+          initialVista === "salon" ||
+          initialVista === "board" ||
+          initialVista === "attending" ||
+          initialVista === "spouses" ||
+          initialVista === "absent"
+        ) {
+          enterApplication({ vista: initialVista });
+        } else {
+          startAuthHeroVideo();
+        }
       })();
     </script>
 
@@ -16856,6 +17145,21 @@
             ×
           </button>
         </div>
+        <div
+          class="pwa-platform-tabs"
+          id="pwa-platform-tabs"
+          role="tablist"
+          aria-label="SELECCIONAR DISPOSITIVO"
+        ></div>
+        <button
+          type="button"
+          class="pwa-install-direct-btn"
+          id="pwa-install-direct-btn"
+          hidden
+        >
+          ⬇ INSTALAR AHORA EN ESTE DISPOSITIVO
+        </button>
+        <div class="pwa-tv-tools" id="pwa-tv-tools" hidden></div>
         <ul class="pwa-install-steps" id="pwa-install-steps"></ul>
         <button type="button" class="pwa-install-done" id="pwa-install-done">
           ENTENDIDO
