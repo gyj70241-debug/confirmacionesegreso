@@ -399,6 +399,74 @@ async function startServer(): Promise<void> {
     res.json({ ok: true });
   });
 
+  app.post('/api/auth/change-password', checkRateLimit, (req: Request, res: Response) => {
+    const session = verifyBearerToken(req.headers.authorization);
+    if (!session) {
+      res.status(401).json({ error: 'SESIÓN DE ADMINISTRADOR NO VÁLIDA O EXPIRADA.' });
+      return;
+    }
+    if (!activeCredential) {
+      res.status(409).json({ error: 'NO EXISTEN CREDENCIALES CONFIGURADAS.' });
+      return;
+    }
+    if (activeCredential.source === 'env') {
+      res.status(409).json({
+        error:
+          'LAS CREDENCIALES DE ADMINISTRADOR ESTÁN DEFINIDAS EN LAS VARIABLES DE ENTORNO DEL SERVIDOR.',
+      });
+      return;
+    }
+
+    const body = req.body as Record<string, unknown> | null;
+    if (
+      !body ||
+      typeof body.currentPassword !== 'string' ||
+      typeof body.newPassword !== 'string' ||
+      typeof body.confirmNewPassword !== 'string'
+    ) {
+      res.status(400).json({ error: 'COMPLETE TODOS LOS CAMPOS DE CONTRASEÑA.' });
+      return;
+    }
+
+    if (
+      !verifyPassword(
+        body.currentPassword,
+        activeCredential.saltHex,
+        activeCredential.hashHex
+      )
+    ) {
+      res.status(401).json({ error: 'LA CONTRASEÑA ACTUAL ES INCORRECTA.' });
+      return;
+    }
+
+    if (body.newPassword.length < 8 || body.newPassword.length > 128) {
+      res.status(400).json({
+        error: 'LA NUEVA CONTRASEÑA DEBE TENER ENTRE 8 Y 128 CARACTERES.',
+      });
+      return;
+    }
+
+    if (!constantTimeStringEqual(body.newPassword, body.confirmNewPassword)) {
+      res.status(400).json({ error: 'LA CONFIRMACIÓN DE LA NUEVA CONTRASEÑA NO COINCIDE.' });
+      return;
+    }
+
+    try {
+      activeCredential = saveLocalCredential(activeCredential.username, body.newPassword);
+      for (const [id] of activeSessions.entries()) {
+        if (id !== session.id) {
+          activeSessions.delete(id);
+        }
+      }
+      resetRateLimit(req);
+      res.json({ ok: true, username: activeCredential.username });
+    } catch {
+      res.status(500).json({
+        error: 'NO SE PUDO ACTUALIZAR LA CONTRASEÑA DE ADMINISTRADOR. REINTENTE.',
+      });
+    }
+  });
+
   // Periodic cleanup of expired sessions & rate-limit windows
   setInterval(() => {
     const now = Date.now();

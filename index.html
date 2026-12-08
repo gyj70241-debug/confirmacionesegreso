@@ -7627,6 +7627,428 @@
         box-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
       }
 
+      /* ===== MODO VISTA (SOLO LECTURA) Y PANEL ADMIN CON CONTRASEÑA ===== */
+      .app-mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: 1.5px solid #fbbf24;
+        background: linear-gradient(180deg, #5a3805 0%, #3d2403 100%);
+        color: #fef08a;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        cursor: pointer;
+        box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .app-mode-pill:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+      }
+
+      .app-mode-pill.is-compact {
+        padding: 4px 8px;
+        font-size: 9.5px;
+      }
+
+      .app-mode-pill[hidden] {
+        display: none !important;
+      }
+
+      .admin-gate-wrap {
+        max-width: 540px;
+        margin: 22px auto 36px;
+        padding: 0 12px;
+      }
+
+      .admin-gate-wrap[hidden],
+      #manage-admin-content[hidden] {
+        display: none !important;
+      }
+
+      .admin-gate-card {
+        background: linear-gradient(180deg, rgba(66, 9, 20, 0.96) 0%, rgba(36, 5, 11, 0.98) 100%);
+        border: 1.5px solid rgba(242, 206, 86, 0.58);
+        border-radius: 10px;
+        padding: 26px 24px 24px;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .admin-gate-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .admin-gate-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid rgba(242, 206, 86, 0.5);
+        background: rgba(242, 206, 86, 0.12);
+        color: #ffe373;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .admin-gate-mode-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        border: 1px solid #34d399;
+        background: rgba(16, 185, 129, 0.16);
+        color: #a7f3d0;
+      }
+
+      .admin-gate-mode-chip.is-view-only {
+        border-color: #fbbf24;
+        background: rgba(251, 191, 36, 0.18);
+        color: #fef08a;
+      }
+
+      .admin-gate-title {
+        margin: 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 20px;
+        font-weight: 800;
+        color: #ffe88a;
+        letter-spacing: 0.05em;
+        line-height: 1.25;
+      }
+
+      .admin-gate-desc {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: rgba(255, 241, 214, 0.86);
+      }
+
+      .admin-gate-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .admin-gate-submit {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 6px;
+        border: 1.5px solid #f7d972;
+        background: linear-gradient(180deg, #f3cd52 0%, #c8971d 100%);
+        color: #2b060d;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        cursor: pointer;
+        transition: filter 0.15s ease, transform 0.15s ease;
+      }
+
+      .admin-gate-submit:hover:not(:disabled) {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      .admin-gate-submit:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .admin-gate-error {
+        margin: 0;
+        padding: 9px 12px;
+        border-radius: 5px;
+        border: 1px solid rgba(248, 113, 113, 0.65);
+        background: rgba(127, 29, 29, 0.48);
+        color: #fecaca;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .admin-gate-error[hidden] {
+        display: none !important;
+      }
+
+      .admin-gate-note {
+        margin: 0;
+        padding-top: 8px;
+        border-top: 1px solid rgba(242, 206, 86, 0.2);
+        font-size: 11px;
+        line-height: 1.45;
+        color: rgba(255, 232, 168, 0.72);
+      }
+
+      .admin-mode-bar {
+        background: linear-gradient(180deg, rgba(68, 9, 21, 0.96) 0%, rgba(37, 5, 11, 0.98) 100%);
+        border: 1.5px solid rgba(242, 206, 86, 0.65);
+        border-radius: 8px;
+        padding: 16px 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .admin-mode-bar-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .admin-mode-heading-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .admin-mode-title {
+        margin: 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: #ffe88a;
+        letter-spacing: 0.05em;
+      }
+
+      .admin-mode-user {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid rgba(242, 206, 86, 0.42);
+        background: rgba(242, 206, 86, 0.12);
+        color: #fef3c7;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+      }
+
+      .admin-mode-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .admin-session-btn {
+        padding: 6px 11px;
+        border-radius: 5px;
+        border: 1px solid rgba(242, 206, 86, 0.5);
+        background: rgba(28, 4, 9, 0.85);
+        color: #ffe88a;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .admin-session-btn:hover {
+        background: rgba(110, 18, 36, 0.9);
+        border-color: #ffe373;
+      }
+
+      .admin-session-btn.is-lock {
+        border-color: rgba(248, 113, 113, 0.65);
+        background: rgba(127, 29, 29, 0.5);
+        color: #fee2e2;
+      }
+
+      .admin-session-btn.is-lock:hover {
+        background: rgba(153, 27, 27, 0.78);
+      }
+
+      .admin-mode-switch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .admin-mode-choice {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+        padding: 13px 15px;
+        border-radius: 7px;
+        border: 1.5px solid rgba(242, 206, 86, 0.28);
+        background: rgba(24, 3, 8, 0.72);
+        color: rgba(255, 241, 214, 0.84);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      }
+
+      .admin-mode-choice:hover:not(:disabled) {
+        border-color: rgba(242, 206, 86, 0.65);
+        transform: translateY(-1px);
+      }
+
+      .admin-mode-choice:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .admin-mode-choice-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .admin-mode-choice-title {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: #fff3c4;
+      }
+
+      .admin-mode-choice-tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9.5px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: rgba(255, 241, 214, 0.72);
+      }
+
+      .admin-mode-choice-desc {
+        font-size: 11px;
+        line-height: 1.4;
+        color: rgba(255, 232, 185, 0.76);
+      }
+
+      .admin-mode-choice.is-active-view {
+        border-color: #fbbf24;
+        background: linear-gradient(180deg, rgba(120, 74, 6, 0.58) 0%, rgba(69, 40, 4, 0.82) 100%);
+        box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 8px 22px rgba(0, 0, 0, 0.42);
+      }
+
+      .admin-mode-choice.is-active-view .admin-mode-choice-title {
+        color: #fef08a;
+      }
+
+      .admin-mode-choice.is-active-view .admin-mode-choice-tag {
+        border-color: #fbbf24;
+        background: rgba(251, 191, 36, 0.22);
+        color: #fef08a;
+      }
+
+      .admin-mode-choice.is-active-edit {
+        border-color: #34d399;
+        background: linear-gradient(180deg, rgba(6, 95, 70, 0.55) 0%, rgba(6, 56, 44, 0.82) 100%);
+        box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35), 0 8px 22px rgba(0, 0, 0, 0.42);
+      }
+
+      .admin-mode-choice.is-active-edit .admin-mode-choice-title {
+        color: #a7f3d0;
+      }
+
+      .admin-mode-choice.is-active-edit .admin-mode-choice-tag {
+        border-color: #34d399;
+        background: rgba(16, 185, 129, 0.25);
+        color: #d1fae5;
+      }
+
+      .admin-pass-panel {
+        padding-top: 12px;
+        border-top: 1px solid rgba(242, 206, 86, 0.22);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .admin-pass-panel[hidden] {
+        display: none !important;
+      }
+
+      .admin-pass-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .modal-view-only-notice {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        border-radius: 6px;
+        border: 1.5px solid #fbbf24;
+        background: rgba(120, 74, 6, 0.36);
+        color: #fef08a;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
+      }
+
+      .modal-view-only-notice[hidden] {
+        display: none !important;
+      }
+
+      body.app-view-only .row-table-select:disabled {
+        opacity: 0.82;
+        cursor: not-allowed;
+        border-color: rgba(242, 206, 86, 0.26);
+      }
+
+      body.app-view-only .option-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.74;
+      }
+
+      body.app-view-only .option-btn.is-selected:disabled {
+        opacity: 1;
+      }
+
+      body.app-view-only .modal-phone-input:disabled,
+      body.app-view-only .companion-input:disabled,
+      body.app-view-only .modal-table-select:disabled {
+        opacity: 0.85;
+        cursor: not-allowed;
+      }
+
+      @media (max-width: 780px) {
+        .admin-mode-switch-grid,
+        .admin-pass-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -7833,6 +8255,17 @@
 
         <button
           type="button"
+          class="app-mode-pill"
+          id="app-mode-pill"
+          hidden
+          title="MODO VISTA ACTIVO (SOLO LECTURA) — SOLO EL ADMINISTRADOR PUEDE CAMBIAR A MODO EDICIÓN"
+          aria-label="MODO VISTA ACTIVO (SOLO LECTURA)"
+        >
+          🔒 MODO VISTA
+        </button>
+
+        <button
+          type="button"
           class="pwa-tv-btn"
           id="btn-refresh-pwa-header"
           aria-label="ACTUALIZAR APLICACIÓN A LA ÚLTIMA VERSIÓN"
@@ -7951,6 +8384,16 @@
           CONTROL (<span id="fs-count-manage">133</span>)
         </button>
       </div>
+      <button
+        type="button"
+        class="app-mode-pill is-compact"
+        id="fs-app-mode-pill"
+        hidden
+        title="MODO VISTA ACTIVO (SOLO LECTURA)"
+        aria-label="MODO VISTA ACTIVO (SOLO LECTURA)"
+      >
+        🔒 VISTA
+      </button>
       <div class="topbar-search is-fs" id="fs-topbar-search" role="search">
         <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8" />
@@ -8604,6 +9047,174 @@
       hidden
     >
       <div class="spouses-inner">
+        <div class="admin-gate-wrap" id="manage-admin-gate">
+          <div class="admin-gate-card">
+            <div class="admin-gate-top">
+              <span class="admin-gate-badge">🔒 PANEL DE CONTROL PROTEGIDO</span>
+              <span class="admin-gate-mode-chip" id="admin-gate-mode-chip">
+                MODO ACTUAL: EDICIÓN
+              </span>
+            </div>
+            <h2 class="admin-gate-title" id="admin-gate-title">
+              ACCESO DE ADMINISTRADOR
+            </h2>
+            <p class="admin-gate-desc" id="admin-gate-desc">
+              INGRESE EL USUARIO Y CONTRASEÑA DE ADMINISTRADOR PARA ACCEDER AL PANEL DE CONTROL Y CAMBIAR LA APLICACIÓN ENTRE MODO VISTA Y MODO EDICIÓN EN TODOS LOS DISPOSITIVOS.
+            </p>
+            <form class="admin-gate-form" id="admin-auth-form" novalidate>
+              <div class="manage-field">
+                <label class="manage-label" for="admin-auth-user">USUARIO ADMINISTRADOR *</label>
+                <input
+                  type="text"
+                  class="manage-input"
+                  id="admin-auth-user"
+                  maxlength="64"
+                  placeholder="EJ. ADMIN"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+              <div class="manage-field">
+                <label class="manage-label" for="admin-auth-pass">CONTRASEÑA *</label>
+                <input
+                  type="password"
+                  class="manage-input"
+                  id="admin-auth-pass"
+                  maxlength="128"
+                  placeholder="INGRESE LA CONTRASEÑA (MÍN. 8 CARACTERES)"
+                  autocomplete="current-password"
+                  required
+                />
+              </div>
+              <div class="manage-field" id="admin-auth-confirm-wrap" hidden>
+                <label class="manage-label" for="admin-auth-confirm">CONFIRMAR CONTRASEÑA *</label>
+                <input
+                  type="password"
+                  class="manage-input"
+                  id="admin-auth-confirm"
+                  maxlength="128"
+                  placeholder="REPITA LA CONTRASEÑA DE ADMINISTRADOR"
+                  autocomplete="new-password"
+                />
+              </div>
+              <p class="admin-gate-error" id="admin-auth-error" role="alert" hidden></p>
+              <button type="submit" class="admin-gate-submit" id="btn-admin-auth-submit">
+                DESBLOQUEAR PANEL DE CONTROL
+              </button>
+            </form>
+            <p class="admin-gate-note" id="admin-gate-note">
+              SOLO EL ADMINISTRADOR AUTORIZADO PUEDE MODIFICAR EL DIRECTORIO, LOS AJUSTES Y EL MODO GLOBAL (MODO VISTA / MODO EDICIÓN) DE TODOS LOS DISPOSITIVOS.
+            </p>
+          </div>
+        </div>
+
+        <div id="manage-admin-content" hidden>
+          <div class="admin-mode-bar" id="admin-mode-bar">
+            <div class="admin-mode-bar-top">
+              <div class="admin-mode-heading-wrap">
+                <h3 class="admin-mode-title">CONTROL DE MODO GLOBAL DE LA APP (SOLO ADMIN)</h3>
+                <span class="admin-mode-user">
+                  ADMIN: <strong id="admin-active-user">—</strong>
+                </span>
+                <span class="admin-gate-mode-chip" id="admin-mode-live-pill">
+                  ACTIVO: MODO EDICIÓN
+                </span>
+              </div>
+              <div class="admin-mode-actions">
+                <button
+                  type="button"
+                  class="admin-session-btn"
+                  id="btn-admin-toggle-pass"
+                >
+                  CAMBIAR CONTRASEÑA
+                </button>
+                <button
+                  type="button"
+                  class="admin-session-btn is-lock"
+                  id="btn-admin-logout"
+                >
+                  🔒 CERRAR SESIÓN ADMIN
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-mode-switch-grid" role="group" aria-label="MODO GLOBAL DE LA APLICACIÓN">
+              <button
+                type="button"
+                class="admin-mode-choice"
+                id="btn-set-mode-view"
+                aria-pressed="false"
+              >
+                <span class="admin-mode-choice-head">
+                  <span class="admin-mode-choice-title">🔒 MODO VISTA (SOLO LECTURA)</span>
+                  <span class="admin-mode-choice-tag" id="tag-mode-view">INACTIVO</span>
+                </span>
+                <span class="admin-mode-choice-desc">
+                  COLOCA TODAS LAS FUNCIONES EN SOLO LECTURA EN TODOS LOS DISPOSITIVOS (CELULARES, PC Y TV BOX). PERMITE VISUALIZAR, BUSCAR Y VER EL CROQUIS SIN PERMITIR EDICIONES.
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="admin-mode-choice is-active-edit"
+                id="btn-set-mode-edit"
+                aria-pressed="true"
+              >
+                <span class="admin-mode-choice-head">
+                  <span class="admin-mode-choice-title">🔓 MODO EDICIÓN (TODOS LOS DISPOSITIVOS)</span>
+                  <span class="admin-mode-choice-tag" id="tag-mode-edit">ACTIVO</span>
+                </span>
+                <span class="admin-mode-choice-desc">
+                  PERMITE CONFIRMAR ASISTENCIA, ASIGNAR O QUITAR MESAS Y MANIPULAR TODAS LAS FUNCIONES EN TODOS LOS DISPOSITIVOS DONDE FUNCIONE O ESTÉ INSTALADA LA APP.
+                </span>
+              </button>
+            </div>
+
+            <p class="manage-feedback" id="admin-mode-feedback" role="status" aria-live="polite" style="margin-top: 0;" hidden></p>
+
+            <form class="admin-pass-panel" id="admin-change-pass-form" hidden novalidate>
+              <div class="admin-pass-grid">
+                <div class="manage-field">
+                  <label class="manage-label" for="admin-pass-current">CONTRASEÑA ACTUAL *</label>
+                  <input
+                    type="password"
+                    class="manage-input"
+                    id="admin-pass-current"
+                    maxlength="128"
+                    autocomplete="current-password"
+                    required
+                  />
+                </div>
+                <div class="manage-field">
+                  <label class="manage-label" for="admin-pass-new">NUEVA CONTRASEÑA (MÍN. 8) *</label>
+                  <input
+                    type="password"
+                    class="manage-input"
+                    id="admin-pass-new"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+                <div class="manage-field">
+                  <label class="manage-label" for="admin-pass-confirm">CONFIRMAR NUEVA *</label>
+                  <input
+                    type="password"
+                    class="manage-input"
+                    id="admin-pass-confirm"
+                    maxlength="128"
+                    autocomplete="new-password"
+                    required
+                  />
+                </div>
+                <button type="submit" class="manage-add-btn" id="btn-admin-pass-save">
+                  GUARDAR CLAVE
+                </button>
+              </div>
+              <p class="manage-feedback" id="admin-pass-feedback" role="status" aria-live="polite" style="margin-top: 0;" hidden></p>
+            </form>
+          </div>
+
         <div class="spouses-header">
           <div class="spouses-heading">
             <h2 class="spouses-title">PANEL DE CONTROL — DIRECTORIO Y AJUSTES</h2>
@@ -9012,6 +9623,7 @@
             <p class="manage-feedback" id="backup-feedback" role="status" aria-live="polite" style="margin-top: 0;"></p>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -9043,6 +9655,9 @@
         </div>
 
         <div class="modal-body">
+          <div class="modal-view-only-notice" id="modal-view-only-notice" role="status" hidden>
+            🔒 MODO VISTA ACTIVO (SOLO LECTURA) — SOLO EL ADMINISTRADOR PUEDE HABILITAR LA EDICIÓN DESDE EL PANEL DE CONTROL.
+          </div>
           <dl class="guest-info-list">
             <div class="info-row">
               <dt class="info-label">CARGO</dt>
@@ -9527,7 +10142,8 @@
           salonDoradoUrl: "https://egreso-lixxix.vercel.app/",
           salonDoradoDefaultView: "croquis",
           salonDoradoHideTopBar: false,
-          salonDoradoHideVideo: false
+          salonDoradoHideVideo: false,
+          appMode: "edit"
         };
 
         const categoriesById = {};
@@ -9552,8 +10168,54 @@
         let editingGuestId = null;
         let lastEditTriggerEl = null;
 
+        // SESIÓN DE ADMINISTRADOR (SOLO EN MEMORIA — NUNCA EN LOCALSTORAGE/SESSIONSTORAGE)
+        let adminSessionToken = null;
+        let adminUsername = "";
+        let adminAuthConfigured = null;
+        let adminAuthSource = null;
+        let isAdminAuthBusy = false;
+        let isGlobalModeSaving = false;
+
+        function isAdminAuthenticated() {
+          return typeof adminSessionToken === "string" && adminSessionToken.length > 0;
+        }
+
+        function isAppViewOnly() {
+          return appSettings.appMode === "view";
+        }
+
         // REFERENCIAS DEL DOM
         const headerTitleEl = document.querySelector(".header-title");
+        const appModePillEl = document.getElementById("app-mode-pill");
+        const fsAppModePillEl = document.getElementById("fs-app-mode-pill");
+        const manageAdminGateEl = document.getElementById("manage-admin-gate");
+        const manageAdminContentEl = document.getElementById("manage-admin-content");
+        const adminGateModeChipEl = document.getElementById("admin-gate-mode-chip");
+        const adminGateTitleEl = document.getElementById("admin-gate-title");
+        const adminGateDescEl = document.getElementById("admin-gate-desc");
+        const adminAuthForm = document.getElementById("admin-auth-form");
+        const adminAuthUserInput = document.getElementById("admin-auth-user");
+        const adminAuthPassInput = document.getElementById("admin-auth-pass");
+        const adminAuthConfirmWrap = document.getElementById("admin-auth-confirm-wrap");
+        const adminAuthConfirmInput = document.getElementById("admin-auth-confirm");
+        const adminAuthErrorEl = document.getElementById("admin-auth-error");
+        const btnAdminAuthSubmit = document.getElementById("btn-admin-auth-submit");
+        const adminActiveUserEl = document.getElementById("admin-active-user");
+        const adminModeLivePillEl = document.getElementById("admin-mode-live-pill");
+        const btnAdminTogglePass = document.getElementById("btn-admin-toggle-pass");
+        const btnAdminLogout = document.getElementById("btn-admin-logout");
+        const btnSetModeView = document.getElementById("btn-set-mode-view");
+        const btnSetModeEdit = document.getElementById("btn-set-mode-edit");
+        const tagModeViewEl = document.getElementById("tag-mode-view");
+        const tagModeEditEl = document.getElementById("tag-mode-edit");
+        const adminModeFeedbackEl = document.getElementById("admin-mode-feedback");
+        const adminChangePassForm = document.getElementById("admin-change-pass-form");
+        const adminPassCurrentInput = document.getElementById("admin-pass-current");
+        const adminPassNewInput = document.getElementById("admin-pass-new");
+        const adminPassConfirmInput = document.getElementById("admin-pass-confirm");
+        const btnAdminPassSave = document.getElementById("btn-admin-pass-save");
+        const adminPassFeedbackEl = document.getElementById("admin-pass-feedback");
+        const modalViewOnlyNoticeEl = document.getElementById("modal-view-only-notice");
         const directoryEl = document.getElementById("guest-directory");
         const attendingViewEl = document.getElementById("attending-view");
         const spousesViewEl = document.getElementById("spouses-view");
@@ -10520,7 +11182,7 @@
               activeGuest ? activeGuest.id : null,
               "spouse"
             );
-            modalSpouseTableSelect.disabled = !currentMain;
+            modalSpouseTableSelect.disabled = isAppViewOnly() || !currentMain;
             if (modalTableRuleNote) modalTableRuleNote.hidden = true;
           }
         }
@@ -11341,6 +12003,12 @@
           if (isSalon) {
             renderSalonDoradoView(false);
           }
+          if (isManage) {
+            syncAdminGateUI();
+            if (!isAdminAuthenticated()) {
+              refreshAdminAuthStatus();
+            }
+          }
           renderTopbarSearchPopover();
           syncBoardScrollCursor();
           requestAnimationFrame(syncBoardScrollCursor);
@@ -11378,6 +12046,17 @@
           feedbackEl,
           useSalonFeedback
         ) {
+          if (isAppViewOnly()) {
+            const lockedMsg =
+              "MODO VISTA ACTIVO (SOLO LECTURA) — SOLO EL ADMINISTRADOR PUEDE HABILITAR LA EDICIÓN.";
+            if (useSalonFeedback) {
+              showSalonFeedback(lockedMsg, true);
+            } else {
+              showListFeedback(feedbackEl, lockedMsg, true);
+            }
+            updateCounters();
+            return false;
+          }
           const guest = guestsById[guestId];
           if (!guest) return false;
           if (guest.status !== "SOLO" && guest.status !== "PAREJA") return false;
@@ -11493,6 +12172,13 @@
         }
 
         function clearAllSalonTableAssignments() {
+          if (isAppViewOnly()) {
+            showSalonFeedback(
+              "MODO VISTA ACTIVO (SOLO LECTURA) — ACCIÓN DESHABILITADA.",
+              true
+            );
+            return;
+          }
           const updates = {};
           let clearedCount = 0;
 
@@ -11578,6 +12264,13 @@
           }
 
           function clearSingleSalonTable(tableId) {
+            if (isAppViewOnly()) {
+              showSalonFeedback(
+                "MODO VISTA ACTIVO (SOLO LECTURA) — ACCIÓN DESHABILITADA.",
+                true
+              );
+              return;
+            }
             const tbl = SALON_TABLES_BY_ID[tableId];
             if (!tbl) return;
             const tableState = computeSalonTableState(null);
@@ -11692,8 +12385,13 @@
           }
           selectEl.setAttribute("aria-label", "ASIGNAR MESA A " + guest.name);
           buildTableSelectOptions(selectEl, mainTbl, guest.status, guest.id, "main");
+          selectEl.disabled = isAppViewOnly();
 
           selectEl.addEventListener("change", function () {
+            if (isAppViewOnly()) {
+              selectEl.value = mainTbl || "";
+              return;
+            }
             const chosenTable = selectEl.value;
             const spouseTable =
               guest.status === "PAREJA" && chosenTable === "testera-a"
@@ -11860,8 +12558,12 @@
             const editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "row-edit-btn";
-            editBtn.textContent = "EDITAR ▸";
-            editBtn.setAttribute("aria-label", "EDITAR CONFIRMACIÓN DE " + guest.name);
+            editBtn.textContent = isAppViewOnly() ? "VER ▸" : "EDITAR ▸";
+            editBtn.setAttribute(
+              "aria-label",
+              (isAppViewOnly() ? "VER CONFIRMACIÓN DE " : "EDITAR CONFIRMACIÓN DE ") +
+                guest.name
+            );
             editBtn.addEventListener("click", function () {
               openModal(guest.id, editBtn);
             });
@@ -11991,8 +12693,12 @@
             const editBtn = document.createElement("button");
             editBtn.type = "button";
             editBtn.className = "row-edit-btn";
-            editBtn.textContent = "EDITAR ▸";
-            editBtn.setAttribute("aria-label", "EDITAR CONFIRMACIÓN DE " + guest.name);
+            editBtn.textContent = isAppViewOnly() ? "VER ▸" : "EDITAR ▸";
+            editBtn.setAttribute(
+              "aria-label",
+              (isAppViewOnly() ? "VER CONFIRMACIÓN DE " : "EDITAR CONFIRMACIÓN DE ") +
+                guest.name
+            );
             editBtn.addEventListener("click", function () {
               openModal(guest.id, editBtn);
             });
@@ -12108,7 +12814,7 @@
 
             const actionEl = document.createElement("span");
             actionEl.className = "row-action";
-            actionEl.textContent = "EDITAR ▸";
+            actionEl.textContent = isAppViewOnly() ? "VER ▸" : "EDITAR ▸";
             row.appendChild(actionEl);
 
             fragment.appendChild(row);
@@ -12333,6 +13039,7 @@
             typeof source.salonDoradoHideVideo === "boolean"
               ? source.salonDoradoHideVideo
               : DEFAULT_APP_SETTINGS.salonDoradoHideVideo;
+          const appMode = source.appMode === "view" ? "view" : "edit";
 
           return {
             eventTitle: eventTitle,
@@ -12347,7 +13054,8 @@
             salonDoradoUrl: salonDoradoUrl,
             salonDoradoDefaultView: salonDoradoDefaultView,
             salonDoradoHideTopBar: salonDoradoHideTopBar,
-            salonDoradoHideVideo: salonDoradoHideVideo
+            salonDoradoHideVideo: salonDoradoHideVideo,
+            appMode: appMode
           };
         }
 
@@ -13648,26 +14356,28 @@
               info.appendChild(metaEl);
               item.appendChild(info);
 
-              const rmBtn = document.createElement("button");
-              rmBtn.type = "button";
-              rmBtn.className = "salon-seat-remove";
-              rmBtn.textContent = "QUITAR";
-              rmBtn.addEventListener("click", function () {
-                if (occ.isSpouseSeat && occ.guest.tableId === "testera-a") {
-                  assignGuestTableInline(occ.guestId, "", "", null, true);
-                } else if (occ.isSpouseSeat) {
-                  assignGuestTableInline(
-                    occ.guestId,
-                    occ.guest.tableId,
-                    "",
-                    null,
-                    true
-                  );
-                } else {
-                  assignGuestTableInline(occ.guestId, "", "", null, true);
-                }
-              });
-              item.appendChild(rmBtn);
+              if (!isAppViewOnly()) {
+                const rmBtn = document.createElement("button");
+                rmBtn.type = "button";
+                rmBtn.className = "salon-seat-remove";
+                rmBtn.textContent = "QUITAR";
+                rmBtn.addEventListener("click", function () {
+                  if (occ.isSpouseSeat && occ.guest.tableId === "testera-a") {
+                    assignGuestTableInline(occ.guestId, "", "", null, true);
+                  } else if (occ.isSpouseSeat) {
+                    assignGuestTableInline(
+                      occ.guestId,
+                      occ.guest.tableId,
+                      "",
+                      null,
+                      true
+                    );
+                  } else {
+                    assignGuestTableInline(occ.guestId, "", "", null, true);
+                  }
+                });
+                item.appendChild(rmBtn);
+              }
               seatList.appendChild(item);
             });
           }
@@ -13677,88 +14387,96 @@
           const assignBox = document.createElement("div");
           assignBox.className = "salon-assign-box";
 
-          const assignLabel = document.createElement("label");
-          assignLabel.className = "manage-label";
-          assignLabel.setAttribute("for", "salon-inspector-guest-select");
-          assignLabel.textContent =
-            tbl.id === "mesa-b"
-              ? "UBICAR INVITADO CON ESPOSA EN TESTERA A (ESPOSA EN MESA B)"
-              : "ASIGNAR INVITADO CONFIRMADO SIN MESA A " + tbl.label;
-          assignBox.appendChild(assignLabel);
+          if (isAppViewOnly()) {
+            const viewOnlyHint = document.createElement("div");
+            viewOnlyHint.className = "salon-empty-hint";
+            viewOnlyHint.textContent =
+              "🔒 MODO VISTA ACTIVO (SOLO LECTURA) — SOLO EL ADMINISTRADOR PUEDE HABILITAR ASIGNACIÓN DE MESAS.";
+            assignBox.appendChild(viewOnlyHint);
+          } else {
+            const assignLabel = document.createElement("label");
+            assignLabel.className = "manage-label";
+            assignLabel.setAttribute("for", "salon-inspector-guest-select");
+            assignLabel.textContent =
+              tbl.id === "mesa-b"
+                ? "UBICAR INVITADO CON ESPOSA EN TESTERA A (ESPOSA EN MESA B)"
+                : "ASIGNAR INVITADO CONFIRMADO SIN MESA A " + tbl.label;
+            assignBox.appendChild(assignLabel);
 
-          const unassignedCandidates = guests.filter(function (g) {
-            if (g.status !== "SOLO" && g.status !== "PAREJA") return false;
-            if (normalizeTableId(g.tableId)) return false;
-            if (tbl.id === "mesa-b") return g.status === "PAREJA";
-            return true;
-          });
-
-          const assignRow = document.createElement("div");
-          assignRow.className = "salon-assign-row";
-
-          const candidateSelect = document.createElement("select");
-          candidateSelect.className = "manage-input manage-select";
-          candidateSelect.id = "salon-inspector-guest-select";
-
-          const placeholderOpt = document.createElement("option");
-          placeholderOpt.value = "";
-          placeholderOpt.textContent =
-            unassignedCandidates.length > 0
-              ? "SELECCIONE INVITADO CONFIRMADO (" +
-                unassignedCandidates.length +
-                ")..."
-              : "NO HAY INVITADOS CONFIRMADOS SIN MESA";
-          candidateSelect.appendChild(placeholderOpt);
-
-          unassignedCandidates.forEach(function (g) {
-            const opt = document.createElement("option");
-            opt.value = String(g.id);
-            const tag =
-              g.status === "PAREJA"
-                ? tbl.id === "testera-a" || tbl.id === "mesa-b"
-                  ? " [TITULAR TESTERA + ESPOSA MESA B]"
-                  : " [CON ESPOSA · 2 CUPOS]"
-                : " [SOLO · 1 CUPO]";
-            opt.textContent =
-              "N° " + padNumber(g.id, 3) + " · " + g.name + tag;
-            candidateSelect.appendChild(opt);
-          });
-
-          const assignBtn = document.createElement("button");
-          assignBtn.type = "button";
-          assignBtn.className = "salon-tool-btn is-primary";
-          assignBtn.textContent = "ASIGNAR";
-          assignBtn.disabled = unassignedCandidates.length === 0;
-          assignBtn.addEventListener("click", function () {
-            const chosenId = Number(candidateSelect.value);
-            if (!chosenId || !guestsById[chosenId]) return;
-            const targetGuest = guestsById[chosenId];
-            if (tbl.id === "mesa-b" || tbl.id === "testera-a") {
-              assignGuestTableInline(
-                chosenId,
-                "testera-a",
-                targetGuest.status === "PAREJA" ? "mesa-b" : "",
-                null,
-                true
-              );
-            } else {
-              assignGuestTableInline(chosenId, tbl.id, "", null, true);
-            }
-          });
-
-          assignRow.appendChild(candidateSelect);
-          assignRow.appendChild(assignBtn);
-          assignBox.appendChild(assignRow);
-
-          if (bucket.occupants.length > 0) {
-            const clearTblBtn = document.createElement("button");
-            clearTblBtn.type = "button";
-            clearTblBtn.className = "manage-delete-btn";
-            clearTblBtn.textContent = "VACIAR " + tbl.label;
-            clearTblBtn.addEventListener("click", function () {
-              clearSingleSalonTable(tbl.id);
+            const unassignedCandidates = guests.filter(function (g) {
+              if (g.status !== "SOLO" && g.status !== "PAREJA") return false;
+              if (normalizeTableId(g.tableId)) return false;
+              if (tbl.id === "mesa-b") return g.status === "PAREJA";
+              return true;
             });
-            assignBox.appendChild(clearTblBtn);
+
+            const assignRow = document.createElement("div");
+            assignRow.className = "salon-assign-row";
+
+            const candidateSelect = document.createElement("select");
+            candidateSelect.className = "manage-input manage-select";
+            candidateSelect.id = "salon-inspector-guest-select";
+
+            const placeholderOpt = document.createElement("option");
+            placeholderOpt.value = "";
+            placeholderOpt.textContent =
+              unassignedCandidates.length > 0
+                ? "SELECCIONE INVITADO CONFIRMADO (" +
+                  unassignedCandidates.length +
+                  ")..."
+                : "NO HAY INVITADOS CONFIRMADOS SIN MESA";
+            candidateSelect.appendChild(placeholderOpt);
+
+            unassignedCandidates.forEach(function (g) {
+              const opt = document.createElement("option");
+              opt.value = String(g.id);
+              const tag =
+                g.status === "PAREJA"
+                  ? tbl.id === "testera-a" || tbl.id === "mesa-b"
+                    ? " [TITULAR TESTERA + ESPOSA MESA B]"
+                    : " [CON ESPOSA · 2 CUPOS]"
+                  : " [SOLO · 1 CUPO]";
+              opt.textContent =
+                "N° " + padNumber(g.id, 3) + " · " + g.name + tag;
+              candidateSelect.appendChild(opt);
+            });
+
+            const assignBtn = document.createElement("button");
+            assignBtn.type = "button";
+            assignBtn.className = "salon-tool-btn is-primary";
+            assignBtn.textContent = "ASIGNAR";
+            assignBtn.disabled = unassignedCandidates.length === 0;
+            assignBtn.addEventListener("click", function () {
+              const chosenId = Number(candidateSelect.value);
+              if (!chosenId || !guestsById[chosenId]) return;
+              const targetGuest = guestsById[chosenId];
+              if (tbl.id === "mesa-b" || tbl.id === "testera-a") {
+                assignGuestTableInline(
+                  chosenId,
+                  "testera-a",
+                  targetGuest.status === "PAREJA" ? "mesa-b" : "",
+                  null,
+                  true
+                );
+              } else {
+                assignGuestTableInline(chosenId, tbl.id, "", null, true);
+              }
+            });
+
+            assignRow.appendChild(candidateSelect);
+            assignRow.appendChild(assignBtn);
+            assignBox.appendChild(assignRow);
+
+            if (bucket.occupants.length > 0) {
+              const clearTblBtn = document.createElement("button");
+              clearTblBtn.type = "button";
+              clearTblBtn.className = "manage-delete-btn";
+              clearTblBtn.textContent = "VACIAR " + tbl.label;
+              clearTblBtn.addEventListener("click", function () {
+                clearSingleSalonTable(tbl.id);
+              });
+              assignBox.appendChild(clearTblBtn);
+            }
           }
 
           if (sanitizeHttpUrl(appSettings.salonDoradoUrl)) {
@@ -13836,24 +14554,26 @@
                 info.appendChild(subEl);
                 row.appendChild(info);
 
-                const rmBtn = document.createElement("button");
-                rmBtn.type = "button";
-                rmBtn.className = "salon-seat-remove";
-                rmBtn.textContent = "QUITAR";
-                rmBtn.addEventListener("click", function () {
-                  if (occ.isSpouseSeat && occ.guest.tableId !== "testera-a") {
-                    assignGuestTableInline(
-                      occ.guestId,
-                      occ.guest.tableId,
-                      "",
-                      null,
-                      true
-                    );
-                  } else {
-                    assignGuestTableInline(occ.guestId, "", "", null, true);
-                  }
-                });
-                row.appendChild(rmBtn);
+                if (!isAppViewOnly()) {
+                  const rmBtn = document.createElement("button");
+                  rmBtn.type = "button";
+                  rmBtn.className = "salon-seat-remove";
+                  rmBtn.textContent = "QUITAR";
+                  rmBtn.addEventListener("click", function () {
+                    if (occ.isSpouseSeat && occ.guest.tableId !== "testera-a") {
+                      assignGuestTableInline(
+                        occ.guestId,
+                        occ.guest.tableId,
+                        "",
+                        null,
+                        true
+                      );
+                    } else {
+                      assignGuestTableInline(occ.guestId, "", "", null, true);
+                    }
+                  });
+                  row.appendChild(rmBtn);
+                }
                 list.appendChild(row);
               });
               card.appendChild(list);
@@ -13995,7 +14715,12 @@
                 const sel = document.createElement("select");
                 sel.className = "row-table-select";
                 buildTableSelectOptions(sel, "", g.status, g.id, "main");
+                sel.disabled = isAppViewOnly();
                 sel.addEventListener("change", function () {
+                  if (isAppViewOnly()) {
+                    sel.value = "";
+                    return;
+                  }
                   const chosen = sel.value;
                   const sp =
                     g.status === "PAREJA" && chosen === "testera-a" ? "mesa-b" : "";
@@ -14049,6 +14774,19 @@
             salonTableJumpSelect.value = activeTblObj.id;
           }
 
+          const viewOnlySalon = isAppViewOnly();
+          if (btnSalonClearAllStep1) {
+            btnSalonClearAllStep1.hidden = viewOnlySalon;
+          }
+          if (salonClearAllConfirmGroup && viewOnlySalon) {
+            salonClearAllConfirmGroup.hidden = true;
+          }
+          if (btnSalonControlClear) {
+            btnSalonControlClear.hidden = viewOnlySalon;
+          }
+          if (btnSalonGotoExternal) {
+            btnSalonGotoExternal.hidden = viewOnlySalon;
+          }
           if (btnSalonCroquisFs) {
             btnSalonCroquisFs.hidden = salonExternalMode;
             btnSalonCroquisFs.textContent = croquisFullscreen
@@ -14065,7 +14803,10 @@
             btnSalonReload.hidden = !salonExternalMode || !safeUrl;
           }
           if (btnSalonConfig) {
-            btnSalonConfig.hidden = !salonExternalMode;
+            btnSalonConfig.hidden = !salonExternalMode || viewOnlySalon;
+          }
+          if (viewOnlySalon && salonConfigOpen && safeUrl) {
+            salonConfigOpen = false;
           }
 
           if (salonExternalMode) {
@@ -14195,11 +14936,477 @@
           return { badge: "VIVO", label: "SINCRONIZADO EN VIVO" };
         }
 
+        function applyModalReadOnlyState() {
+          const viewOnly = isAppViewOnly();
+          if (modalViewOnlyNoticeEl) {
+            modalViewOnlyNoticeEl.hidden = !viewOnly;
+          }
+          if (modalPhoneEl) {
+            modalPhoneEl.disabled = viewOnly;
+          }
+          if (companionInput) {
+            companionInput.disabled = viewOnly;
+          }
+          if (modalTableSelect) {
+            modalTableSelect.disabled = viewOnly;
+          }
+          if (modalSpouseTableSelect) {
+            if (viewOnly) {
+              modalSpouseTableSelect.disabled = true;
+            } else {
+              const curMain = normalizeTableId(
+                modalTableSelect ? modalTableSelect.value : ""
+              );
+              modalSpouseTableSelect.disabled =
+                !curMain || curMain === "testera-a";
+            }
+          }
+          optionButtons.forEach(function (btn) {
+            btn.disabled = viewOnly;
+          });
+          if (btnSave) {
+            btnSave.hidden = viewOnly;
+          }
+          if (btnCancel) {
+            btnCancel.textContent = viewOnly ? "CERRAR" : "CANCELAR";
+          }
+        }
+
+        function showAdminModeFeedback(message, isError) {
+          if (!adminModeFeedbackEl) return;
+          adminModeFeedbackEl.textContent = message;
+          adminModeFeedbackEl.classList.remove("is-success", "is-error");
+          adminModeFeedbackEl.classList.add(isError ? "is-error" : "is-success");
+          adminModeFeedbackEl.hidden = false;
+        }
+
+        function showAdminPassFeedback(message, isError) {
+          if (!adminPassFeedbackEl) return;
+          adminPassFeedbackEl.textContent = message;
+          adminPassFeedbackEl.classList.remove("is-success", "is-error");
+          adminPassFeedbackEl.classList.add(isError ? "is-error" : "is-success");
+          adminPassFeedbackEl.hidden = false;
+        }
+
+        function showAdminAuthError(message) {
+          if (!adminAuthErrorEl) return;
+          if (!message) {
+            adminAuthErrorEl.textContent = "";
+            adminAuthErrorEl.hidden = true;
+            return;
+          }
+          adminAuthErrorEl.textContent = message;
+          adminAuthErrorEl.hidden = false;
+        }
+
+        function applyAppModeToUI() {
+          const viewOnly = isAppViewOnly();
+          document.body.classList.toggle("app-view-only", viewOnly);
+
+          if (appModePillEl) {
+            appModePillEl.hidden = !viewOnly;
+          }
+          if (fsAppModePillEl) {
+            fsAppModePillEl.hidden = !viewOnly;
+          }
+          if (adminGateModeChipEl) {
+            adminGateModeChipEl.textContent = viewOnly
+              ? "MODO ACTUAL: VISTA (SOLO LECTURA)"
+              : "MODO ACTUAL: EDICIÓN (TODOS)";
+            adminGateModeChipEl.classList.toggle("is-view-only", viewOnly);
+          }
+          if (adminModeLivePillEl) {
+            adminModeLivePillEl.textContent = viewOnly
+              ? "ACTIVO: MODO VISTA (SOLO LECTURA)"
+              : "ACTIVO: MODO EDICIÓN (TODOS)";
+            adminModeLivePillEl.classList.toggle("is-view-only", viewOnly);
+          }
+          if (btnSetModeView) {
+            btnSetModeView.classList.toggle("is-active-view", viewOnly);
+            btnSetModeView.setAttribute("aria-pressed", viewOnly ? "true" : "false");
+          }
+          if (btnSetModeEdit) {
+            btnSetModeEdit.classList.toggle("is-active-edit", !viewOnly);
+            btnSetModeEdit.setAttribute("aria-pressed", !viewOnly ? "true" : "false");
+          }
+          if (tagModeViewEl) {
+            tagModeViewEl.textContent = viewOnly ? "ACTIVO" : "INACTIVO";
+          }
+          if (tagModeEditEl) {
+            tagModeEditEl.textContent = !viewOnly ? "ACTIVO" : "INACTIVO";
+          }
+          if (activeGuestId !== null) {
+            applyModalReadOnlyState();
+          }
+        }
+
+        function syncAdminGateUI() {
+          const unlocked = isAdminAuthenticated();
+          if (manageAdminGateEl) {
+            manageAdminGateEl.hidden = unlocked;
+          }
+          if (manageAdminContentEl) {
+            manageAdminContentEl.hidden = !unlocked;
+          }
+          if (adminActiveUserEl) {
+            adminActiveUserEl.textContent = adminUsername || "ADMIN";
+          }
+          if (btnAdminTogglePass) {
+            btnAdminTogglePass.hidden = adminAuthSource === "env";
+          }
+          if (unlocked) {
+            renderManageView();
+            syncSettingsFormFromState();
+          } else {
+            if (adminChangePassForm) {
+              adminChangePassForm.hidden = true;
+            }
+          }
+          applyAppModeToUI();
+        }
+
+        function updateAdminGateSetupCopy() {
+          const isSetupMode = adminAuthConfigured === false;
+          if (adminGateTitleEl) {
+            adminGateTitleEl.textContent = isSetupMode
+              ? "CONFIGURAR CONTRASEÑA DE ADMINISTRADOR"
+              : "ACCESO DE ADMINISTRADOR";
+          }
+          if (adminGateDescEl) {
+            adminGateDescEl.textContent = isSetupMode
+              ? "PRIMER INGRESO: DEFINA EL USUARIO Y LA CONTRASEÑA DE ADMINISTRADOR (MÍNIMO 8 CARACTERES) PARA PROTEGER EL PANEL DE CONTROL Y ADMINISTRAR EL MODO VISTA / MODO EDICIÓN."
+              : "INGRESE EL USUARIO Y CONTRASEÑA DE ADMINISTRADOR PARA DESBLOQUEAR EL PANEL DE CONTROL Y CAMBIAR LA APP ENTRE MODO VISTA Y MODO EDICIÓN EN TODOS LOS DISPOSITIVOS.";
+          }
+          if (adminAuthConfirmWrap) {
+            adminAuthConfirmWrap.hidden = !isSetupMode;
+          }
+          if (adminAuthPassInput) {
+            adminAuthPassInput.setAttribute(
+              "autocomplete",
+              isSetupMode ? "new-password" : "current-password"
+            );
+          }
+          if (btnAdminAuthSubmit) {
+            btnAdminAuthSubmit.textContent = isSetupMode
+              ? "CREAR ACCESO DE ADMINISTRADOR Y ENTRAR"
+              : "DESBLOQUEAR PANEL DE CONTROL";
+          }
+        }
+
+        async function refreshAdminAuthStatus() {
+          try {
+            const resp = await fetch("/api/auth/status", {
+              method: "GET",
+              cache: "no-store"
+            });
+            if (!resp.ok) {
+              throw new Error("HTTP_" + resp.status);
+            }
+            const data = await resp.json();
+            adminAuthConfigured = Boolean(data && data.configured);
+            adminAuthSource = data && data.source ? String(data.source) : null;
+            updateAdminGateSetupCopy();
+            showAdminAuthError("");
+          } catch (_) {
+            showAdminAuthError(
+              "NO SE PUEDE VERIFICAR EL ACCESO DE ADMINISTRADOR SIN CONEXIÓN AL SERVIDOR."
+            );
+          }
+        }
+
+        async function verifyAdminSessionWithServer() {
+          if (!isAdminAuthenticated()) return false;
+          try {
+            const resp = await fetch("/api/auth/me", {
+              method: "GET",
+              cache: "no-store",
+              headers: {
+                Authorization: "Bearer " + adminSessionToken
+              }
+            });
+            if (!resp.ok) {
+              lockAdminPanel(false);
+              showAdminAuthError(
+                "LA SESIÓN DE ADMINISTRADOR EXPIRÓ. INGRESE NUEVAMENTE SU CONTRASEÑA."
+              );
+              return false;
+            }
+            return true;
+          } catch (_) {
+            showAdminModeFeedback(
+              "NO SE PUDO VALIDAR LA SESIÓN DE ADMINISTRADOR CON EL SERVIDOR.",
+              true
+            );
+            return false;
+          }
+        }
+
+        async function handleAdminAuthSubmit(event) {
+          if (event) event.preventDefault();
+          if (isAdminAuthBusy) return;
+
+          if (adminAuthConfigured === null) {
+            await refreshAdminAuthStatus();
+            if (adminAuthConfigured === null) return;
+          }
+
+          const username = adminAuthUserInput
+            ? adminAuthUserInput.value.trim().toUpperCase()
+            : "";
+          const password = adminAuthPassInput ? adminAuthPassInput.value : "";
+          const confirmPassword = adminAuthConfirmInput
+            ? adminAuthConfirmInput.value
+            : "";
+          const isSetupMode = adminAuthConfigured === false;
+
+          if (username.length < 3) {
+            showAdminAuthError(
+              "INGRESE UN USUARIO ADMINISTRADOR VÁLIDO (MÍNIMO 3 CARACTERES)."
+            );
+            if (adminAuthUserInput) adminAuthUserInput.focus();
+            return;
+          }
+          if (password.length < 8) {
+            showAdminAuthError(
+              "LA CONTRASEÑA DEBE TENER AL MENOS 8 CARACTERES."
+            );
+            if (adminAuthPassInput) adminAuthPassInput.focus();
+            return;
+          }
+          if (isSetupMode && password !== confirmPassword) {
+            showAdminAuthError("LA CONFIRMACIÓN DE CONTRASEÑA NO COINCIDE.");
+            if (adminAuthConfirmInput) adminAuthConfirmInput.focus();
+            return;
+          }
+
+          isAdminAuthBusy = true;
+          showAdminAuthError("");
+          if (btnAdminAuthSubmit) {
+            btnAdminAuthSubmit.disabled = true;
+            btnAdminAuthSubmit.textContent = "VERIFICANDO...";
+          }
+
+          try {
+            const endpoint = isSetupMode ? "/api/auth/setup" : "/api/auth/login";
+            const payload = isSetupMode
+              ? { username: username, password: password, confirmPassword: confirmPassword }
+              : { username: username, password: password };
+            const resp = await fetch(endpoint, {
+              method: "POST",
+              cache: "no-store",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            const data = await resp.json().catch(function () {
+              return {};
+            });
+
+            if (!resp.ok || !data || !data.authenticated || !data.token) {
+              if (data && data.needsSetup) {
+                adminAuthConfigured = false;
+                updateAdminGateSetupCopy();
+              }
+              showAdminAuthError(
+                (data && data.error) || "USUARIO O CONTRASEÑA INCORRECTOS."
+              );
+              return;
+            }
+
+            adminSessionToken = String(data.token);
+            adminUsername = String(data.username || username);
+            adminAuthConfigured = true;
+            if (isSetupMode) {
+              adminAuthSource = "local";
+            }
+            if (adminAuthPassInput) adminAuthPassInput.value = "";
+            if (adminAuthConfirmInput) adminAuthConfirmInput.value = "";
+            if (adminModeFeedbackEl) adminModeFeedbackEl.hidden = true;
+            syncAdminGateUI();
+          } catch (_) {
+            showAdminAuthError(
+              "NO SE PUDO CONECTAR CON EL SERVIDOR DE AUTENTICACIÓN."
+            );
+          } finally {
+            isAdminAuthBusy = false;
+            if (btnAdminAuthSubmit) {
+              btnAdminAuthSubmit.disabled = false;
+              updateAdminGateSetupCopy();
+            }
+          }
+        }
+
+        function lockAdminPanel(notifyServer) {
+          const tokenToRevoke = adminSessionToken;
+          adminSessionToken = null;
+          adminUsername = "";
+          if (editingGuestId !== null) {
+            closeEditGuestModal();
+          }
+          if (adminAuthPassInput) adminAuthPassInput.value = "";
+          if (adminAuthConfirmInput) adminAuthConfirmInput.value = "";
+          if (adminPassCurrentInput) adminPassCurrentInput.value = "";
+          if (adminPassNewInput) adminPassNewInput.value = "";
+          if (adminPassConfirmInput) adminPassConfirmInput.value = "";
+          if (adminPassFeedbackEl) adminPassFeedbackEl.hidden = true;
+          if (adminChangePassForm) adminChangePassForm.hidden = true;
+
+          if (notifyServer && tokenToRevoke) {
+            fetch("/api/auth/logout", {
+              method: "POST",
+              cache: "no-store",
+              headers: {
+                Authorization: "Bearer " + tokenToRevoke
+              }
+            }).catch(function () {});
+          }
+          syncAdminGateUI();
+        }
+
+        async function handleAdminChangePasswordSubmit(event) {
+          if (event) event.preventDefault();
+          if (!isAdminAuthenticated()) return;
+          const currentPassword = adminPassCurrentInput
+            ? adminPassCurrentInput.value
+            : "";
+          const newPassword = adminPassNewInput ? adminPassNewInput.value : "";
+          const confirmNewPassword = adminPassConfirmInput
+            ? adminPassConfirmInput.value
+            : "";
+
+          if (!currentPassword || newPassword.length < 8) {
+            showAdminPassFeedback(
+              "INGRESE SU CONTRASEÑA ACTUAL Y UNA NUEVA CONTRASEÑA DE AL MENOS 8 CARACTERES.",
+              true
+            );
+            return;
+          }
+          if (newPassword !== confirmNewPassword) {
+            showAdminPassFeedback(
+              "LA CONFIRMACIÓN DE LA NUEVA CONTRASEÑA NO COINCIDE.",
+              true
+            );
+            return;
+          }
+
+          if (btnAdminPassSave) {
+            btnAdminPassSave.disabled = true;
+            btnAdminPassSave.textContent = "GUARDANDO...";
+          }
+          try {
+            const resp = await fetch("/api/auth/change-password", {
+              method: "POST",
+              cache: "no-store",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + adminSessionToken
+              },
+              body: JSON.stringify({
+                currentPassword: currentPassword,
+                newPassword: newPassword,
+                confirmNewPassword: confirmNewPassword
+              })
+            });
+            const data = await resp.json().catch(function () {
+              return {};
+            });
+            if (resp.status === 401 && data && !data.ok && String(data.error || "").indexOf("EXPIRADA") !== -1) {
+              lockAdminPanel(false);
+              showAdminAuthError("SESIÓN EXPIRADA. INGRESE NUEVAMENTE.");
+              return;
+            }
+            if (!resp.ok || !data || !data.ok) {
+              showAdminPassFeedback(
+                (data && data.error) || "NO SE PUDO CAMBIAR LA CONTRASEÑA.",
+                true
+              );
+              return;
+            }
+            if (adminPassCurrentInput) adminPassCurrentInput.value = "";
+            if (adminPassNewInput) adminPassNewInput.value = "";
+            if (adminPassConfirmInput) adminPassConfirmInput.value = "";
+            showAdminPassFeedback(
+              "CONTRASEÑA DE ADMINISTRADOR ACTUALIZADA CORRECTAMENTE.",
+              false
+            );
+          } catch (_) {
+            showAdminPassFeedback(
+              "ERROR DE CONEXIÓN AL ACTUALIZAR LA CONTRASEÑA.",
+              true
+            );
+          } finally {
+            if (btnAdminPassSave) {
+              btnAdminPassSave.disabled = false;
+              btnAdminPassSave.textContent = "GUARDAR CLAVE";
+            }
+          }
+        }
+
+        async function setGlobalAppMode(nextMode) {
+          const normalizedMode = nextMode === "view" ? "view" : "edit";
+          if (isGlobalModeSaving) return;
+          if (!isAdminAuthenticated()) {
+            syncAdminGateUI();
+            return;
+          }
+
+          isGlobalModeSaving = true;
+          if (btnSetModeView) btnSetModeView.disabled = true;
+          if (btnSetModeEdit) btnSetModeEdit.disabled = true;
+
+          const validSession = await verifyAdminSessionWithServer();
+          if (!validSession) {
+            isGlobalModeSaving = false;
+            if (btnSetModeView) btnSetModeView.disabled = false;
+            if (btnSetModeEdit) btnSetModeEdit.disabled = false;
+            return;
+          }
+
+          appSettings = sanitizeAppSettings(
+            Object.assign({}, appSettings, { appMode: normalizedMode })
+          );
+          lastSettingsSignature = computeSettingsSignature(appSettings);
+          saveLocalAppSettings();
+          applyAppSettingsToUI(false);
+          updateCounters();
+
+          const successText =
+            normalizedMode === "view"
+              ? "🔒 MODO VISTA (SOLO LECTURA) ACTIVADO Y SINCRONIZADO EN TODOS LOS DISPOSITIVOS."
+              : "🔓 MODO EDICIÓN ACTIVADO Y SINCRONIZADO EN TODOS LOS DISPOSITIVOS.";
+
+          if (!db) {
+            showAdminModeFeedback(successText, false);
+            isGlobalModeSaving = false;
+            if (btnSetModeView) btnSetModeView.disabled = false;
+            if (btnSetModeEdit) btnSetModeEdit.disabled = false;
+            return;
+          }
+
+          db.ref(RTDB_PATH + "/_app_settings")
+            .set(appSettings)
+            .then(function () {
+              showAdminModeFeedback(successText, false);
+            })
+            .catch(function (error) {
+              console.error("Error al sincronizar modo global en Firebase:", error);
+              showAdminModeFeedback(
+                "MODO APLICADO LOCALMENTE. VERIFIQUE LA CONEXIÓN CON FIREBASE PARA SINCRONIZAR OTROS DISPOSITIVOS.",
+                true
+              );
+            })
+            .finally(function () {
+              isGlobalModeSaving = false;
+              if (btnSetModeView) btnSetModeView.disabled = false;
+              if (btnSetModeEdit) btnSetModeEdit.disabled = false;
+            });
+        }
+
         function applyAppSettingsToUI(reRenderCards) {
           if (headerTitleEl) {
             headerTitleEl.textContent = appSettings.eventTitle;
           }
           document.title = "CONTROL DE ASISTENCIA — " + appSettings.eventTitle;
+          applyAppModeToUI();
           applyAutoMobileFullscreen();
           syncSettingsFormFromState();
           renderSalonDoradoView(false);
@@ -14804,6 +16011,7 @@
         }
 
         function openEditGuestModal(guestId, triggerEl) {
+          if (!isAdminAuthenticated()) return;
           const guest = guestsById[guestId];
           if (!guest || !editGuestModal) return;
 
@@ -14876,6 +16084,7 @@
 
         function saveEditedGuest(event) {
           if (event) event.preventDefault();
+          if (!isAdminAuthenticated()) return;
           if (editingGuestId === null || isDirectorySaving) return;
 
           const guest = guestsById[editingGuestId];
@@ -15038,6 +16247,7 @@
         }
 
         function restoreBuiltInGuest() {
+          if (!isAdminAuthenticated()) return;
           if (editingGuestId === null || isDirectorySaving) return;
           const guest = guestsById[editingGuestId];
           const rawOrig = RAW_GUESTS_BY_ID[String(editingGuestId)];
@@ -15135,6 +16345,7 @@
 
         function addGuestToDirectory(event) {
           if (event) event.preventDefault();
+          if (!isAdminAuthenticated()) return;
           if (isDirectorySaving) return;
 
           const categoryId = Number(manageCategorySelect.value);
@@ -15233,6 +16444,7 @@
         }
 
         function deleteGuestFromDirectory(guestId) {
+          if (!isAdminAuthenticated()) return;
           const guest = guestsById[guestId];
           if (!guest || isDirectorySaving) return;
 
@@ -15300,6 +16512,7 @@
 
         function saveAppSettingsFromForm(event) {
           if (event) event.preventDefault();
+          if (!isAdminAuthenticated()) return;
           if (isSettingsSaving) return;
 
           const rawSalonUrl = settingSalonUrlInput
@@ -15344,7 +16557,8 @@
               : false,
             salonDoradoHideVideo: settingSalonHideVideoInput
               ? settingSalonHideVideoInput.checked
-              : false
+              : false,
+            appMode: appSettings.appMode
           });
 
           if (nextSettings.docDateMode === "custom" && !nextSettings.docCustomDate) {
@@ -15404,8 +16618,11 @@
         }
 
         function resetAppSettingsToDefaults() {
+          if (!isAdminAuthenticated()) return;
           if (isSettingsSaving) return;
-          appSettings = Object.assign({}, DEFAULT_APP_SETTINGS);
+          appSettings = Object.assign({}, DEFAULT_APP_SETTINGS, {
+            appMode: appSettings.appMode
+          });
           lastSettingsSignature = computeSettingsSignature(appSettings);
           saveLocalAppSettings();
           applyAppSettingsToUI(true);
@@ -15498,6 +16715,7 @@
         }
 
         function importFullBackupJson(file) {
+          if (!isAdminAuthenticated()) return;
           if (!file) return;
           const reader = new FileReader();
           reader.onload = function () {
@@ -15603,6 +16821,7 @@
         }
 
         function resetAllAttendanceToPending() {
+          if (!isAdminAuthenticated()) return;
           if (isDirectorySaving) return;
 
           guests.forEach(function (guest) {
@@ -15666,6 +16885,7 @@
         }
 
         function restoreBaseDirectoryOnly() {
+          if (!isAdminAuthenticated()) return;
           if (isDirectorySaving) return;
 
           customGuestsMap = {};
@@ -15980,6 +17200,8 @@
             setModalSelection(guest.status, false);
           }
 
+          applyModalReadOnlyState();
+
           modalBackdrop.classList.add("is-open");
           modalBackdrop.setAttribute("aria-hidden", "false");
           document.body.classList.add("modal-open");
@@ -16239,6 +17461,8 @@
                 if (incomingSig !== lastSettingsSignature) {
                   const showPhoneChanged =
                     incomingSettings.showPhoneOnBoard !== appSettings.showPhoneOnBoard;
+                  const appModeChanged =
+                    incomingSettings.appMode !== appSettings.appMode;
                   const salonViewChanged =
                     incomingSettings.salonDoradoDefaultView !==
                     appSettings.salonDoradoDefaultView;
@@ -16256,6 +17480,9 @@
                   lastSettingsSignature = incomingSig;
                   saveLocalAppSettings();
                   applyAppSettingsToUI(showPhoneChanged);
+                  if (appModeChanged) {
+                    updateCounters();
+                  }
                 }
               }
 
@@ -16327,6 +17554,12 @@
         }
 
         function saveAttendance() {
+          if (isAppViewOnly()) {
+            showModalError(
+              "MODO VISTA ACTIVO (SOLO LECTURA) — SOLO EL ADMINISTRADOR PUEDE HABILITAR LA EDICIÓN."
+            );
+            return;
+          }
           if (activeGuestId === null || isSaving) return;
 
           const guest = guestsById[activeGuestId];
@@ -16452,6 +17685,7 @@
         // EVENTOS DEL MODAL
         optionButtons.forEach(function (btn) {
           btn.addEventListener("click", function () {
+            if (isAppViewOnly()) return;
             const optionValue = btn.dataset.option || null;
             const now = Date.now();
             const isRapidSecondClick =
@@ -16472,6 +17706,7 @@
 
           btn.addEventListener("dblclick", function (event) {
             event.preventDefault();
+            if (isAppViewOnly()) return;
             const optionValue = btn.dataset.option || null;
             if (optionValue && tempSelection === optionValue) {
               lastOptionClick = { option: null, time: 0 };
@@ -16853,6 +18088,7 @@
         if (salonConnectForm) {
           salonConnectForm.addEventListener("submit", function (event) {
             event.preventDefault();
+            if (isAppViewOnly()) return;
             if (isSettingsSaving) return;
 
             const rawUrl = salonConnectUrlInput
@@ -17294,7 +18530,59 @@
           }
         }
 
+        // EVENTOS DE ACCESO ADMIN Y CONTROL DE MODO GLOBAL (MODO VISTA / MODO EDICIÓN)
+        if (adminAuthForm) {
+          adminAuthForm.addEventListener("submit", handleAdminAuthSubmit);
+        }
+        if (adminAuthUserInput) {
+          adminAuthUserInput.addEventListener("input", function () {
+            const start = adminAuthUserInput.selectionStart;
+            const end = adminAuthUserInput.selectionEnd;
+            const upper = adminAuthUserInput.value.toUpperCase();
+            if (adminAuthUserInput.value !== upper) {
+              adminAuthUserInput.value = upper;
+              if (typeof start === "number" && typeof end === "number") {
+                adminAuthUserInput.setSelectionRange(start, end);
+              }
+            }
+          });
+        }
+        if (btnAdminLogout) {
+          btnAdminLogout.addEventListener("click", function () {
+            lockAdminPanel(true);
+          });
+        }
+        if (btnAdminTogglePass && adminChangePassForm) {
+          btnAdminTogglePass.addEventListener("click", function () {
+            adminChangePassForm.hidden = !adminChangePassForm.hidden;
+            if (!adminChangePassForm.hidden && adminPassCurrentInput) {
+              adminPassCurrentInput.focus();
+            }
+          });
+        }
+        if (adminChangePassForm) {
+          adminChangePassForm.addEventListener("submit", handleAdminChangePasswordSubmit);
+        }
+        if (btnSetModeView) {
+          btnSetModeView.addEventListener("click", function () {
+            setGlobalAppMode("view");
+          });
+        }
+        if (btnSetModeEdit) {
+          btnSetModeEdit.addEventListener("click", function () {
+            setGlobalAppMode("edit");
+          });
+        }
+        [appModePillEl, fsAppModePillEl].forEach(function (pill) {
+          if (pill) {
+            pill.addEventListener("click", function () {
+              switchTab("manage");
+            });
+          }
+        });
+
         function returnToEntryScreen() {
+          lockAdminPanel(true);
           if (activeGuestId !== null) {
             closeModal();
           }
