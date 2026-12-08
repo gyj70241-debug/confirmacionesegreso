@@ -638,10 +638,16 @@
         width: 100%;
         padding: 12px 74px 28px 14px;
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
         align-items: start;
-        gap: 12px;
+        gap: 10px;
         background-color: #16120c;
+      }
+
+      @media (max-width: 1320px) {
+        .board-container {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
       }
 
       .board-container::-webkit-scrollbar {
@@ -1211,6 +1217,33 @@
         --board-border-bot: #260920;
         --board-badge-bg: rgba(36, 10, 31, 0.9);
         --board-swatch: linear-gradient(135deg, #f0abfc 0%, #a21caf 100%);
+      }
+
+      [data-category="12"] {
+        --cat-top: #34d399;
+        --cat-accent: #10b981;
+        --cat-depth: #064e3b;
+        --cat-bg: #ecfdf5;
+        --cat-bg-deep: #d1fae5;
+        --cat-bg-hover: #a7f3d0;
+        --cat-border: #34d399;
+        --cat-meta: #065f46;
+        --cat-neon: #4dffa6;
+        --cat-neon-glow: rgba(77, 255, 166, 0.58);
+        /* 12. ESMERALDA SALÓN DORADO — PERSONAL DE LA ECEME. (MESAS 11 A 20) */
+        --board-header-top: rgba(14, 72, 52, 0.96);
+        --board-header-mid: rgba(9, 49, 36, 0.98);
+        --board-header-bot: rgba(5, 31, 23, 0.99);
+        --board-card-top: rgba(13, 60, 44, 0.93);
+        --board-card-mid: rgba(9, 42, 31, 0.95);
+        --board-card-bot: rgba(5, 27, 20, 0.97);
+        --board-card-hover-top: rgba(20, 84, 62, 0.97);
+        --board-card-hover-bot: rgba(12, 56, 41, 0.98);
+        --board-border: rgba(77, 255, 166, 0.46);
+        --board-border-top: rgba(134, 239, 172, 0.72);
+        --board-border-bot: #042016;
+        --board-badge-bg: rgba(5, 30, 21, 0.9);
+        --board-swatch: linear-gradient(135deg, #6ee7b7 0%, #059669 100%);
       }
 
       /* ENCABEZADO DE CATEGORÍA CON COLOR DISTINTIVO POR CATEGORÍA Y TEXTO DORADO CON RELIEVE */
@@ -5294,9 +5327,15 @@
 
       .salon-croquis-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.95fr);
+        grid-template-columns: minmax(0, 1.85fr) minmax(320px, 0.85fr);
         gap: 12px;
         align-items: start;
+      }
+
+      @media (max-width: 1120px) {
+        .salon-croquis-layout {
+          grid-template-columns: 1fr;
+        }
       }
 
       .salon-floor-card,
@@ -5314,6 +5353,266 @@
         box-shadow:
           inset 0 1px 0 rgba(255, 240, 178, 0.2),
           0 12px 28px rgba(0, 0, 0, 0.62);
+      }
+
+      .salon-croquis-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid rgba(230, 184, 60, 0.28);
+      }
+
+      .salon-croquis-filters,
+      .salon-croquis-zoom {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+
+      .salon-croquis-chip {
+        appearance: none;
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 5px;
+        border: 1px solid rgba(230, 184, 60, 0.42);
+        background: rgba(14, 4, 8, 0.85);
+        color: #f8e4a0;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition:
+          background 120ms var(--ease),
+          border-color 120ms var(--ease),
+          color 120ms var(--ease);
+      }
+
+      .salon-croquis-chip:hover {
+        border-color: #ffe885;
+        color: #ffffff;
+      }
+
+      .salon-croquis-chip.is-active {
+        background: linear-gradient(180deg, #0f6b4e 0%, #094532 100%);
+        border-color: #4dffa6;
+        color: #f4ff57;
+        box-shadow: 0 0 10px rgba(77, 255, 166, 0.35);
+      }
+
+      .salon-croquis-zoom-val {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #ffe885;
+        min-width: 44px;
+        text-align: center;
+      }
+
+      .salon-croquis-viewport {
+        position: relative;
+        width: 100%;
+        overflow: auto;
+        border-radius: 8px;
+        border: 1.5px solid rgba(230, 184, 60, 0.65);
+        background: #0b0f0d;
+        box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+        max-height: 76vh;
+      }
+
+      .salon-croquis-stage {
+        position: relative;
+        aspect-ratio: 1280 / 961;
+        margin: 0 auto;
+        background: #efe7db;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .salon-croquis-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        display: block;
+        pointer-events: none;
+      }
+
+      .salon-croquis-loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle, rgba(20, 36, 28, 0.94) 0%, rgba(10, 15, 13, 0.98) 100%);
+        color: #f4ff57;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-align: center;
+        padding: 16px;
+      }
+
+      .salon-croquis-overlay-svg {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 5;
+        overflow: visible;
+      }
+
+      .salon-croquis-table-btn {
+        appearance: none;
+        position: absolute;
+        transform: translate(-50%, -50%);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 12;
+        transition:
+          transform 130ms var(--ease),
+          opacity 130ms var(--ease),
+          filter 130ms var(--ease);
+      }
+
+      .salon-croquis-table-btn.shape-round {
+        width: 5.5%;
+        aspect-ratio: 1 / 1;
+        border-radius: 999px;
+      }
+
+      .salon-croquis-table-btn.shape-rect-h {
+        width: 8.8%;
+        aspect-ratio: 106 / 54;
+        border-radius: 6px;
+      }
+
+      .salon-croquis-table-btn.shape-rect-v {
+        width: 4.5%;
+        aspect-ratio: 54 / 106;
+        border-radius: 6px;
+      }
+
+      .salon-croquis-table-btn.shape-testera {
+        width: 7.6%;
+        aspect-ratio: 76 / 260;
+        border-radius: 8px;
+      }
+
+      .salon-croquis-table-btn:hover,
+      .salon-croquis-table-btn:focus-visible {
+        transform: translate(-50%, -50%) scale(1.12);
+        z-index: 28;
+        outline: none;
+        filter: drop-shadow(0 0 10px rgba(77, 255, 166, 0.85));
+      }
+
+      .salon-croquis-table-btn.is-selected {
+        transform: translate(-50%, -50%) scale(1.14);
+        z-index: 32;
+        filter: drop-shadow(0 0 14px rgba(244, 255, 87, 0.95));
+      }
+
+      .salon-croquis-table-btn.is-dimmed {
+        opacity: 0.22;
+        transform: translate(-50%, -50%) scale(0.92);
+      }
+
+      .salon-croquis-table-btn svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        display: block;
+      }
+
+      .salon-croquis-tooltip {
+        position: absolute;
+        z-index: 45;
+        pointer-events: none;
+        width: min(360px, 88%);
+        background: rgba(8, 16, 13, 0.96);
+        border: 1.5px solid #4dffa6;
+        border-radius: 9px;
+        padding: 9px 12px;
+        color: #f2fbf6;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.78);
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      .salon-croquis-tooltip-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #f4ff57;
+        margin-bottom: 5px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid rgba(77, 255, 166, 0.28);
+      }
+
+      .salon-croquis-tooltip-list {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 10.5px;
+        line-height: 1.3;
+      }
+
+      .salon-croquis-tooltip-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .salon-croquis-tooltip-seats {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        color: #4dffa6;
+        flex-shrink: 0;
+      }
+
+      .salon-croquis-legend {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 9px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        color: #f4df9a;
+      }
+
+      .salon-croquis-legend-items {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .salon-croquis-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        margin-right: 5px;
+        vertical-align: middle;
       }
 
       .salon-sectors-grid {
@@ -7791,10 +8090,10 @@
           <div class="salon-card-box">
             <div class="manage-card-head">
               <h3 class="manage-card-title">PROTOCOLO Y CONTROL DEL PLANO DE GALA — SALÓN DORADO</h3>
-              <span class="manage-card-hint">SIN INVITADOS PRECARGADOS · SINCRONIZADO EN TIEMPO REAL</span>
+              <span class="manage-card-hint">CROQUIS VINCULADO · MESAS 11 A 20 EN TABLERO · TIEMPO REAL</span>
             </div>
             <p class="salon-connect-desc">
-              TODAS LAS 23 MESAS INICIAN VACÍAS (0 INVITADOS) Y SE ACTUALIZAN EN TIEMPO REAL CON FIREBASE DESDE EL TABLERO GENERAL, ASISTEN, CON ESPOSA Y ESTE CROQUIS. PROTOCOLO ESPECIAL: AL ASIGNAR A UN INVITADO CON ESPOSA A LA TESTERA A, SU ESPOSA QUEDA UBICADA AUTOMÁTICAMENTE EN LA MESA B (ESPOSAS DE LA TESTERA).
+              EL CROQUIS DEL PLANO DE GALA — SALÓN DORADO ESTÁ VINCULADO EN TIEMPO REAL CON FIREBASE Y CON LA URL EXTERNA. SE MANTIENEN LOS NOMBRES DESDE LA MESA 11 HASTA LA 20 VISIBLES Y EDITABLES EN EL TABLERO GENERAL. PROTOCOLO ESPECIAL: AL ASIGNAR A UN INVITADO CON ESPOSA A LA TESTERA A, SU ESPOSA QUEDA UBICADA AUTOMÁTICAMENTE EN LA MESA B (ESPOSAS DE LA TESTERA).
             </p>
             <div class="control-action-item">
               <div class="control-action-meta">
@@ -8583,7 +8882,8 @@
           { id: 8, title: "FACULTAD DE CIENCIAS Y ARTES MILITARES TERRESTRES", cols: 6 },
           { id: 9, title: "GRANDES UNIDADES DE COMBATE DEL EJÉRCITO", cols: 6 },
           { id: 10, title: "REPARTICIONES MILITARES Y PP. UU. GUARNICIÓN COCHABAMBA", cols: 14 },
-          { id: 11, title: "INVITADOS ESPECIALES", cols: 13 }
+          { id: 11, title: "INVITADOS ESPECIALES", cols: 13 },
+          { id: 12, title: "PERSONAL DE LA ECEME. (MESAS 11 A 20)", cols: 14 }
         ];
 
         const BOARD_COLUMNS = [
@@ -8591,7 +8891,8 @@
           [4, 5, 6],
           [7, 8, 9],
           [10],
-          [11]
+          [11],
+          [12]
         ];
 
         const RAW_GUESTS = [
@@ -8748,7 +9049,64 @@
           [130, 11, "SR. GRAL. (SP) JUAN CAROS MASSI GUZMÁN", "VICEPRESIDENTE DE LA UNIÓN DEL CUERPO DE GENERALES Y ALMIRANTES FILIAL COCHABAMBA", ""],
           [131, 11, "SR. ALMTE. (SP) JOSÉ LUIS CABAS VILLEGAS", "VICEPRESIDENTE DE LA UNIÓN DE MILITARES DEL SERVICIO PASIVO FILIAL COCHABAMBA", ""],
           [132, 11, "SR. CNL. DAEN. JOSÉ LUIS MIRANDA HERRERA", "AGENTE MACROREGIONAL COCHABAMBA", ""],
-          [133, 11, "SR. GRAL. JOSÉ LUIS SUAREZ LANDIVAR", "SECRETARIO DE HACIENDAS", ""]
+          [133, 11, "SR. GRAL. JOSÉ LUIS SUAREZ LANDIVAR", "SECRETARIO DE HACIENDAS", ""],
+
+          // 12. PERSONAL DE LA ECEME. (MESAS 11 A 20 — MANTENIDOS DEL PLANO DE GALA)
+          [201, 12, "CNL. DAEN. WILLIAM GUSTAVO BAPTISTA ROCABADO", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
+          [202, 12, "CNL. DAEN. CHRISTIAN YAMIL TAPIA SALINAS", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
+          [203, 12, "CNL. DAEN. JOHANN ANTONIO MONTECINOS ARNÉZ", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
+          [204, 12, "CNL. DAEN. PEDRO RENE WOLFF BALDIVIEZO", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
+          [205, 12, "CNL. DAEN. ROBERTO SERRANO VALERIANO", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
+          [206, 12, "CNL. DAEN. MARCO ANTONIO TORANZO GUZMÁN", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
+          [207, 12, "TCNL. DEM. PEDRO PETER GALVEZ GALVEZ", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
+          [208, 12, "TCNL. DEM. DANIEL ANGULO ANTEZANA", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
+          [209, 12, "TCNL. DEM. VLADIMIR ROJAS CALDERÓN", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
+          [210, 12, "TCNL. DEM. HAROLD SOSSA MONTAÑO", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
+          [211, 12, "TCNL. DEM. GASTÓN JAROL AVILA RIVAS", "PERSONAL ECEME. — MESA 13", "", "PAREJA", "mesa-13"],
+          [212, 12, "TCNL. DEM. IVAN FUENTES ÁLVAREZ", "PERSONAL ECEME. — MESA 13", "", "PAREJA", "mesa-13"],
+          [213, 12, "TCNL. DEM. ADRIÁN VILLARROEL VELIZ", "PERSONAL ECEME. — MESA 13", "", "PAREJA", "mesa-13"],
+          [214, 12, "TCNL. DEM. BLADIMIR SOTO FARFÁN", "PERSONAL ECEME. — MESA 13", "", "PAREJA", "mesa-13"],
+          [215, 12, "TCNL. DEM. SERGIO HERNÁN MORALES MILLÁN", "PERSONAL ECEME. — MESA 13", "", "PAREJA", "mesa-13"],
+          [216, 12, "TCNL. DEM. DANILO HÉCTOR AGUIRRE CLAVEL", "PERSONAL ECEME. — MESA 14", "", "PAREJA", "mesa-14"],
+          [217, 12, "MY. DEM. DEMIS HENRY LINARES ALARCON", "PERSONAL ECEME. — MESA 14", "", "PAREJA", "mesa-14"],
+          [218, 12, "MY. DEM. MIGUEL ANGEL ZAMBRANA GOMEZ", "PERSONAL ECEME. — MESA 14", "", "PAREJA", "mesa-14"],
+          [219, 12, "MY. DEM. MARIO PABLO SOTO SÁNCHEZ", "PERSONAL ECEME. — MESA 14", "", "PAREJA", "mesa-14"],
+          [220, 12, "MY. DEM. ROGER FIDEL PEREIRA CORTEZ", "PERSONAL ECEME. — MESA 14", "", "PAREJA", "mesa-14"],
+          [221, 12, "MY. DEM. JOSÉ NAPOLEÓN GODA BALCAZAR", "PERSONAL ECEME. — MESA 15", "", "PAREJA", "mesa-15"],
+          [222, 12, "MY. DEM. ALVARO ARANDIA ENCINAS", "PERSONAL ECEME. — MESA 15", "", "PAREJA", "mesa-15"],
+          [223, 12, "MY. DEM. BRIAN ROLANDO FERNANDEZ SEJAS", "PERSONAL ECEME. — MESA 15", "", "PAREJA", "mesa-15"],
+          [224, 12, "MY. DEM. JEANETTE MELISSA SALGUERO LLANOS", "PERSONAL ECEME. — MESA 15", "", "SOLO", "mesa-15"],
+          [225, 12, "MY. DEM. RAUMI VANYA SIRPA RIVEROS", "PERSONAL ECEME. — MESA 15", "", "PAREJA", "mesa-15"],
+          [226, 12, "MY. DEM. CHARLES MICHAEL ORTIZ VALENCIA", "PERSONAL ECEME. — MESA 16", "", "PAREJA", "mesa-16"],
+          [227, 12, "MY. DEM. JUAN MARCELO TORRICO LUIZAGA", "PERSONAL ECEME. — MESA 16", "", "PAREJA", "mesa-16"],
+          [228, 12, "SOF. MY. DEPSS. MAGNO ADELIO PARI CONDORI", "PERSONAL ECEME. — MESA 16", "", "PAREJA", "mesa-16"],
+          [229, 12, "SOF. MY. DEPSS. POLICARPIO RENÉ AGUILAR ARNEZ", "PERSONAL ECEME. — MESA 16", "", "PAREJA", "mesa-16"],
+          [230, 12, "SOF. MY. DEPSS. OSCAR ARCE FERNÁNDEZ", "PERSONAL ECEME. — MESA 16", "", "PAREJA", "mesa-16"],
+          [231, 12, "SOF. 1RO. DEPSS. JOSÉ LUIS PÉREZ MARTÍNEZ", "PERSONAL ECEME. — MESA 17", "", "PAREJA", "mesa-17"],
+          [232, 12, "SOF. 2DO. DEPSS. LUIS FLORES MEDINA", "PERSONAL ECEME. — MESA 17", "", "SOLO", "mesa-17"],
+          [233, 12, "SOF. 2DO. DEPSS. JUAN CARLOS ARANIBAR BALDERRAMA", "PERSONAL ECEME. — MESA 17", "", "SOLO", "mesa-17"],
+          [234, 12, "SOF. 2DO. DEPSS. ARIEL DELGADILLO POZO", "PERSONAL ECEME. — MESA 17", "", "PAREJA", "mesa-17"],
+          [235, 12, "SOF. 2DO. DEPSS. ROBERTO CARLOS HUAYHUA PACHECO", "PERSONAL ECEME. — MESA 17", "", "SOLO", "mesa-17"],
+          [236, 12, "SOF. 2DO. DEPSS. MILTON BALDERRAMA ESCOBAR", "PERSONAL ECEME. — MESA 17", "", "SOLO", "mesa-17"],
+          [237, 12, "SOF. 2DO. DEPSS. DANIELA SILVIA NINA ESCOBAR", "PERSONAL ECEME. — MESA 17", "", "PAREJA", "mesa-17"],
+          [238, 12, "SOF. 2DO. DEPSS. ESTHER CAROLINA ALANES LOZANO", "PERSONAL ECEME. — MESA 18", "", "PAREJA", "mesa-18"],
+          [239, 12, "SOF. INCL. INT. DELBY IVETH MEDINA CASTILLO", "PERSONAL ECEME. — MESA 18", "", "PAREJA", "mesa-18"],
+          [240, 12, "SGTO. 1RO. MOT. JUAN CARLOS SILLERO QUISPE", "PERSONAL ECEME. — MESA 18", "", "PAREJA", "mesa-18"],
+          [241, 12, "SGTO.1RO.SERV. MÓNICA NANCY SANABRIA AQUINO", "PERSONAL ECEME. — MESA 18", "", "PAREJA", "mesa-18"],
+          [242, 12, "SGTO.2DO. SERV. RICHARD JUAN VELASCO MEJÍA", "PERSONAL ECEME. — MESA 18", "", "SOLO", "mesa-18"],
+          [243, 12, "EC. PROF. III NANCY SORIA TITO", "PERSONAL ECEME. — MESA 18", "", "SOLO", "mesa-18"],
+          [244, 12, "EC. PROF. IV CLAUDIA MOJICA ALELUYA", "PERSONAL ECEME. — MESA 18", "", "SOLO", "mesa-18"],
+          [245, 12, "EC. PROF. V MARÍA JHOSELIN PEÑALOZA GUTIÉRREZ", "PERSONAL ECEME. — MESA 19", "", "SOLO", "mesa-19"],
+          [246, 12, "EC. TEC. I INGRID ROXANA PADILLA DE SAAVEDRA", "PERSONAL ECEME. — MESA 19", "", "PAREJA", "mesa-19"],
+          [247, 12, "EC. TEC. I IVÁN ROSALES AGUILAR", "PERSONAL ECEME. — MESA 19", "", "SOLO", "mesa-19"],
+          [248, 12, "EC. TEC. I AIDA VACA MONASTERIO", "PERSONAL ECEME. — MESA 19", "", "SOLO", "mesa-19"],
+          [249, 12, "EC. TEC. II GEOVANNA H. CASTRO BARRENECHEA", "PERSONAL ECEME. — MESA 19", "", "PAREJA", "mesa-19"],
+          [250, 12, "EC. TÉC. V MARIO ALEXANDER ACEBEY ARISPE", "PERSONAL ECEME. — MESA 19", "", "SOLO", "mesa-19"],
+          [251, 12, "EC. ADM. I MARIEL FLORES LÓPEZ", "PERSONAL ECEME. — MESA 20", "", "PAREJA", "mesa-20"],
+          [252, 12, "EC. ADM. I MARÍA CORAL VILLARROEL CABRERA", "PERSONAL ECEME. — MESA 20", "", "SOLO", "mesa-20"],
+          [253, 12, "EC. ADM. IV RODRIGO SANTOS CALLISAYA BLANCO", "PERSONAL ECEME. — MESA 20", "", "SOLO", "mesa-20"],
+          [254, 12, "EC. ADM. IV JUDITH ESTELA BERZAÍN QUIROGA", "PERSONAL ECEME. — MESA 20", "", "PAREJA", "mesa-20"],
+          [255, 12, "EC. APAD. V SANTIAGO TORRICO FERNÁNDEZ", "PERSONAL ECEME. — MESA 20", "", "SOLO", "mesa-20"]
         ];
 
         const LOCAL_DIRECTORY_STORAGE_KEY = "eceme_lxxix_2026_directory_v1";
@@ -8764,7 +9122,7 @@
           docCustomDate: "",
           signerName: "Gral. Brig. José Jhonny Pardo Pardo",
           signerTitle: "COMANDANTE DE LA ECEME.",
-          salonDoradoUrl: "",
+          salonDoradoUrl: "https://egreso-lixxix.vercel.app/",
           salonDoradoDefaultView: "croquis",
           salonDoradoHideTopBar: false,
           salonDoradoHideVideo: false
@@ -9005,6 +9363,32 @@
         let selectedSalonTableId = "testera-a";
         let salonExternalMode = false;
 
+        const SALON_TABLE_COORDS = {
+          "testera-a": { xPct: 11.5, yPct: 31.8, shape: "testera" },
+          "mesa-b": { xPct: 27.9, yPct: 12.3, shape: "rect-h" },
+          "mesa-1": { xPct: 30.8, yPct: 54.4, shape: "round" },
+          "mesa-2": { xPct: 37.8, yPct: 16.0, shape: "round" },
+          "mesa-3": { xPct: 44.8, yPct: 53.2, shape: "round" },
+          "mesa-4": { xPct: 47.7, yPct: 12.3, shape: "rect-h" },
+          "mesa-5": { xPct: 58.2, yPct: 53.2, shape: "round" },
+          "mesa-6": { xPct: 57.4, yPct: 16.0, shape: "round" },
+          "mesa-7": { xPct: 67.4, yPct: 12.3, shape: "rect-h" },
+          "mesa-8": { xPct: 73.2, yPct: 53.2, shape: "round" },
+          "mesa-9": { xPct: 77.7, yPct: 16.0, shape: "round" },
+          "mesa-10": { xPct: 88.2, yPct: 53.1, shape: "round" },
+          "mesa-11": { xPct: 89.2, yPct: 12.3, shape: "rect-h" },
+          "mesa-12": { xPct: 87.8, yPct: 82.2, shape: "rect-v" },
+          "mesa-13": { xPct: 87.8, yPct: 69.5, shape: "rect-v" },
+          "mesa-14": { xPct: 55.7, yPct: 82.2, shape: "round" },
+          "mesa-15": { xPct: 55.7, yPct: 69.6, shape: "round" },
+          "mesa-16": { xPct: 66.2, yPct: 82.2, shape: "rect-v" },
+          "mesa-17": { xPct: 66.2, yPct: 69.5, shape: "rect-v" },
+          "mesa-18": { xPct: 76.8, yPct: 82.2, shape: "round" },
+          "mesa-19": { xPct: 76.8, yPct: 69.6, shape: "round" },
+          "mesa-20": { xPct: 44.8, yPct: 82.2, shape: "rect-v" },
+          "mesa-21": { xPct: 44.8, yPct: 69.5, shape: "rect-v" }
+        };
+
         const SALON_TABLES = [
           {
             id: "testera-a",
@@ -9013,7 +9397,10 @@
             section: 1,
             capacity: 11,
             role: "honor",
-            desc: "MESA DE HONOR (TESTERA)"
+            desc: "MESA DE HONOR (TESTERA)",
+            shape: SALON_TABLE_COORDS["testera-a"].shape,
+            xPct: SALON_TABLE_COORDS["testera-a"].xPct,
+            yPct: SALON_TABLE_COORDS["testera-a"].yPct
           },
           {
             id: "mesa-b",
@@ -9022,18 +9409,26 @@
             section: 1,
             capacity: 11,
             role: "spouses",
-            desc: "ESPOSAS DE LA TESTERA"
+            desc: "ESPOSAS DE LA TESTERA",
+            shape: SALON_TABLE_COORDS["mesa-b"].shape,
+            xPct: SALON_TABLE_COORDS["mesa-b"].xPct,
+            yPct: SALON_TABLE_COORDS["mesa-b"].yPct
           }
         ];
         for (let tNum = 1; tNum <= 21; tNum += 1) {
+          const tid = "mesa-" + tNum;
+          const coord = SALON_TABLE_COORDS[tid] || { xPct: 50, yPct: 50, shape: "round" };
           SALON_TABLES.push({
-            id: "mesa-" + tNum,
+            id: tid,
             label: "MESA " + tNum,
             code: String(tNum),
             section: tNum <= 11 ? 1 : 2,
             capacity: tNum === 18 ? 11 : 10,
             role: "standard",
-            desc: tNum <= 11 ? "SALÓN PRINCIPAL" : "ANEXO DERECHO"
+            desc: tNum <= 11 ? "SALÓN PRINCIPAL" : "ANEXO DERECHO",
+            shape: coord.shape,
+            xPct: coord.xPct,
+            yPct: coord.yPct
           });
         }
         const SALON_TABLES_BY_ID = {};
@@ -9041,6 +9436,282 @@
           SALON_TABLES_BY_ID[tbl.id] = tbl;
           return acc + tbl.capacity;
         }, 0);
+
+        let croquisFilterMode = "todas";
+        let croquisZoomPct = 100;
+        let croquisBgDataUrl = null;
+        let croquisBgLoading = false;
+        let croquisBgError = false;
+
+        const CROQUIS_CLEANUP_PATCHES = [
+          { label: "A", x0: 124, y0: 482, x1: 163, y1: 516 },
+          { label: "B", x0: 349, y0: 169, x1: 385, y1: 197 },
+          { label: "1", x0: 319, y0: 511, x1: 355, y1: 530 },
+          { label: "2", x0: 470, y0: 72, x1: 506, y1: 97 },
+          { label: "3", x0: 562, y0: 451, x1: 598, y1: 476 },
+          { label: "4", x0: 598, y0: 166, x1: 632, y1: 192 },
+          { label: "5", x0: 728, y0: 452, x1: 764, y1: 476 },
+          { label: "6", x0: 724, y0: 76, x1: 760, y1: 101 },
+          { label: "7", x0: 853, y0: 169, x1: 888, y1: 193 },
+          { label: "8", x0: 904, y0: 453, x1: 941, y1: 478 },
+          { label: "9", x0: 975, y0: 74, x1: 1011, y1: 99 },
+          { label: "10", x0: 1050, y0: 491, x1: 1086, y1: 537 },
+          { label: "11", x0: 1200, y0: 101, x1: 1237, y1: 141 },
+          { label: "13", x0: 1158, y0: 642, x1: 1193, y1: 685 },
+          { label: "12", x0: 1153, y0: 765, x1: 1189, y1: 814 },
+          { label: "19", x0: 1022, y0: 641, x1: 1059, y1: 686 },
+          { label: "18", x0: 1018, y0: 767, x1: 1055, y1: 812 },
+          { label: "17", x0: 895, y0: 645, x1: 931, y1: 690 },
+          { label: "16", x0: 893, y0: 768, x1: 929, y1: 814 },
+          { label: "15", x0: 755, y0: 637, x1: 792, y1: 683 },
+          { label: "14", x0: 761, y0: 773, x1: 797, y1: 818 },
+          { label: "21", x0: 627, y0: 639, x1: 663, y1: 685 },
+          { label: "20", x0: 628, y0: 778, x1: 664, y1: 824 }
+        ].map(function (p) {
+          return Object.assign({}, p, {
+            xPct: Number((((p.x0 + p.x1) / 2 / 1280) * 100).toFixed(2)),
+            yPct: Number((((p.y0 + p.y1) / 2 / 961) * 100).toFixed(2))
+          });
+        });
+
+        function inpaintCroquisPatch(data, w, h, x0, y0, x1, y1, predicate, dilate) {
+          const l = Math.max(2, x0);
+          const u = Math.max(2, y0);
+          const d = Math.min(w - 3, x1);
+          const f = Math.min(h - 3, y1);
+          const pw = d - l + 1;
+          const ph = f - u + 1;
+          if (pw <= 0 || ph <= 0) return;
+
+          const mask = new Uint8Array(pw * ph);
+          for (let row = 0; row < ph; row += 1) {
+            for (let col = 0; col < pw; col += 1) {
+              const idx = ((u + row) * w + (l + col)) * 4;
+              if (predicate(data[idx], data[idx + 1], data[idx + 2])) {
+                mask[row * pw + col] = 1;
+              }
+            }
+          }
+          const dilated = new Uint8Array(mask);
+          if (dilate > 0) {
+            for (let row = 0; row < ph; row += 1) {
+              for (let col = 0; col < pw; col += 1) {
+                if (!mask[row * pw + col]) continue;
+                for (let dy = -dilate; dy <= dilate; dy += 1) {
+                  for (let dx = -dilate; dx <= dilate; dx += 1) {
+                    const nc = col + dx;
+                    const nr = row + dy;
+                    if (nc >= 0 && nc < pw && nr >= 0 && nr < ph) {
+                      dilated[nr * pw + nc] = 1;
+                    }
+                  }
+                }
+              }
+            }
+          }
+          const isValidSample = function (x, y) {
+            if (x < 0 || x >= w || y < 0 || y >= h) return false;
+            if (x >= l && x <= d && y >= u && y <= f) {
+              return dilated[(y - u) * pw + (x - l)] === 0;
+            }
+            return true;
+          };
+
+          const outR = new Float32Array(pw * ph);
+          const outG = new Float32Array(pw * ph);
+          const outB = new Float32Array(pw * ph);
+          const dirs = [
+            [-1, 0, 1.35],
+            [1, 0, 1.35],
+            [0, -1, 1],
+            [0, 1, 1]
+          ];
+          for (let row = 0; row < ph; row += 1) {
+            for (let col = 0; col < pw; col += 1) {
+              const mi = row * pw + col;
+              if (!dilated[mi]) continue;
+              const px = l + col;
+              const py = u + row;
+              let sumW = 0;
+              let sumR = 0;
+              let sumG = 0;
+              let sumB = 0;
+              for (let di = 0; di < dirs.length; di += 1) {
+                const dx = dirs[di][0];
+                const dy = dirs[di][1];
+                const wt = dirs[di][2];
+                for (let step = 1; step <= 28; step += 1) {
+                  const sx = px + dx * step;
+                  const sy = py + dy * step;
+                  if (isValidSample(sx, sy)) {
+                    const sIdx = (sy * w + sx) * 4;
+                    const factor = wt / step;
+                    sumW += factor;
+                    sumR += data[sIdx] * factor;
+                    sumG += data[sIdx + 1] * factor;
+                    sumB += data[sIdx + 2] * factor;
+                    break;
+                  }
+                }
+              }
+              if (sumW > 0) {
+                outR[mi] = sumR / sumW;
+                outG[mi] = sumG / sumW;
+                outB[mi] = sumB / sumW;
+              } else {
+                const oIdx = (py * w + px) * 4;
+                outR[mi] = data[oIdx];
+                outG[mi] = data[oIdx + 1];
+                outB[mi] = data[oIdx + 2];
+              }
+            }
+          }
+          for (let row = 0; row < ph; row += 1) {
+            for (let col = 0; col < pw; col += 1) {
+              const mi = row * pw + col;
+              if (!dilated[mi]) continue;
+              const idx = ((u + row) * w + (l + col)) * 4;
+              data[idx] = Math.round(outR[mi]);
+              data[idx + 1] = Math.round(outG[mi]);
+              data[idx + 2] = Math.round(outB[mi]);
+            }
+          }
+        }
+
+        function ensureCroquisFloorLoaded() {
+          if (croquisBgDataUrl || croquisBgLoading) return;
+          croquisBgLoading = true;
+          croquisBgError = false;
+
+          const sources = [
+            "/assets/aistudio/croquis_salon_dorado.jpeg",
+            "https://egreso-lixxix.vercel.app/assets/aistudio/WhatsApp_Image_2026-12-07_at_20.43.51_5ba22747.jpeg"
+          ];
+          let attempt = 0;
+
+          const tryNext = function () {
+            if (attempt >= sources.length) {
+              croquisBgLoading = false;
+              croquisBgError = true;
+              if (activeTab === "salon" && !salonExternalMode) {
+                renderSalonDoradoView(false);
+              }
+              return;
+            }
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.referrerPolicy = "no-referrer";
+            img.onload = function () {
+              try {
+                const W = 1280;
+                const H = 961;
+                const canvas = document.createElement("canvas");
+                canvas.width = W;
+                canvas.height = H;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) throw new Error("Canvas unavailable");
+
+                ctx.save();
+                ctx.translate(W / 2, H / 2);
+                ctx.rotate(Math.PI / 2);
+                ctx.drawImage(img, -480.5, -640, H, W);
+                ctx.restore();
+
+                const patch1 = document.createElement("canvas");
+                patch1.width = 130;
+                patch1.height = 174;
+                const p1Ctx = patch1.getContext("2d");
+                if (p1Ctx) {
+                  p1Ctx.translate(130, 0);
+                  p1Ctx.scale(-1, 1);
+                  p1Ctx.drawImage(canvas, 485, 242, 130, 174, 0, 0, 130, 174);
+                  ctx.drawImage(patch1, 615, 242);
+                }
+
+                const patch2 = document.createElement("canvas");
+                patch2.width = 125;
+                patch2.height = 174;
+                const p2Ctx = patch2.getContext("2d");
+                if (p2Ctx) {
+                  p2Ctx.save();
+                  p2Ctx.translate(125, 0);
+                  p2Ctx.scale(-1, 1);
+                  p2Ctx.drawImage(canvas, 845, 242, 95, 174, 0, 0, 125, 174);
+                  p2Ctx.restore();
+                  p2Ctx.globalCompositeOperation = "destination-in";
+                  const grad = p2Ctx.createLinearGradient(0, 0, 125, 0);
+                  grad.addColorStop(0, "rgba(0,0,0,0)");
+                  grad.addColorStop(0.24, "rgba(0,0,0,1)");
+                  grad.addColorStop(1, "rgba(0,0,0,1)");
+                  p2Ctx.fillStyle = grad;
+                  p2Ctx.fillRect(0, 0, 125, 174);
+                  ctx.drawImage(patch2, 720, 242);
+                }
+
+                const imgData = ctx.getImageData(0, 0, W, H);
+                CROQUIS_CLEANUP_PATCHES.forEach(function (box) {
+                  inpaintCroquisPatch(
+                    imgData.data,
+                    W,
+                    H,
+                    box.x0,
+                    box.y0,
+                    box.x1,
+                    box.y1,
+                    function (r, g, b) {
+                      const avg = (r + g + b) / 3;
+                      const spread = Math.max(r, g, b) - Math.min(r, g, b);
+                      return avg < 162 && spread < 45;
+                    },
+                    1
+                  );
+                });
+                inpaintCroquisPatch(
+                  imgData.data,
+                  W,
+                  H,
+                  474,
+                  852,
+                  538,
+                  944,
+                  function (r, g, b) {
+                    return r < 222 || g < 210 || b < 192;
+                  },
+                  1
+                );
+                inpaintCroquisPatch(
+                  imgData.data,
+                  W,
+                  H,
+                  1146,
+                  272,
+                  1202,
+                  394,
+                  function (r, g, b) {
+                    return (r + g + b) / 3 > 92;
+                  },
+                  1
+                );
+                ctx.putImageData(imgData, 0, 0);
+                croquisBgDataUrl = canvas.toDataURL("image/jpeg", 0.92);
+                croquisBgLoading = false;
+                croquisBgError = false;
+                if (activeTab === "salon" && !salonExternalMode) {
+                  renderSalonDoradoView(false);
+                }
+              } catch (_) {
+                attempt += 1;
+                tryNext();
+              }
+            };
+            img.onerror = function () {
+              attempt += 1;
+              tryNext();
+            };
+            img.src = sources[attempt];
+          };
+          tryNext();
+        }
 
         function normalizeTableId(rawId) {
           if (typeof rawId !== "string") return "";
@@ -10346,20 +11017,30 @@
                 "",
                 ""
               );
-              const attKey =
-                lastRawAttendanceMap && lastRawAttendanceMap[guest.id]
-                  ? guest.id
-                  : String(guest.id);
-              if (lastRawAttendanceMap && lastRawAttendanceMap[attKey]) {
-                lastRawAttendanceMap[attKey].tableId = "";
-                lastRawAttendanceMap[attKey].spouseTableId = "";
+              if (!lastRawAttendanceMap || typeof lastRawAttendanceMap !== "object") {
+                lastRawAttendanceMap = {};
               }
-              updates[guest.id + "/tableId"] = "";
-              updates[guest.id + "/spouseTableId"] = "";
-              if (db && firebase && firebase.database) {
-                updates[guest.id + "/updatedAt"] =
-                  firebase.database.ServerValue.TIMESTAMP;
-              }
+              const attKey = lastRawAttendanceMap[guest.id]
+                ? guest.id
+                : String(guest.id);
+              const fullNode = {
+                id: guest.id,
+                nombre: guest.name,
+                categoriaId: guest.categoryId,
+                status: guest.status,
+                companion: guest.status === "PAREJA" ? guest.companion || "" : "",
+                phone: guest.phone || "",
+                tableId: "",
+                spouseTableId: ""
+              };
+              lastRawAttendanceMap[attKey] = fullNode;
+              updates[String(guest.id)] = Object.assign(
+                {},
+                fullNode,
+                db && firebase && firebase.database
+                  ? { updatedAt: firebase.database.ServerValue.TIMESTAMP }
+                  : {}
+              );
             }
           });
 
@@ -10431,20 +11112,28 @@
                 ""
               );
 
-              const attKey =
-                lastRawAttendanceMap && lastRawAttendanceMap[g.id]
-                  ? g.id
-                  : String(g.id);
-              if (lastRawAttendanceMap && lastRawAttendanceMap[attKey]) {
-                lastRawAttendanceMap[attKey].tableId = keepMain;
-                lastRawAttendanceMap[attKey].spouseTableId = "";
+              if (!lastRawAttendanceMap || typeof lastRawAttendanceMap !== "object") {
+                lastRawAttendanceMap = {};
               }
-              updates[g.id + "/tableId"] = keepMain;
-              updates[g.id + "/spouseTableId"] = "";
-              if (db && firebase && firebase.database) {
-                updates[g.id + "/updatedAt"] =
-                  firebase.database.ServerValue.TIMESTAMP;
-              }
+              const attKey = lastRawAttendanceMap[g.id] ? g.id : String(g.id);
+              const fullNode = {
+                id: g.id,
+                nombre: g.name,
+                categoriaId: g.categoryId,
+                status: g.status,
+                companion: g.status === "PAREJA" ? g.companion || "" : "",
+                phone: g.phone || "",
+                tableId: keepMain,
+                spouseTableId: ""
+              };
+              lastRawAttendanceMap[attKey] = fullNode;
+              updates[String(g.id)] = Object.assign(
+                {},
+                fullNode,
+                db && firebase && firebase.database
+                  ? { updatedAt: firebase.database.ServerValue.TIMESTAMP }
+                  : {}
+              );
             });
 
             updateCounters();
@@ -10944,7 +11633,12 @@
             categoryId: item[1],
             name: item[2],
             cargo: item[3] || "",
-            phone: item[4] || ""
+            phone: item[4] || "",
+            defaultStatus:
+              typeof item[5] === "string" && VALID_STATUSES[item[5]]
+                ? item[5]
+                : "PENDIENTE",
+            defaultTableId: normalizeTableId(item[6] || "")
           };
         });
 
@@ -11294,171 +11988,919 @@
           return true;
         }
 
-        function buildSalonTableNodeEl(bucket, isSelected) {
-          const tbl = bucket.table;
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "salon-table-node";
-          if (tbl.role === "honor" || tbl.role === "spouses") {
-            btn.classList.add("is-honor");
+        function createSvgNode(tag, attrs, textContent) {
+          const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+              el.setAttribute(k, String(attrs[k]));
+            });
           }
-          if (bucket.seatsUsed > 0) {
-            btn.classList.add("is-occupied");
+          if (typeof textContent === "string") {
+            el.textContent = textContent;
           }
-          if (bucket.seatsUsed >= tbl.capacity) {
-            btn.classList.add("is-full");
+          return el;
+        }
+
+        function getRoundChairs(cap) {
+          const list = [];
+          for (let i = 0; i < cap; i += 1) {
+            const deg = (360 / cap) * i - 90;
+            const rad = (deg * Math.PI) / 180;
+            list.push({
+              num: i + 1,
+              cx: Number((40 + 33 * Math.cos(rad)).toFixed(1)),
+              cy: Number((40 + 33 * Math.sin(rad)).toFixed(1)),
+              rot: deg + 90
+            });
           }
-          if (isSelected) {
-            btn.classList.add("is-selected");
+          return list;
+        }
+
+        function getRectHChairs(cap) {
+          if (cap === 11) {
+            return [
+              { num: 1, x: 14, y: 2, w: 11, h: 7 },
+              { num: 2, x: 30, y: 2, w: 11, h: 7 },
+              { num: 3, x: 46, y: 2, w: 11, h: 7 },
+              { num: 4, x: 62, y: 2, w: 11, h: 7 },
+              { num: 5, x: 78, y: 2, w: 11, h: 7 },
+              { num: 6, x: 96, y: 21, w: 7, h: 12 },
+              { num: 7, x: 74, y: 45, w: 12, h: 7 },
+              { num: 8, x: 56, y: 45, w: 12, h: 7 },
+              { num: 9, x: 38, y: 45, w: 12, h: 7 },
+              { num: 10, x: 20, y: 45, w: 12, h: 7 },
+              { num: 11, x: 3, y: 21, w: 7, h: 12 }
+            ];
+          }
+          return [
+            { num: 1, x: 20, y: 2, w: 12, h: 7 },
+            { num: 2, x: 38, y: 2, w: 12, h: 7 },
+            { num: 3, x: 56, y: 2, w: 12, h: 7 },
+            { num: 4, x: 74, y: 2, w: 12, h: 7 },
+            { num: 5, x: 96, y: 21, w: 7, h: 12 },
+            { num: 6, x: 74, y: 45, w: 12, h: 7 },
+            { num: 7, x: 56, y: 45, w: 12, h: 7 },
+            { num: 8, x: 38, y: 45, w: 12, h: 7 },
+            { num: 9, x: 20, y: 45, w: 12, h: 7 },
+            { num: 10, x: 3, y: 21, w: 7, h: 12 }
+          ];
+        }
+
+        function getRectVChairs() {
+          return [
+            { num: 1, x: 2, y: 18, w: 7, h: 12 },
+            { num: 2, x: 2, y: 36, w: 7, h: 12 },
+            { num: 3, x: 2, y: 54, w: 7, h: 12 },
+            { num: 4, x: 2, y: 72, w: 7, h: 12 },
+            { num: 5, x: 21, y: 3, w: 12, h: 7 },
+            { num: 6, x: 45, y: 18, w: 7, h: 12 },
+            { num: 7, x: 45, y: 36, w: 7, h: 12 },
+            { num: 8, x: 45, y: 54, w: 7, h: 12 },
+            { num: 9, x: 45, y: 72, w: 7, h: 12 },
+            { num: 10, x: 21, y: 96, w: 12, h: 7 }
+          ];
+        }
+
+        function getTesteraChairs(cap) {
+          const list = [];
+          for (let i = 0; i < cap; i += 1) {
+            list.push({ num: i + 1, x: 4, y: 16 + i * 21, w: 11, h: 14 });
+          }
+          return list;
+        }
+
+        function buildSalonTableSvg(tbl, bucket) {
+          const occupied = bucket.seatsUsed > 0;
+          const used = bucket.seatsUsed;
+          const cap = tbl.capacity;
+          const isHonor = tbl.role === "honor" || tbl.role === "spouses";
+
+          if (tbl.shape === "round") {
+            const svg = createSvgNode("svg", {
+              viewBox: "0 0 80 80",
+              "aria-hidden": "true"
+            });
+            getRoundChairs(cap).forEach(function (ch) {
+              const taken = occupied && ch.num <= used;
+              svg.appendChild(
+                createSvgNode("rect", {
+                  x: (ch.cx - 4.3).toFixed(1),
+                  y: (ch.cy - 2.7).toFixed(1),
+                  width: 8.6,
+                  height: 5.4,
+                  rx: 2.2,
+                  transform: "rotate(" + ch.rot + " " + ch.cx + " " + ch.cy + ")",
+                  fill: taken
+                    ? isHonor
+                      ? "#F4FF57"
+                      : "#2DFF9E"
+                    : "rgba(255,255,255,0.96)",
+                  stroke: taken
+                    ? isHonor
+                      ? "#4E5707"
+                      : "#064729"
+                    : "#2391A6",
+                  "stroke-width": 1.25
+                })
+              );
+            });
+            svg.appendChild(
+              createSvgNode("circle", {
+                cx: 40,
+                cy: 42.4,
+                r: 26.5,
+                fill: "rgba(4,12,8,0.82)"
+              })
+            );
+            svg.appendChild(
+              createSvgNode("circle", {
+                cx: 40,
+                cy: 40,
+                r: 26.5,
+                fill: occupied ? "#0B6345" : "#FFFFFF",
+                stroke: occupied
+                  ? isHonor
+                    ? "#F4FF57"
+                    : "#4DFFA6"
+                  : "#38C8E0",
+                "stroke-width": occupied ? 2.8 : 2.3
+              })
+            );
+            svg.appendChild(
+              createSvgNode("circle", {
+                cx: 40,
+                cy: 40,
+                r: 23.6,
+                fill: "none",
+                stroke: occupied
+                  ? "rgba(210,255,234,0.34)"
+                  : "rgba(56,200,224,0.28)",
+                "stroke-width": 1
+              })
+            );
+            svg.appendChild(
+              createSvgNode(
+                "text",
+                {
+                  x: 40,
+                  y: occupied ? 31.5 : 40,
+                  "dominant-baseline": "central",
+                  "text-anchor": "middle",
+                  fill: occupied ? "#FFFFFF" : "#0B1611",
+                  stroke: occupied ? "#042619" : "none",
+                  "stroke-width": occupied ? 2.4 : 0,
+                  "paint-order": "stroke fill",
+                  "font-size": occupied ? 22 : 27,
+                  "font-weight": 800,
+                  "font-family": "IBM Plex Mono, monospace"
+                },
+                tbl.code
+              )
+            );
+            if (occupied) {
+              svg.appendChild(
+                createSvgNode(
+                  "text",
+                  {
+                    x: 40,
+                    y: 53,
+                    "dominant-baseline": "central",
+                    "text-anchor": "middle",
+                    fill: "#F4FF57",
+                    stroke: "#042115",
+                    "stroke-width": 1.8,
+                    "paint-order": "stroke fill",
+                    "font-size": 11,
+                    "font-weight": 700,
+                    "font-family": "IBM Plex Mono, monospace"
+                  },
+                  used + "/" + cap
+                )
+              );
+            }
+            return svg;
           }
 
-          const top = document.createElement("div");
-          top.className = "salon-table-node-top";
-          const title = document.createElement("span");
-          title.className = "salon-table-node-title";
-          title.textContent = tbl.label;
-          const cnt = document.createElement("span");
-          cnt.className = "salon-table-node-count";
-          cnt.textContent = bucket.seatsUsed + "/" + tbl.capacity;
-          top.appendChild(title);
-          top.appendChild(cnt);
-          btn.appendChild(top);
-
-          const sub = document.createElement("div");
-          sub.className = "salon-table-node-sub";
-          if (tbl.id === "testera-a") {
-            sub.textContent = "MESA DE HONOR (TESTERA)";
-          } else if (tbl.id === "mesa-b") {
-            sub.textContent = "ESPOSAS DE LA TESTERA";
-          } else {
-            sub.textContent =
-              bucket.seatsUsed > 0
-                ? bucket.occupants.length + " REGISTRO(S)"
-                : "DISPONIBLE (" + tbl.capacity + ")";
+          if (tbl.shape === "rect-h") {
+            const svg = createSvgNode("svg", {
+              viewBox: "0 0 106 54",
+              "aria-hidden": "true"
+            });
+            getRectHChairs(cap).forEach(function (ch) {
+              const taken = occupied && ch.num <= used;
+              svg.appendChild(
+                createSvgNode("rect", {
+                  x: ch.x,
+                  y: ch.y,
+                  width: ch.w,
+                  height: ch.h,
+                  rx: 2.2,
+                  fill: taken
+                    ? isHonor
+                      ? "#F4FF57"
+                      : "#2DFF9E"
+                    : "rgba(255,255,255,0.96)",
+                  stroke: taken
+                    ? isHonor
+                      ? "#4E5707"
+                      : "#064729"
+                    : "#2391A6",
+                  "stroke-width": 1.25
+                })
+              );
+            });
+            svg.appendChild(
+              createSvgNode("rect", {
+                x: 11.5,
+                y: 12.7,
+                width: 83,
+                height: 33,
+                rx: 6,
+                fill: "rgba(4,12,8,0.82)"
+              })
+            );
+            svg.appendChild(
+              createSvgNode("rect", {
+                x: 11.5,
+                y: 10.5,
+                width: 83,
+                height: 33,
+                rx: 6,
+                fill: occupied ? "#0B6345" : "#FFFFFF",
+                stroke: occupied
+                  ? isHonor
+                    ? "#F4FF57"
+                    : "#4DFFA6"
+                  : "#38C8E0",
+                "stroke-width": occupied ? 2.6 : 2.2
+              })
+            );
+            if (isHonor) {
+              svg.appendChild(
+                createSvgNode("rect", {
+                  x: 15,
+                  y: 14,
+                  width: 76,
+                  height: 26,
+                  rx: 3.8,
+                  fill: "none",
+                  stroke: "#F4FF57",
+                  "stroke-width": 0.95,
+                  "stroke-dasharray": "3 2"
+                })
+              );
+            }
+            svg.appendChild(
+              createSvgNode(
+                "text",
+                {
+                  x: 53,
+                  y: occupied ? 21 : 27,
+                  "dominant-baseline": "central",
+                  "text-anchor": "middle",
+                  fill: occupied ? "#FFFFFF" : "#0B1611",
+                  stroke: occupied ? "#042619" : "none",
+                  "stroke-width": occupied ? 2.2 : 0,
+                  "paint-order": "stroke fill",
+                  "font-size": occupied ? 20 : 24,
+                  "font-weight": 800,
+                  "font-family": "IBM Plex Mono, monospace"
+                },
+                tbl.code
+              )
+            );
+            if (occupied) {
+              svg.appendChild(
+                createSvgNode(
+                  "text",
+                  {
+                    x: 53,
+                    y: 36.5,
+                    "dominant-baseline": "central",
+                    "text-anchor": "middle",
+                    fill: "#F4FF57",
+                    stroke: "#042115",
+                    "stroke-width": 1.8,
+                    "paint-order": "stroke fill",
+                    "font-size": 11,
+                    "font-weight": 700,
+                    "font-family": "IBM Plex Mono, monospace"
+                  },
+                  used + "/" + cap
+                )
+              );
+            }
+            return svg;
           }
-          btn.appendChild(sub);
 
-          const bar = document.createElement("div");
-          bar.className = "salon-table-progress";
-          const fill = document.createElement("div");
-          fill.className = "salon-table-progress-bar";
-          fill.style.width =
-            Math.min(100, Math.round((bucket.seatsUsed / tbl.capacity) * 100)) + "%";
-          bar.appendChild(fill);
-          btn.appendChild(bar);
+          if (tbl.shape === "rect-v") {
+            const svg = createSvgNode("svg", {
+              viewBox: "0 0 54 106",
+              "aria-hidden": "true"
+            });
+            getRectVChairs().forEach(function (ch) {
+              const taken = occupied && ch.num <= used;
+              svg.appendChild(
+                createSvgNode("rect", {
+                  x: ch.x,
+                  y: ch.y,
+                  width: ch.w,
+                  height: ch.h,
+                  rx: 2.2,
+                  fill: taken ? "#2DFF9E" : "rgba(255,255,255,0.96)",
+                  stroke: taken ? "#064729" : "#2391A6",
+                  "stroke-width": 1.25
+                })
+              );
+            });
+            svg.appendChild(
+              createSvgNode("rect", {
+                x: 10.5,
+                y: 13.7,
+                width: 33,
+                height: 83,
+                rx: 6,
+                fill: "rgba(4,12,8,0.82)"
+              })
+            );
+            svg.appendChild(
+              createSvgNode("rect", {
+                x: 10.5,
+                y: 11.5,
+                width: 33,
+                height: 83,
+                rx: 6,
+                fill: occupied ? "#0B6345" : "#FFFFFF",
+                stroke: occupied ? "#4DFFA6" : "#38C8E0",
+                "stroke-width": occupied ? 2.6 : 2.2
+              })
+            );
+            svg.appendChild(
+              createSvgNode(
+                "text",
+                {
+                  x: 27,
+                  y: occupied ? 44 : 53,
+                  "dominant-baseline": "central",
+                  "text-anchor": "middle",
+                  fill: occupied ? "#FFFFFF" : "#0B1611",
+                  stroke: occupied ? "#042619" : "none",
+                  "stroke-width": occupied ? 2.2 : 0,
+                  "paint-order": "stroke fill",
+                  "font-size": occupied ? 19 : 24,
+                  "font-weight": 800,
+                  "font-family": "IBM Plex Mono, monospace"
+                },
+                tbl.code
+              )
+            );
+            if (occupied) {
+              svg.appendChild(
+                createSvgNode(
+                  "text",
+                  {
+                    x: 27,
+                    y: 67,
+                    "dominant-baseline": "central",
+                    "text-anchor": "middle",
+                    fill: "#F4FF57",
+                    stroke: "#042115",
+                    "stroke-width": 1.8,
+                    "paint-order": "stroke fill",
+                    "font-size": 10.5,
+                    "font-weight": 700,
+                    "font-family": "IBM Plex Mono, monospace"
+                  },
+                  used + "/" + cap
+                )
+              );
+            }
+            return svg;
+          }
 
-          btn.addEventListener("click", function () {
-            selectedSalonTableId = tbl.id;
-            if (salonTableJumpSelect) salonTableJumpSelect.value = tbl.id;
-            renderSalonDoradoView(false);
+          // TESTERA A
+          const svg = createSvgNode("svg", {
+            viewBox: "0 0 76 260",
+            "aria-hidden": "true"
           });
+          getTesteraChairs(cap).forEach(function (ch) {
+            const taken = occupied && ch.num <= used;
+            svg.appendChild(
+              createSvgNode("rect", {
+                x: ch.x,
+                y: ch.y,
+                width: ch.w,
+                height: ch.h,
+                rx: 2.6,
+                fill: taken ? "#F4FF57" : "#FFFFFF",
+                stroke: taken ? "#4E5707" : "#2391A6",
+                "stroke-width": 1.25
+              })
+            );
+          });
+          svg.appendChild(
+            createSvgNode("rect", {
+              x: 20,
+              y: 10.5,
+              width: 50,
+              height: 244,
+              rx: 7,
+              fill: "rgba(4,12,8,0.85)"
+            })
+          );
+          svg.appendChild(
+            createSvgNode("rect", {
+              x: 20,
+              y: 8,
+              width: 50,
+              height: 244,
+              rx: 7,
+              fill: occupied ? "#0B6345" : "#FFFFFF",
+              stroke: occupied ? "#F4FF57" : "#38C8E0",
+              "stroke-width": 2.8
+            })
+          );
+          svg.appendChild(
+            createSvgNode("rect", {
+              x: 24,
+              y: 12,
+              width: 42,
+              height: 236,
+              rx: 5,
+              fill: "none",
+              stroke: occupied ? "#4DFFA6" : "#38C8E0",
+              "stroke-width": 1,
+              "stroke-dasharray": "4 2.5"
+            })
+          );
+          svg.appendChild(
+            createSvgNode(
+              "text",
+              {
+                x: 37,
+                y: 130,
+                transform: "rotate(-90 37 130)",
+                "dominant-baseline": "central",
+                "text-anchor": "middle",
+                fill: occupied ? "#FFFFFF" : "#0B1611",
+                stroke: occupied ? "#042619" : "none",
+                "stroke-width": occupied ? 2.2 : 0,
+                "paint-order": "stroke fill",
+                "font-size": 14.5,
+                "font-weight": 700,
+                "font-family": "Georgia, serif"
+              },
+              "TESTERA A · MESA DE HONOR"
+            )
+          );
+          svg.appendChild(
+            createSvgNode(
+              "text",
+              {
+                x: 54,
+                y: 130,
+                transform: "rotate(-90 54 130)",
+                "dominant-baseline": "central",
+                "text-anchor": "middle",
+                fill: occupied ? "#F4FF57" : "#3E574D",
+                stroke: occupied ? "#042115" : "none",
+                "stroke-width": occupied ? 1.8 : 0,
+                "paint-order": "stroke fill",
+                "font-size": 11.5,
+                "font-weight": 700,
+                "font-family": "IBM Plex Mono, monospace"
+              },
+              occupied ? used + "/" + cap + " OCUPADAS" : "DISPONIBLE (0/" + cap + ")"
+            )
+          );
+          return svg;
+        }
 
-          return btn;
+        function appendCroquisArchitecturalOverlays(stageEl) {
+          // Pista de Baile
+          const pistaSvg = createSvgNode("svg", {
+            viewBox: "0 0 320 90",
+            "aria-hidden": "true",
+            class: "salon-croquis-overlay-svg"
+          });
+          pistaSvg.style.left = "56.2%";
+          pistaSvg.style.top = "34.2%";
+          pistaSvg.style.width = "25%";
+          pistaSvg.style.aspectRatio = "320 / 90";
+          pistaSvg.appendChild(
+            createSvgNode(
+              "text",
+              {
+                x: 160,
+                y: 48,
+                "dominant-baseline": "central",
+                "text-anchor": "middle",
+                fill: "#121A15",
+                stroke: "#FFF4DA",
+                "stroke-width": 5,
+                "paint-order": "stroke fill",
+                "stroke-linejoin": "round",
+                "font-size": 42,
+                "font-weight": 700,
+                "font-style": "italic",
+                "font-family": "Georgia, serif"
+              },
+              "Pista de Baile"
+            )
+          );
+          stageEl.appendChild(pistaSvg);
+
+          // Conjunto Musical
+          const musicSvg = createSvgNode("svg", {
+            viewBox: "0 0 96 52",
+            "aria-hidden": "true",
+            class: "salon-croquis-overlay-svg"
+          });
+          musicSvg.style.left = "91.7%";
+          musicSvg.style.top = "34.6%";
+          musicSvg.style.width = "5.8%";
+          musicSvg.style.aspectRatio = "96 / 52";
+          musicSvg.appendChild(
+            createSvgNode(
+              "text",
+              {
+                x: 48,
+                y: 18,
+                "dominant-baseline": "central",
+                "text-anchor": "middle",
+                fill: "#F4FF57",
+                stroke: "#06120D",
+                "stroke-width": 3.2,
+                "paint-order": "stroke fill",
+                "stroke-linejoin": "round",
+                "font-size": 18,
+                "font-weight": 700,
+                "font-family": "Georgia, serif"
+              },
+              "Conjunto"
+            )
+          );
+          musicSvg.appendChild(
+            createSvgNode(
+              "text",
+              {
+                x: 48,
+                y: 37,
+                "dominant-baseline": "central",
+                "text-anchor": "middle",
+                fill: "#4DFFA6",
+                stroke: "#06120D",
+                "stroke-width": 3.2,
+                "paint-order": "stroke fill",
+                "stroke-linejoin": "round",
+                "font-size": 18,
+                "font-weight": 700,
+                "font-family": "Georgia, serif"
+              },
+              "Musical"
+            )
+          );
+          stageEl.appendChild(musicSvg);
+
+          // Ingreso
+          const ingresoSvg = createSvgNode("svg", {
+            viewBox: "0 0 96 60",
+            "aria-hidden": "true",
+            class: "salon-croquis-overlay-svg"
+          });
+          ingresoSvg.style.left = "39.5%";
+          ingresoSvg.style.top = "93.2%";
+          ingresoSvg.style.width = "5.6%";
+          ingresoSvg.style.aspectRatio = "96 / 60";
+          ingresoSvg.appendChild(
+            createSvgNode("path", {
+              d: "M48 25 L48 8 M48 8 L41 16 M48 8 L55 16",
+              fill: "none",
+              stroke: "#063B20",
+              "stroke-width": 5.4,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            })
+          );
+          ingresoSvg.appendChild(
+            createSvgNode("path", {
+              d: "M48 25 L48 8 M48 8 L41 16 M48 8 L55 16",
+              fill: "none",
+              stroke: "#2DFF9E",
+              "stroke-width": 3,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            })
+          );
+          ingresoSvg.appendChild(
+            createSvgNode(
+              "text",
+              {
+                x: 48,
+                y: 42,
+                "dominant-baseline": "central",
+                "text-anchor": "middle",
+                fill: "#0B1811",
+                stroke: "#E8FFF3",
+                "stroke-width": 3.8,
+                "paint-order": "stroke fill",
+                "stroke-linejoin": "round",
+                "font-size": 20,
+                "font-weight": 700,
+                "font-family": "Georgia, serif"
+              },
+              "Ingreso"
+            )
+          );
+          stageEl.appendChild(ingresoSvg);
+
+          // Marcadores numéricos del plano
+          CROQUIS_CLEANUP_PATCHES.forEach(function (marker) {
+            const mSvg = createSvgNode("svg", {
+              viewBox: "0 0 44 34",
+              "aria-hidden": "true",
+              class: "salon-croquis-overlay-svg"
+            });
+            mSvg.style.left = marker.xPct + "%";
+            mSvg.style.top = marker.yPct + "%";
+            mSvg.style.width = "3.3%";
+            mSvg.style.aspectRatio = "44 / 34";
+            mSvg.appendChild(
+              createSvgNode(
+                "text",
+                {
+                  x: 22,
+                  y: 17,
+                  "dominant-baseline": "central",
+                  "text-anchor": "middle",
+                  fill: "#0D1611",
+                  stroke: "#FFF8E8",
+                  "stroke-width": 3.6,
+                  "paint-order": "stroke fill",
+                  "stroke-linejoin": "round",
+                  "font-size": 19,
+                  "font-weight": 800,
+                  "font-family": "IBM Plex Mono, monospace"
+                },
+                marker.label
+              )
+            );
+            stageEl.appendChild(mSvg);
+          });
         }
 
         function renderSalonFloorBoard(tableState) {
           if (!salonFloorBoardEl) return;
+          ensureCroquisFloorLoaded();
+
           while (salonFloorBoardEl.firstChild) {
             salonFloorBoardEl.removeChild(salonFloorBoardEl.firstChild);
           }
 
-          const sectorsGrid = document.createElement("div");
-          sectorsGrid.className = "salon-sectors-grid";
+          // BARRA DE FILTROS Y ZOOM DEL CROQUIS
+          const topbar = document.createElement("div");
+          topbar.className = "salon-croquis-topbar";
 
-          // SECTOR 1: SALÓN PRINCIPAL
-          const s1Box = document.createElement("div");
-          s1Box.className = "salon-sector-box";
+          const filtersWrap = document.createElement("div");
+          filtersWrap.className = "salon-croquis-filters";
+          [
+            { id: "todas", label: "TODAS (23)" },
+            { id: "ocupadas", label: "OCUPADAS" },
+            { id: "libres", label: "LIBRES" },
+            { id: "sobrantes", label: "CON CUPOS LIBRES" }
+          ].forEach(function (flt) {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className =
+              "salon-croquis-chip" +
+              (croquisFilterMode === flt.id ? " is-active" : "");
+            chip.textContent = flt.label;
+            chip.addEventListener("click", function () {
+              croquisFilterMode = flt.id;
+              renderSalonFloorBoard(computeSalonTableState(null));
+            });
+            filtersWrap.appendChild(chip);
+          });
+          topbar.appendChild(filtersWrap);
 
-          let s1Used = 0;
-          let s1Cap = 0;
-          SALON_TABLES.forEach(function (t) {
-            if (t.section === 1) {
-              s1Used += tableState[t.id].seatsUsed;
-              s1Cap += t.capacity;
-            }
+          const zoomWrap = document.createElement("div");
+          zoomWrap.className = "salon-croquis-zoom";
+
+          const btnZoomOut = document.createElement("button");
+          btnZoomOut.type = "button";
+          btnZoomOut.className = "salon-croquis-chip";
+          btnZoomOut.textContent = "−";
+          btnZoomOut.title = "ALEJAR CROQUIS";
+          btnZoomOut.addEventListener("click", function () {
+            croquisZoomPct = Math.max(100, croquisZoomPct - 25);
+            renderSalonFloorBoard(computeSalonTableState(null));
           });
 
-          const s1Head = document.createElement("div");
-          s1Head.className = "salon-sector-head";
-          const s1Title = document.createElement("h3");
-          s1Title.className = "salon-sector-title";
-          s1Title.textContent = "SALÓN PRINCIPAL";
-          const s1Stat = document.createElement("span");
-          s1Stat.className = "salon-sector-stat";
-          s1Stat.textContent = s1Used + " / " + s1Cap + " ASIENTOS";
-          s1Head.appendChild(s1Title);
-          s1Head.appendChild(s1Stat);
-          s1Box.appendChild(s1Head);
+          const zoomLabel = document.createElement("span");
+          zoomLabel.className = "salon-croquis-zoom-val";
+          zoomLabel.textContent = croquisZoomPct + "%";
 
-          const honorRow = document.createElement("div");
-          honorRow.className = "salon-honor-row";
-          honorRow.appendChild(
-            buildSalonTableNodeEl(
-              tableState["testera-a"],
-              selectedSalonTableId === "testera-a"
-            )
-          );
-          honorRow.appendChild(
-            buildSalonTableNodeEl(
-              tableState["mesa-b"],
-              selectedSalonTableId === "mesa-b"
-            )
-          );
-          s1Box.appendChild(honorRow);
-
-          const danceFloor = document.createElement("div");
-          danceFloor.className = "salon-dance-floor";
-          danceFloor.textContent = "PISTA DE BAILE CENTRAL";
-          s1Box.appendChild(danceFloor);
-
-          const s1Grid = document.createElement("div");
-          s1Grid.className = "salon-tables-grid";
-          for (let i = 1; i <= 11; i += 1) {
-            const id = "mesa-" + i;
-            s1Grid.appendChild(
-              buildSalonTableNodeEl(tableState[id], selectedSalonTableId === id)
-            );
-          }
-          s1Box.appendChild(s1Grid);
-          sectorsGrid.appendChild(s1Box);
-
-          // SECTOR 2: ANEXO DERECHO
-          const s2Box = document.createElement("div");
-          s2Box.className = "salon-sector-box";
-
-          let s2Used = 0;
-          let s2Cap = 0;
-          SALON_TABLES.forEach(function (t) {
-            if (t.section === 2) {
-              s2Used += tableState[t.id].seatsUsed;
-              s2Cap += t.capacity;
-            }
+          const btnZoomIn = document.createElement("button");
+          btnZoomIn.type = "button";
+          btnZoomIn.className = "salon-croquis-chip";
+          btnZoomIn.textContent = "+";
+          btnZoomIn.title = "ACERCAR CROQUIS";
+          btnZoomIn.addEventListener("click", function () {
+            croquisZoomPct = Math.min(200, croquisZoomPct + 25);
+            renderSalonFloorBoard(computeSalonTableState(null));
           });
 
-          const s2Head = document.createElement("div");
-          s2Head.className = "salon-sector-head";
-          const s2Title = document.createElement("h3");
-          s2Title.className = "salon-sector-title";
-          s2Title.textContent = "ANEXO DERECHO";
-          const s2Stat = document.createElement("span");
-          s2Stat.className = "salon-sector-stat";
-          s2Stat.textContent = s2Used + " / " + s2Cap + " ASIENTOS";
-          s2Head.appendChild(s2Title);
-          s2Head.appendChild(s2Stat);
-          s2Box.appendChild(s2Head);
+          const btnZoomFit = document.createElement("button");
+          btnZoomFit.type = "button";
+          btnZoomFit.className = "salon-croquis-chip";
+          btnZoomFit.textContent = "AJUSTAR";
+          btnZoomFit.addEventListener("click", function () {
+            croquisZoomPct = 100;
+            renderSalonFloorBoard(computeSalonTableState(null));
+          });
 
-          const s2Grid = document.createElement("div");
-          s2Grid.className = "salon-tables-grid";
-          for (let j = 12; j <= 21; j += 1) {
-            const id = "mesa-" + j;
-            s2Grid.appendChild(
-              buildSalonTableNodeEl(tableState[id], selectedSalonTableId === id)
-            );
+          zoomWrap.appendChild(btnZoomOut);
+          zoomWrap.appendChild(zoomLabel);
+          zoomWrap.appendChild(btnZoomIn);
+          zoomWrap.appendChild(btnZoomFit);
+          topbar.appendChild(zoomWrap);
+          salonFloorBoardEl.appendChild(topbar);
+
+          // ESCENARIO ARQUITECTÓNICO DEL CROQUIS (1280 x 961)
+          const viewport = document.createElement("div");
+          viewport.className = "salon-croquis-viewport";
+
+          const stage = document.createElement("div");
+          stage.className = "salon-croquis-stage";
+          stage.style.width = croquisZoomPct + "%";
+
+          if (croquisBgDataUrl) {
+            const bgImg = document.createElement("img");
+            bgImg.src = croquisBgDataUrl;
+            bgImg.alt = "CROQUIS ARQUITECTÓNICO DEL SALÓN DORADO (ECEME 2026)";
+            bgImg.className = "salon-croquis-bg";
+            bgImg.draggable = false;
+            stage.appendChild(bgImg);
+            appendCroquisArchitecturalOverlays(stage);
+          } else {
+            const loader = document.createElement("div");
+            loader.className = "salon-croquis-loading";
+            loader.textContent = croquisBgError
+              ? "CROQUIS BASE EN MODO ESQUEMÁTICO (MESAS INTERACTIVAS ACTIVAS)"
+              : "CARGANDO CROQUIS ARQUITECTÓNICO DEL SALÓN DORADO...";
+            stage.appendChild(loader);
           }
-          s2Box.appendChild(s2Grid);
-          sectorsGrid.appendChild(s2Box);
 
-          salonFloorBoardEl.appendChild(sectorsGrid);
+          // TOOLTIP FLOTANTE AL PASAR POR CADA MESA
+          const tooltipEl = document.createElement("div");
+          tooltipEl.className = "salon-croquis-tooltip";
+          tooltipEl.hidden = true;
+          stage.appendChild(tooltipEl);
+
+          const showTableTooltip = function (tbl, bucket) {
+            while (tooltipEl.firstChild) {
+              tooltipEl.removeChild(tooltipEl.firstChild);
+            }
+            const head = document.createElement("div");
+            head.className = "salon-croquis-tooltip-head";
+            const leftSpan = document.createElement("span");
+            leftSpan.textContent = tbl.label + " · " + tbl.desc;
+            const rightSpan = document.createElement("span");
+            rightSpan.textContent =
+              bucket.seatsUsed + "/" + tbl.capacity + " SILLAS";
+            head.appendChild(leftSpan);
+            head.appendChild(rightSpan);
+            tooltipEl.appendChild(head);
+
+            const list = document.createElement("div");
+            list.className = "salon-croquis-tooltip-list";
+            if (bucket.occupants.length === 0) {
+              const emptyRow = document.createElement("div");
+              emptyRow.textContent =
+                "DISPONIBLE (" + tbl.capacity + " SILLAS LIBRES)";
+              list.appendChild(emptyRow);
+            } else {
+              bucket.occupants.slice(0, 7).forEach(function (occ, idx) {
+                const row = document.createElement("div");
+                row.className = "salon-croquis-tooltip-row";
+                const nm = document.createElement("span");
+                nm.textContent = idx + 1 + ". " + occ.name;
+                const st = document.createElement("span");
+                st.className = "salon-croquis-tooltip-seats";
+                st.textContent = occ.seats + " s.";
+                row.appendChild(nm);
+                row.appendChild(st);
+                list.appendChild(row);
+              });
+              if (bucket.occupants.length > 7) {
+                const moreRow = document.createElement("div");
+                moreRow.style.color = "#f4ff57";
+                moreRow.textContent =
+                  "+ " + (bucket.occupants.length - 7) + " REGISTRO(S) MÁS...";
+                list.appendChild(moreRow);
+              }
+            }
+            tooltipEl.appendChild(list);
+
+            const clampedLeft = Math.min(72, Math.max(28, tbl.xPct));
+            tooltipEl.style.left = clampedLeft + "%";
+            if (tbl.yPct < 45) {
+              tooltipEl.style.top = Math.min(78, tbl.yPct + 11) + "%";
+              tooltipEl.style.bottom = "auto";
+              tooltipEl.style.transform = "translate(-50%, 0)";
+            } else {
+              tooltipEl.style.top = Math.max(12, tbl.yPct - 11) + "%";
+              tooltipEl.style.bottom = "auto";
+              tooltipEl.style.transform = "translate(-50%, -100%)";
+            }
+            tooltipEl.hidden = false;
+          };
+
+          const hideTableTooltip = function () {
+            tooltipEl.hidden = true;
+          };
+
+          SALON_TABLES.forEach(function (tbl) {
+            const bucket = tableState[tbl.id];
+            const isOccupied = bucket.seatsUsed > 0;
+            const hasSpare = bucket.seatsUsed > 0 && bucket.seatsUsed < tbl.capacity;
+            let matchesFilter = true;
+            if (croquisFilterMode === "ocupadas") matchesFilter = isOccupied;
+            else if (croquisFilterMode === "libres") matchesFilter = !isOccupied;
+            else if (croquisFilterMode === "sobrantes") matchesFilter = hasSpare;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "salon-croquis-table-btn shape-" + tbl.shape;
+            if (selectedSalonTableId === tbl.id) {
+              btn.classList.add("is-selected");
+            }
+            if (!matchesFilter) {
+              btn.classList.add("is-dimmed");
+            }
+            btn.style.left = tbl.xPct + "%";
+            btn.style.top = tbl.yPct + "%";
+            btn.setAttribute(
+              "aria-label",
+              tbl.label +
+                " (" +
+                tbl.desc +
+                "): " +
+                bucket.seatsUsed +
+                " DE " +
+                tbl.capacity +
+                " SILLAS OCUPADAS"
+            );
+
+            btn.appendChild(buildSalonTableSvg(tbl, bucket));
+
+            btn.addEventListener("mouseenter", function () {
+              showTableTooltip(tbl, bucket);
+            });
+            btn.addEventListener("mouseleave", hideTableTooltip);
+            btn.addEventListener("focus", function () {
+              showTableTooltip(tbl, bucket);
+            });
+            btn.addEventListener("blur", hideTableTooltip);
+            btn.addEventListener("click", function () {
+              selectedSalonTableId = tbl.id;
+              if (salonTableJumpSelect) salonTableJumpSelect.value = tbl.id;
+              renderSalonDoradoView(false);
+            });
+
+            stage.appendChild(btn);
+          });
+
+          viewport.appendChild(stage);
+          salonFloorBoardEl.appendChild(viewport);
+
+          // LEYENDA INFERIOR DEL CROQUIS
+          const legend = document.createElement("div");
+          legend.className = "salon-croquis-legend";
+
+          const items = document.createElement("div");
+          items.className = "salon-croquis-legend-items";
+          [
+            { color: "#F4FF57", label: "HONOR / TESTERA A Y MESA B" },
+            { color: "#2DFF9E", label: "SILLA OCUPADA (EN VIVO)" },
+            { color: "#FFFFFF", label: "MESA / SILLA LIBRE" }
+          ].forEach(function (entry) {
+            const sp = document.createElement("span");
+            const dot = document.createElement("span");
+            dot.className = "salon-croquis-dot";
+            dot.style.backgroundColor = entry.color;
+            dot.style.border = "1px solid #064729";
+            sp.appendChild(dot);
+            sp.appendChild(document.createTextNode(entry.label));
+            items.appendChild(sp);
+          });
+
+          const rightNote = document.createElement("span");
+          rightNote.textContent =
+            "CLIC EN CUALQUIER MESA PARA ASIGNAR O QUITAR INVITADOS EN TIEMPO REAL";
+          legend.appendChild(items);
+          legend.appendChild(rightNote);
+          salonFloorBoardEl.appendChild(legend);
         }
 
         function renderSalonTableInspector(tableState) {
@@ -11637,6 +13079,27 @@
               clearSingleSalonTable(tbl.id);
             });
             assignBox.appendChild(clearTblBtn);
+          }
+
+          if (sanitizeHttpUrl(appSettings.salonDoradoUrl)) {
+            const openExtBtn = document.createElement("button");
+            openExtBtn.type = "button";
+            openExtBtn.className = "salon-tool-btn";
+            openExtBtn.textContent = "VER " + tbl.label + " EN URL EXTERNA";
+            openExtBtn.addEventListener("click", function () {
+              salonExternalMode = true;
+              salonConfigOpen = false;
+              activeSalonView = "croquis";
+              renderSalonDoradoView(false);
+              setTimeout(function () {
+                postSalonMessage({
+                  source: "host-app",
+                  type: "PLANO_GALA_SELECT_TABLE",
+                  tableId: tbl.id
+                });
+              }, 600);
+            });
+            assignBox.appendChild(openExtBtn);
           }
 
           salonTableInspectorEl.appendChild(assignBox);
@@ -12131,37 +13594,61 @@
           return maxId + 1;
         }
 
-        function parseAttendanceEntry(entry) {
+        function parseAttendanceEntry(entry, defaultSeed) {
+          const seedStatus =
+            defaultSeed && VALID_STATUSES[defaultSeed.defaultStatus]
+              ? defaultSeed.defaultStatus
+              : "PENDIENTE";
+          const seedTableId =
+            defaultSeed &&
+            (seedStatus === "SOLO" || seedStatus === "PAREJA")
+              ? normalizeTableId(defaultSeed.defaultTableId || "")
+              : "";
+          const seedSpouseTableId =
+            seedStatus === "PAREJA" && seedTableId
+              ? resolveEffectiveSpouseTable("PAREJA", seedTableId, "")
+              : "";
+
+          if (!entry || typeof entry !== "object") {
+            return {
+              status: seedStatus,
+              companion: "",
+              hasPhoneOverride: false,
+              phone: "",
+              tableId: seedTableId,
+              spouseTableId: seedSpouseTableId
+            };
+          }
+
           let nextStatus = "PENDIENTE";
           let nextCompanion = "";
           let hasPhoneOverride = false;
           let nextPhone = "";
           let nextTableId = "";
           let nextSpouseTableId = "";
-          if (entry && typeof entry === "object") {
-            const rawStatus =
-              typeof entry.status === "string"
-                ? entry.status.trim().toUpperCase()
-                : "PENDIENTE";
-            if (VALID_STATUSES[rawStatus]) {
-              nextStatus = rawStatus;
-            }
-            if (nextStatus === "PAREJA" && typeof entry.companion === "string") {
-              nextCompanion = entry.companion.trim().toUpperCase().slice(0, 120);
-            }
-            if (typeof entry.phone === "string") {
-              hasPhoneOverride = true;
-              nextPhone = entry.phone.trim().toUpperCase().slice(0, 100);
-            }
-            if (nextStatus === "SOLO" || nextStatus === "PAREJA") {
-              nextTableId = normalizeTableId(entry.tableId);
-              if (nextTableId && nextStatus === "PAREJA") {
-                nextSpouseTableId = resolveEffectiveSpouseTable(
-                  "PAREJA",
-                  nextTableId,
-                  entry.spouseTableId
-                );
-              }
+
+          const rawStatus =
+            typeof entry.status === "string"
+              ? entry.status.trim().toUpperCase()
+              : "PENDIENTE";
+          if (VALID_STATUSES[rawStatus]) {
+            nextStatus = rawStatus;
+          }
+          if (nextStatus === "PAREJA" && typeof entry.companion === "string") {
+            nextCompanion = entry.companion.trim().toUpperCase().slice(0, 120);
+          }
+          if (typeof entry.phone === "string") {
+            hasPhoneOverride = true;
+            nextPhone = entry.phone.trim().toUpperCase().slice(0, 100);
+          }
+          if (nextStatus === "SOLO" || nextStatus === "PAREJA") {
+            nextTableId = normalizeTableId(entry.tableId);
+            if (nextTableId && nextStatus === "PAREJA") {
+              nextSpouseTableId = resolveEffectiveSpouseTable(
+                "PAREJA",
+                nextTableId,
+                entry.spouseTableId
+              );
             }
           }
           return {
@@ -12197,9 +13684,19 @@
             if (deletedGuestsMap[String(id)]) return;
             const editedRec = editedGuestsMap[String(id)];
             const prev = prevStates[id];
+            const rawSeed = RAW_GUESTS_BY_ID[String(id)] || null;
             const fromRtdb = rawAttendanceMap
-              ? parseAttendanceEntry(rawAttendanceMap[id] || rawAttendanceMap[String(id)])
+              ? parseAttendanceEntry(
+                  rawAttendanceMap[id] || rawAttendanceMap[String(id)],
+                  rawSeed
+                )
               : null;
+            const defaultSeedStatus = rawSeed ? rawSeed.defaultStatus : "PENDIENTE";
+            const defaultSeedTable = rawSeed ? rawSeed.defaultTableId : "";
+            const defaultSeedSpouse =
+              defaultSeedStatus === "PAREJA" && defaultSeedTable
+                ? resolveEffectiveSpouseTable("PAREJA", defaultSeedTable, "")
+                : "";
             const basePhone = editedRec ? editedRec.phone : item[4] || "";
             const resolvedPhone = fromRtdb
               ? fromRtdb.hasPhoneOverride
@@ -12217,14 +13714,22 @@
               phone: resolvedPhone,
               isCustom: false,
               isEdited: Boolean(editedRec),
-              status: fromRtdb ? fromRtdb.status : prev ? prev.status : "PENDIENTE",
+              status: fromRtdb
+                ? fromRtdb.status
+                : prev
+                ? prev.status
+                : defaultSeedStatus,
               companion: fromRtdb ? fromRtdb.companion : prev ? prev.companion : "",
-              tableId: fromRtdb ? fromRtdb.tableId : prev ? prev.tableId : "",
+              tableId: fromRtdb
+                ? fromRtdb.tableId
+                : prev
+                ? prev.tableId
+                : defaultSeedTable,
               spouseTableId: fromRtdb
                 ? fromRtdb.spouseTableId
                 : prev
                 ? prev.spouseTableId
-                : ""
+                : defaultSeedSpouse
             });
           });
 
@@ -13423,6 +14928,21 @@
             _deleted_guests: deletedGuestsMap,
             _app_settings: appSettings
           };
+          guests.forEach(function (guest) {
+            const rawSeed = RAW_GUESTS_BY_ID[String(guest.id)];
+            if (rawSeed && rawSeed.defaultStatus !== "PENDIENTE") {
+              preservedPayload[String(guest.id)] = {
+                id: guest.id,
+                nombre: guest.name,
+                categoriaId: guest.categoryId,
+                status: "PENDIENTE",
+                companion: "",
+                phone: guest.basePhone || "",
+                tableId: "",
+                spouseTableId: ""
+              };
+            }
+          });
 
           db.ref(RTDB_PATH)
             .set(preservedPayload)
@@ -13929,7 +15449,8 @@
 
               guests.forEach(function (guest) {
                 const entry = rawData[guest.id] || rawData[String(guest.id)];
-                const parsed = parseAttendanceEntry(entry);
+                const rawSeed = RAW_GUESTS_BY_ID[String(guest.id)] || null;
+                const parsed = parseAttendanceEntry(entry, rawSeed);
                 const resolvedPhone = parsed.hasPhoneOverride
                   ? parsed.phone
                   : guest.basePhone || "";
@@ -14230,12 +15751,14 @@
           if (event.data.type === "STATE_UPDATE") {
             const summary = formatSalonTotalsSummary(event.data.totals);
             salonHasLiveTotals = true;
-            if (tabSalonBadgeEl) {
-              tabSalonBadgeEl.textContent = summary.badge;
-            }
-            if (salonLiveTotalsEl) {
-              salonLiveTotalsEl.textContent = summary.label;
-              salonLiveTotalsEl.classList.add("is-connected");
+            if (salonExternalMode) {
+              if (tabSalonBadgeEl) {
+                tabSalonBadgeEl.textContent = summary.badge;
+              }
+              if (salonLiveTotalsEl) {
+                salonLiveTotalsEl.textContent = summary.label;
+                salonLiveTotalsEl.classList.add("is-connected");
+              }
             }
           } else if (event.data.type === "TABLE_SELECTED") {
             const tbl = event.data.table;
@@ -14249,25 +15772,27 @@
               tableId = tbl;
               tableLabel = tbl.toUpperCase();
             } else if (typeof tbl === "object") {
-              tableId = String(tbl.id || "");
+              tableId = String(tbl.tableId || tbl.id || "");
               tableLabel = String(
-                tbl.label || tbl.name || tbl.nombre || tbl.title || tbl.id || ""
+                tbl.tableLabel ||
+                  tbl.label ||
+                  tbl.name ||
+                  tbl.nombre ||
+                  tbl.title ||
+                  tbl.id ||
+                  ""
               ).toUpperCase();
+            }
+            const normId = normalizeTableId(tableId);
+            if (normId) {
+              selectedSalonTableId = normId;
             }
             if (salonLiveTableEl && tableLabel) {
               salonLiveTableEl.textContent = "MESA: " + tableLabel;
               salonLiveTableEl.hidden = false;
             }
-            if (salonTableJumpSelect && tableId) {
-              const hasOption = Array.prototype.some.call(
-                salonTableJumpSelect.options,
-                function (opt) {
-                  return opt.value === tableId;
-                }
-              );
-              if (hasOption) {
-                salonTableJumpSelect.value = tableId;
-              }
+            if (salonTableJumpSelect && normId) {
+              salonTableJumpSelect.value = normId;
             }
           }
         });
