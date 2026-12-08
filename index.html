@@ -9750,17 +9750,17 @@
         const SALON_TABLE_COORDS = {
           "testera-a": { xPct: 11.5, yPct: 31.8, shape: "testera" },
           "mesa-b": { xPct: 27.9, yPct: 12.3, shape: "rect-h" },
-          "mesa-1": { xPct: 30.8, yPct: 54.4, shape: "round" },
+          "mesa-1": { xPct: 24.5, yPct: 53.6, shape: "round" },
           "mesa-2": { xPct: 37.8, yPct: 16.0, shape: "round" },
-          "mesa-3": { xPct: 44.8, yPct: 53.2, shape: "round" },
+          "mesa-3": { xPct: 37.5, yPct: 53.6, shape: "round" },
           "mesa-4": { xPct: 47.7, yPct: 12.3, shape: "rect-h" },
-          "mesa-5": { xPct: 58.2, yPct: 53.2, shape: "round" },
+          "mesa-5": { xPct: 50.5, yPct: 53.6, shape: "round" },
           "mesa-6": { xPct: 57.4, yPct: 16.0, shape: "round" },
           "mesa-7": { xPct: 67.4, yPct: 12.3, shape: "rect-h" },
-          "mesa-8": { xPct: 73.2, yPct: 53.2, shape: "round" },
+          "mesa-8": { xPct: 63.5, yPct: 53.6, shape: "round" },
           "mesa-9": { xPct: 77.7, yPct: 16.0, shape: "round" },
-          "mesa-10": { xPct: 88.2, yPct: 53.1, shape: "round" },
-          "mesa-11": { xPct: 89.2, yPct: 12.3, shape: "rect-h" },
+          "mesa-10": { xPct: 76.5, yPct: 53.6, shape: "round" },
+          "mesa-11": { xPct: 89.5, yPct: 53.6, shape: "round" },
           "mesa-12": { xPct: 87.8, yPct: 82.2, shape: "rect-v" },
           "mesa-13": { xPct: 87.8, yPct: 69.5, shape: "rect-v" },
           "mesa-14": { xPct: 76.8, yPct: 82.2, shape: "round" },
@@ -9833,17 +9833,17 @@
         const CROQUIS_CLEANUP_PATCHES = [
           { label: "A", x0: 124, y0: 482, x1: 163, y1: 516 },
           { label: "B", x0: 349, y0: 169, x1: 385, y1: 197 },
-          { label: "1", x0: 319, y0: 511, x1: 355, y1: 530 },
+          { label: "1", x0: 319, y0: 511, x1: 355, y1: 530, displayXPct: 24.5, displayYPct: 48.2 },
           { label: "2", x0: 470, y0: 72, x1: 506, y1: 97 },
-          { label: "3", x0: 562, y0: 451, x1: 598, y1: 476 },
+          { label: "3", x0: 562, y0: 451, x1: 598, y1: 476, displayXPct: 37.5, displayYPct: 48.2 },
           { label: "4", x0: 598, y0: 166, x1: 632, y1: 192 },
-          { label: "5", x0: 728, y0: 452, x1: 764, y1: 476 },
+          { label: "5", x0: 728, y0: 452, x1: 764, y1: 476, displayXPct: 50.5, displayYPct: 48.2 },
           { label: "6", x0: 724, y0: 76, x1: 760, y1: 101 },
           { label: "7", x0: 853, y0: 169, x1: 888, y1: 193 },
-          { label: "8", x0: 904, y0: 453, x1: 941, y1: 478 },
+          { label: "8", x0: 904, y0: 453, x1: 941, y1: 478, displayXPct: 63.5, displayYPct: 48.2 },
           { label: "9", x0: 975, y0: 74, x1: 1011, y1: 99 },
-          { label: "10", x0: 1050, y0: 491, x1: 1086, y1: 537 },
-          { label: "11", x0: 1200, y0: 101, x1: 1237, y1: 141 },
+          { label: "10", x0: 1050, y0: 491, x1: 1086, y1: 537, displayXPct: 76.5, displayYPct: 48.2 },
+          { label: "11", x0: 1200, y0: 101, x1: 1237, y1: 141, displayXPct: 84.5, displayYPct: 53.6 },
           { label: "13", x0: 1158, y0: 642, x1: 1193, y1: 685 },
           { label: "12", x0: 1153, y0: 765, x1: 1189, y1: 814 },
           { label: "15", x0: 1022, y0: 641, x1: 1059, y1: 686 },
@@ -9855,9 +9855,11 @@
           { label: "21", x0: 627, y0: 639, x1: 663, y1: 685 },
           { label: "20", x0: 628, y0: 778, x1: 664, y1: 824 }
         ].map(function (p) {
+          const calcX = Number((((p.x0 + p.x1) / 2 / 1280) * 100).toFixed(2));
+          const calcY = Number((((p.y0 + p.y1) / 2 / 961) * 100).toFixed(2));
           return Object.assign({}, p, {
-            xPct: Number((((p.x0 + p.x1) / 2 / 1280) * 100).toFixed(2)),
-            yPct: Number((((p.y0 + p.y1) / 2 / 961) * 100).toFixed(2))
+            xPct: typeof p.displayXPct === "number" ? p.displayXPct : calcX,
+            yPct: typeof p.displayYPct === "number" ? p.displayYPct : calcY
           });
         });
 
@@ -10080,6 +10082,87 @@
                   1
                 );
                 ctx.putImageData(imgData, 0, 0);
+
+                // 1. CAPTURAR SPRITE DE MESA REDONDA ORIGINAL (SILLAS DORADAS) PARA REUBICACIÓN PROPORCIONAL
+                const roundSpriteSize = 94;
+                const roundSprite = document.createElement("canvas");
+                roundSprite.width = roundSpriteSize;
+                roundSprite.height = roundSpriteSize;
+                const rsCtx = roundSprite.getContext("2d");
+                if (rsCtx) {
+                  rsCtx.drawImage(
+                    canvas,
+                    745 - roundSpriteSize / 2,
+                    511 - roundSpriteSize / 2,
+                    roundSpriteSize,
+                    roundSpriteSize,
+                    0,
+                    0,
+                    roundSpriteSize,
+                    roundSpriteSize
+                  );
+                  rsCtx.globalCompositeOperation = "destination-in";
+                  const rGrad = rsCtx.createRadialGradient(
+                    roundSpriteSize / 2,
+                    roundSpriteSize / 2,
+                    roundSpriteSize * 0.38,
+                    roundSpriteSize / 2,
+                    roundSpriteSize / 2,
+                    roundSpriteSize * 0.5
+                  );
+                  rGrad.addColorStop(0, "rgba(0,0,0,1)");
+                  rGrad.addColorStop(1, "rgba(0,0,0,0)");
+                  rsCtx.fillStyle = rGrad;
+                  rsCtx.fillRect(0, 0, roundSpriteSize, roundSpriteSize);
+                }
+
+                // 2. LIMPIAR POSICIÓN ANTERIOR DE MESA 11 (ESQUINA SUPERIOR DERECHA) CON PISO CONTINUO
+                const topPatch = document.createElement("canvas");
+                topPatch.width = 148;
+                topPatch.height = 134;
+                const tpCtx = topPatch.getContext("2d");
+                if (tpCtx) {
+                  tpCtx.drawImage(canvas, 1044, 58, 22, 134, 0, 0, 148, 134);
+                  tpCtx.globalCompositeOperation = "destination-in";
+                  const hGrad = tpCtx.createLinearGradient(0, 0, 148, 0);
+                  hGrad.addColorStop(0, "rgba(0,0,0,0)");
+                  hGrad.addColorStop(0.1, "rgba(0,0,0,1)");
+                  hGrad.addColorStop(0.92, "rgba(0,0,0,1)");
+                  hGrad.addColorStop(1, "rgba(0,0,0,0)");
+                  tpCtx.fillStyle = hGrad;
+                  tpCtx.fillRect(0, 0, 148, 134);
+                  ctx.drawImage(topPatch, 1064, 58);
+                }
+
+                // 3. LIMPIAR FILA INFERIOR ORIGINAL (MESAS 1, 3, 5, 8, 10) Y ESTAMPAR 6 MESAS PROPORCIONALES (1, 3, 5, 8, 10, 11)
+                const botStrip = document.createElement("canvas");
+                botStrip.width = 918;
+                botStrip.height = 100;
+                const bsCtx = botStrip.getContext("2d");
+                if (bsCtx) {
+                  bsCtx.drawImage(canvas, 224, 468, 42, 100, 0, 0, 918, 100);
+                  bsCtx.globalCompositeOperation = "destination-in";
+                  const bGrad = bsCtx.createLinearGradient(0, 0, 918, 0);
+                  bGrad.addColorStop(0, "rgba(0,0,0,0)");
+                  bGrad.addColorStop(0.03, "rgba(0,0,0,1)");
+                  bGrad.addColorStop(0.97, "rgba(0,0,0,1)");
+                  bGrad.addColorStop(1, "rgba(0,0,0,0)");
+                  bsCtx.fillStyle = bGrad;
+                  bsCtx.fillRect(0, 0, 918, 100);
+                  ctx.drawImage(botStrip, 266, 468);
+                }
+
+                const proportionalBottomXPcts = [24.5, 37.5, 50.5, 63.5, 76.5, 89.5];
+                const proportionalBottomY = Math.round(0.536 * H);
+                proportionalBottomXPcts.forEach(function (xPct) {
+                  const cx = Math.round((xPct / 100) * W);
+                  ctx.drawImage(
+                    roundSprite,
+                    cx - roundSpriteSize / 2,
+                    proportionalBottomY - roundSpriteSize / 2
+                  );
+                });
+
                 croquisBgDataUrl = canvas.toDataURL("image/jpeg", 0.92);
                 croquisBgLoading = false;
                 croquisBgError = false;
