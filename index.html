@@ -5079,6 +5079,12 @@
         flex-wrap: wrap;
       }
 
+      .salon-toolbar-controls .export-btn {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 10.5px;
+      }
+
       .salon-nav-group {
         display: inline-flex;
         align-items: center;
@@ -8893,6 +8899,39 @@
                 CANCELAR
               </button>
             </div>
+            <div class="export-actions-group" aria-label="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO">
+              <button
+                type="button"
+                class="export-btn is-word"
+                data-export-list="salon"
+                data-export-format="word"
+                title="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO EN WORD"
+                aria-label="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO EN WORD"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path d="M8 13l1.5 5L12 14l2.5 4L16 13" />
+                </svg>
+                <span>WORD</span>
+              </button>
+              <button
+                type="button"
+                class="export-btn is-pdf"
+                data-export-list="salon"
+                data-export-format="pdf"
+                title="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO EN PDF"
+                aria-label="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO EN PDF"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <polyline points="9 15 12 18 15 15" />
+                </svg>
+                <span>PDF</span>
+              </button>
+            </div>
             <button type="button" class="salon-tool-btn is-primary" id="btn-salon-croquis-fs" title="VER CROQUIS DEL SALÓN DORADO EN PANTALLA COMPLETA">
               ⛶ PANTALLA COMPLETA
             </button>
@@ -8949,6 +8988,43 @@
               <button type="button" class="manage-delete-btn" id="btn-salon-control-clear">
                 VACIAR TODAS LAS MESAS
               </button>
+            </div>
+            <div class="control-action-item">
+              <div class="control-action-meta">
+                <span class="control-action-title">EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO</span>
+                <span class="control-action-desc">DESCARGUE EN WORD O PDF LA RELACIÓN NOMINAL OFICIAL DEL PERSONAL QUE ASISTIRÁ AL SALÓN DORADO CON SU NÚMERO DE MESA.</span>
+              </div>
+              <div class="export-actions-group" aria-label="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO DESDE CONTROL">
+                <button
+                  type="button"
+                  class="export-btn is-word"
+                  data-export-list="salon"
+                  data-export-format="word"
+                  aria-label="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO EN WORD"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <path d="M8 13l1.5 5L12 14l2.5 4L16 13" />
+                  </svg>
+                  <span>WORD</span>
+                </button>
+                <button
+                  type="button"
+                  class="export-btn is-pdf"
+                  data-export-list="salon"
+                  data-export-format="pdf"
+                  aria-label="EXPORTAR RELACIÓN NOMINAL DEL SALÓN DORADO EN PDF"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="12" y1="18" x2="12" y2="12" />
+                    <polyline points="9 15 12 18 15 15" />
+                  </svg>
+                  <span>PDF</span>
+                </button>
+              </div>
             </div>
             <div class="control-action-item">
               <div class="control-action-meta">
@@ -18426,6 +18502,57 @@
         });
 
         function getGuestsForExportList(listType) {
+          if (listType === "salon") {
+            const tableOrder = {};
+            SALON_TABLES.forEach(function (tbl, idx) {
+              tableOrder[tbl.id] = idx;
+            });
+
+            return guests
+              .filter(function (g) {
+                return g.status === "SOLO" || g.status === "PAREJA";
+              })
+              .map(function (g) {
+                const mainTableId = normalizeTableId(g.tableId);
+                const effSpouseTableId =
+                  g.status === "PAREJA" && mainTableId
+                    ? resolveEffectiveSpouseTable("PAREJA", mainTableId, g.spouseTableId)
+                    : "";
+                return {
+                  id: g.id,
+                  categoryId: g.categoryId,
+                  name: g.name,
+                  cargo: g.cargo,
+                  phone: g.phone,
+                  status: g.status,
+                  companion: g.companion,
+                  tableId: mainTableId,
+                  tableLabel:
+                    mainTableId && SALON_TABLES_BY_ID[mainTableId]
+                      ? SALON_TABLES_BY_ID[mainTableId].label
+                      : "",
+                  spouseTableId: effSpouseTableId,
+                  spouseTableLabel:
+                    effSpouseTableId && SALON_TABLES_BY_ID[effSpouseTableId]
+                      ? SALON_TABLES_BY_ID[effSpouseTableId].label
+                      : ""
+                };
+              })
+              .sort(function (a, b) {
+                const orderA =
+                  a.tableId && Object.prototype.hasOwnProperty.call(tableOrder, a.tableId)
+                    ? tableOrder[a.tableId]
+                    : 9999;
+                const orderB =
+                  b.tableId && Object.prototype.hasOwnProperty.call(tableOrder, b.tableId)
+                    ? tableOrder[b.tableId]
+                    : 9999;
+                if (orderA !== orderB) {
+                  return orderA - orderB;
+                }
+                return a.id - b.id;
+              });
+          }
           if (listType === "spouses") {
             return guests.filter(function (g) {
               return g.status === "PAREJA";
@@ -18439,6 +18566,203 @@
           return guests.filter(function (g) {
             return g.status === "SOLO" || g.status === "PAREJA";
           });
+        }
+
+        function loadImageAsync(src) {
+          return new Promise(function (resolve, reject) {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = function () {
+              resolve(img);
+            };
+            img.onerror = function (err) {
+              reject(err);
+            };
+            img.src = src;
+          });
+        }
+
+        function waitForCroquisFloorReady() {
+          if (croquisBgDataUrl || croquisBgError) {
+            return Promise.resolve();
+          }
+          ensureCroquisFloorLoaded();
+          return new Promise(function (resolve) {
+            const started = Date.now();
+            const timer = window.setInterval(function () {
+              if (croquisBgDataUrl || croquisBgError || Date.now() - started > 6000) {
+                window.clearInterval(timer);
+                resolve();
+              }
+            }, 60);
+          });
+        }
+
+        async function renderSalonCroquisSnapshot(tableState) {
+          await waitForCroquisFloorReady();
+
+          const BASE_W = 1280;
+          const BASE_H = 961;
+          const OUT_W = 1600;
+          const STAGE_H = Math.round((OUT_W * BASE_H) / BASE_W); // 1201
+          const LEGEND_H = 64;
+          const OUT_H = STAGE_H + LEGEND_H; // 1265
+
+          const canvas = document.createElement("canvas");
+          canvas.width = OUT_W;
+          canvas.height = OUT_H;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return null;
+
+          // 1. FONDO ARQUITECTÓNICO DEL CROQUIS (O ESQUEMÁTICO DE RESPALDO)
+          ctx.fillStyle = "#16241d";
+          ctx.fillRect(0, 0, OUT_W, STAGE_H);
+          if (croquisBgDataUrl) {
+            try {
+              const bgImg = await loadImageAsync(croquisBgDataUrl);
+              ctx.drawImage(bgImg, 0, 0, OUT_W, STAGE_H);
+            } catch (_) {}
+          }
+
+          // 2. COMPOSICIÓN VECTORIAL DE OVERLAYS ARQUITECTÓNICOS + 24 MESAS EN VIVO
+          const SVG_NS = "http://www.w3.org/2000/svg";
+          const masterSvg = document.createElementNS(SVG_NS, "svg");
+          masterSvg.setAttribute("xmlns", SVG_NS);
+          masterSvg.setAttribute("width", String(OUT_W));
+          masterSvg.setAttribute("height", String(STAGE_H));
+          masterSvg.setAttribute("viewBox", "0 0 " + BASE_W + " " + BASE_H);
+
+          const tempContainer = document.createElement("div");
+          appendCroquisArchitecturalOverlays(tempContainer);
+          Array.prototype.slice.call(tempContainer.children).forEach(function (childSvg) {
+            const leftPct = parseFloat(childSvg.style.left);
+            const topPct = parseFloat(childSvg.style.top);
+            const widthPct = parseFloat(childSvg.style.width);
+            if (!isFinite(leftPct) || !isFinite(topPct) || !isFinite(widthPct)) return;
+            const vbParts = (childSvg.getAttribute("viewBox") || "0 0 100 100")
+              .trim()
+              .split(/\s+/)
+              .map(Number);
+            const vbW = vbParts[2] > 0 ? vbParts[2] : 100;
+            const vbH = vbParts[3] > 0 ? vbParts[3] : 100;
+            const w = (widthPct / 100) * BASE_W;
+            const h = w * (vbH / vbW);
+            const x = (leftPct / 100) * BASE_W - w / 2;
+            const y = (topPct / 100) * BASE_H - h / 2;
+
+            childSvg.removeAttribute("style");
+            childSvg.removeAttribute("class");
+            childSvg.setAttribute("x", x.toFixed(2));
+            childSvg.setAttribute("y", y.toFixed(2));
+            childSvg.setAttribute("width", w.toFixed(2));
+            childSvg.setAttribute("height", h.toFixed(2));
+            childSvg.setAttribute("overflow", "visible");
+            masterSvg.appendChild(childSvg);
+          });
+
+          const SHAPE_WIDTH_PCT = {
+            round: 5.5,
+            "rect-h": 8.8,
+            "rect-v": 4.5,
+            testera: 7.6
+          };
+          const SHAPE_ASPECT = {
+            round: 1,
+            "rect-h": 106 / 54,
+            "rect-v": 54 / 106,
+            testera: 76 / 260
+          };
+
+          let totalSeatsUsed = 0;
+          let activeTablesCount = 0;
+
+          SALON_TABLES.forEach(function (tbl) {
+            const bucket = tableState[tbl.id];
+            if (!bucket) return;
+            totalSeatsUsed += bucket.seatsUsed;
+            if (bucket.seatsUsed > 0) activeTablesCount += 1;
+
+            const tblSvg = buildSalonTableSvg(tbl, bucket);
+            const wPct = SHAPE_WIDTH_PCT[tbl.shape] || 5.5;
+            const aspect = SHAPE_ASPECT[tbl.shape] || 1;
+            const w = (wPct / 100) * BASE_W;
+            const h = w / aspect;
+            const x = (tbl.xPct / 100) * BASE_W - w / 2;
+            const y = (tbl.yPct / 100) * BASE_H - h / 2;
+
+            tblSvg.setAttribute("x", x.toFixed(2));
+            tblSvg.setAttribute("y", y.toFixed(2));
+            tblSvg.setAttribute("width", w.toFixed(2));
+            tblSvg.setAttribute("height", h.toFixed(2));
+            tblSvg.setAttribute("overflow", "visible");
+            masterSvg.appendChild(tblSvg);
+          });
+
+          try {
+            const svgString = new XMLSerializer().serializeToString(masterSvg);
+            const svgDataUri =
+              "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString);
+            const overlayImg = await loadImageAsync(svgDataUri);
+            ctx.drawImage(overlayImg, 0, 0, OUT_W, STAGE_H);
+          } catch (svgErr) {
+            console.error("Error rasterizando overlays del croquis:", svgErr);
+          }
+
+          // 3. FRANJA INFERIOR DE LEYENDA Y TOTALES DEL CROQUIS
+          ctx.fillStyle = "#F4F4F4";
+          ctx.fillRect(0, STAGE_H, OUT_W, LEGEND_H);
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, STAGE_H + 1);
+          ctx.lineTo(OUT_W, STAGE_H + 1);
+          ctx.stroke();
+
+          const legendItems = [
+            { fill: "#F4FF57", stroke: "#4E5707", label: "HONOR (TESTERA A / MESA B)" },
+            { fill: "#2DFF9E", stroke: "#064729", label: "SILLA OCUPADA" },
+            { fill: "#FFFFFF", stroke: "#2391A6", label: "MESA / SILLA LIBRE" }
+          ];
+          const midY = STAGE_H + LEGEND_H / 2;
+          ctx.font = "bold 20px Arial, Helvetica, sans-serif";
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+
+          let lx = 26;
+          legendItems.forEach(function (item) {
+            ctx.beginPath();
+            ctx.arc(lx + 10, midY, 9.5, 0, Math.PI * 2);
+            ctx.fillStyle = item.fill;
+            ctx.fill();
+            ctx.lineWidth = 2.2;
+            ctx.strokeStyle = item.stroke;
+            ctx.stroke();
+
+            ctx.fillStyle = "#000000";
+            ctx.fillText(item.label, lx + 28, midY + 1);
+            lx += 28 + ctx.measureText(item.label).width + 32;
+          });
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#000000";
+          ctx.fillText(
+            "OCUPACIÓN: " +
+              totalSeatsUsed +
+              "/" +
+              SALON_TOTAL_SEATS +
+              "  ·  MESAS: " +
+              activeTablesCount +
+              "/" +
+              SALON_TABLES.length,
+            OUT_W - 26,
+            midY + 1
+          );
+
+          return {
+            dataUrl: canvas.toDataURL("image/png"),
+            width: OUT_W,
+            height: OUT_H
+          };
         }
 
         const exportButtons = document.querySelectorAll("[data-export-list][data-export-format]");
@@ -18458,14 +18782,58 @@
 
             try {
               const listGuests = getGuestsForExportList(listType);
+              const exportOptions = getExportOptionsFromSettings();
+
+              if (listType === "salon") {
+                const tableState = computeSalonTableState(null);
+                let seatsUsed = 0;
+                let activeTables = 0;
+                const salonTablesSummary = SALON_TABLES.map(function (tbl) {
+                  const bucket = tableState[tbl.id] || { seatsUsed: 0 };
+                  seatsUsed += bucket.seatsUsed;
+                  if (bucket.seatsUsed > 0) activeTables += 1;
+                  return {
+                    label: tbl.label,
+                    desc: tbl.desc,
+                    seatsUsed: bucket.seatsUsed,
+                    capacity: tbl.capacity
+                  };
+                });
+                const croquisImage = await renderSalonCroquisSnapshot(tableState);
+                exportOptions.croquisImage = croquisImage;
+                exportOptions.salonTablesSummary = salonTablesSummary;
+                exportOptions.salonTotals = {
+                  seatsUsed: seatsUsed,
+                  totalSeats: SALON_TOTAL_SEATS,
+                  activeTables: activeTables,
+                  totalTables: SALON_TABLES.length
+                };
+              }
+
               await window.ecemeExportList(
                 listType,
                 format,
                 listGuests,
-                getExportOptionsFromSettings()
+                exportOptions
               );
+              if (listType === "salon") {
+                showSalonFeedback(
+                  "RELACIÓN NOMINAL Y CROQUIS DEL SALÓN DORADO EXPORTADOS EN " +
+                    (format === "word" ? "WORD (.DOCX)" : "PDF (.PDF)") +
+                    " (" +
+                    listGuests.length +
+                    " REGISTROS).",
+                  false
+                );
+              }
             } catch (err) {
               console.error("Error exportando lista:", err);
+              if (listType === "salon") {
+                showSalonFeedback(
+                  "NO SE PUDO GENERAR LA RELACIÓN NOMINAL DEL SALÓN DORADO. REINTENTE.",
+                  true
+                );
+              }
             } finally {
               btn.disabled = false;
               if (labelEl) {
