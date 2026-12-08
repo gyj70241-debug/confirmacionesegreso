@@ -8869,6 +8869,7 @@
               <option value="mesa-9">MESA 9</option>
               <option value="mesa-10">MESA 10</option>
               <option value="mesa-11">MESA 11</option>
+              <option value="mesa-ayudantes">MESA AYUDANTES (10 SILLAS)</option>
               <option value="mesa-12">MESA 12</option>
               <option value="mesa-13">MESA 13</option>
               <option value="mesa-14">MESA 14</option>
@@ -8917,7 +8918,7 @@
         </div>
 
         <div class="salon-subview" id="salon-subview-invitados" hidden>
-          <div class="salon-list-grid" id="salon-tables-directory" aria-label="DIRECTORIO DE LAS 23 MESAS DEL SALÓN DORADO"></div>
+          <div class="salon-list-grid" id="salon-tables-directory" aria-label="DIRECTORIO DE LAS 24 MESAS DEL SALÓN DORADO"></div>
         </div>
 
         <div class="salon-subview" id="salon-subview-resumen" hidden>
@@ -10442,6 +10443,7 @@
           "mesa-9": { xPct: 77.7, yPct: 16.0, shape: "round" },
           "mesa-10": { xPct: 76.5, yPct: 53.6, shape: "round" },
           "mesa-11": { xPct: 89.5, yPct: 53.6, shape: "round" },
+          "mesa-ayudantes": { xPct: 87.8, yPct: 12.3, shape: "rect-h" },
           "mesa-12": { xPct: 87.8, yPct: 82.2, shape: "rect-v" },
           "mesa-13": { xPct: 87.8, yPct: 69.5, shape: "rect-v" },
           "mesa-14": { xPct: 76.8, yPct: 82.2, shape: "round" },
@@ -10495,6 +10497,20 @@
             xPct: coord.xPct,
             yPct: coord.yPct
           });
+          if (tNum === 11) {
+            SALON_TABLES.push({
+              id: "mesa-ayudantes",
+              label: "MESA AYUDANTES",
+              code: "AYUDANTES",
+              section: 1,
+              capacity: 10,
+              role: "standard",
+              desc: "SALÓN PRINCIPAL — AYUDANTES",
+              shape: SALON_TABLE_COORDS["mesa-ayudantes"].shape,
+              xPct: SALON_TABLE_COORDS["mesa-ayudantes"].xPct,
+              yPct: SALON_TABLE_COORDS["mesa-ayudantes"].yPct
+            });
+          }
         }
         const SALON_TABLES_BY_ID = {};
         const SALON_TOTAL_SEATS = SALON_TABLES.reduce(function (acc, tbl) {
@@ -10797,24 +10813,7 @@
                   rsCtx.fillRect(0, 0, roundSpriteSize, roundSpriteSize);
                 }
 
-                // 2. LIMPIAR POSICIÓN ANTERIOR DE MESA 11 (ESQUINA SUPERIOR DERECHA) CON PISO CONTINUO
-                const topPatch = document.createElement("canvas");
-                topPatch.width = 148;
-                topPatch.height = 134;
-                const tpCtx = topPatch.getContext("2d");
-                if (tpCtx) {
-                  tpCtx.drawImage(canvas, 1044, 58, 22, 134, 0, 0, 148, 134);
-                  tpCtx.globalCompositeOperation = "destination-in";
-                  const hGrad = tpCtx.createLinearGradient(0, 0, 148, 0);
-                  hGrad.addColorStop(0, "rgba(0,0,0,0)");
-                  hGrad.addColorStop(0.1, "rgba(0,0,0,1)");
-                  hGrad.addColorStop(0.92, "rgba(0,0,0,1)");
-                  hGrad.addColorStop(1, "rgba(0,0,0,0)");
-                  tpCtx.fillStyle = hGrad;
-                  tpCtx.fillRect(0, 0, 148, 134);
-                  ctx.drawImage(topPatch, 1064, 58);
-                }
-
+                // 2. CONSERVAR LA MESA SUPERIOR DERECHA DE 10 SILLAS PARA AYUDANTES (SIN CUBRIR CON PISO)
                 // 3. LIMPIAR FILA INFERIOR ORIGINAL (MESAS 1, 3, 5, 8, 10) Y ESTAMPAR 6 MESAS PROPORCIONALES (1, 3, 5, 8, 10, 11)
                 const botStrip = document.createElement("canvas");
                 botStrip.width = 918;
@@ -12230,7 +12229,9 @@
 
           if (clearedCount === 0) {
             showSalonFeedback(
-              "LAS 23 MESAS DEL SALÓN DORADO YA ESTÁN COMPLETAMENTE VACÍAS (0 INVITADOS).",
+              "LAS " +
+                SALON_TABLES.length +
+                " MESAS DEL SALÓN DORADO YA ESTÁN COMPLETAMENTE VACÍAS (0 INVITADOS).",
               false
             );
             return;
@@ -13451,19 +13452,26 @@
                 })
               );
             }
+            const isLongCode = String(tbl.code || "").length > 3;
             svg.appendChild(
               createSvgNode(
                 "text",
                 {
                   x: 53,
-                  y: occupied ? 21 : 27,
+                  y: occupied ? (isLongCode ? 20.5 : 21) : 27,
                   "dominant-baseline": "central",
                   "text-anchor": "middle",
                   fill: occupied ? "#FFFFFF" : "#0B1611",
                   stroke: occupied ? "#042619" : "none",
-                  "stroke-width": occupied ? 2.2 : 0,
+                  "stroke-width": occupied ? (isLongCode ? 1.6 : 2.2) : 0,
                   "paint-order": "stroke fill",
-                  "font-size": occupied ? 20 : 24,
+                  "font-size": isLongCode
+                    ? occupied
+                      ? 10.5
+                      : 11.8
+                    : occupied
+                      ? 20
+                      : 24,
                   "font-weight": 800,
                   "font-family": "IBM Plex Mono, monospace"
                 },
@@ -14627,7 +14635,7 @@
               {
                 title: "SALÓN PRINCIPAL",
                 val: principalUsed + " / " + principalCap,
-                desc: "TESTERA A, MESA B Y MESAS 1–11"
+                desc: "TESTERA A, MESA B, MESAS 1–11 Y AYUDANTES"
               },
               {
                 title: "ANEXO DERECHO",

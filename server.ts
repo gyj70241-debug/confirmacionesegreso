@@ -67,8 +67,8 @@ function verifyPassword(password: string, saltHex: string, hashHex: string): boo
 }
 
 function loadEnvCredential(): StoredCredential | null {
-  const envUser = process.env.APP_ACCESS_USER?.trim() ?? '';
-  const envPassword = process.env.APP_ACCESS_PASSWORD ?? '';
+  const envUser = process.env.ADMIN_PANEL_USER?.trim() ?? '';
+  const envPassword = process.env.ADMIN_PANEL_PASSWORD ?? '';
   if (envUser.length >= 3 && envPassword.length >= 8) {
     const salt = crypto.randomBytes(16);
     const hash = hashPassword(envPassword, salt);
