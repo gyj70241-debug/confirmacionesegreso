@@ -4790,6 +4790,347 @@
         display: none !important;
       }
 
+      /* =====================================================================
+         PESTAÑA VINCULADA: PLANO DE GALA — SALÓN DORADO (ECEME 2026)
+         ===================================================================== */
+      .control-card.is-full {
+        margin-bottom: 14px;
+      }
+
+      .salon-view {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 18px 16px;
+        overflow: hidden;
+        background-color: #100408;
+        background-image:
+          radial-gradient(
+            ellipse at center,
+            rgba(56, 8, 22, 0.36) 0%,
+            rgba(22, 4, 10, 0.72) 60%,
+            rgba(10, 2, 5, 0.92) 100%
+          ),
+          url("/assets/aistudio/image.png_ba9eb10a_e18d6384.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+      }
+
+      .salon-view[hidden] {
+        display: none !important;
+      }
+
+      .salon-shell {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        max-width: 1620px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .salon-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        border-radius: 9px;
+        background: linear-gradient(
+          180deg,
+          rgba(78, 8, 22, 0.94) 0%,
+          rgba(34, 4, 11, 0.97) 100%
+        );
+        border: 1.5px solid #e6b83c;
+        border-bottom: 3px solid #9c6a12;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 240, 178, 0.25),
+          0 10px 24px rgba(0, 0, 0, 0.56);
+      }
+
+      .salon-toolbar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        min-width: 0;
+      }
+
+      .salon-title {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(0.92rem, 1.15vw, 1.12rem);
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: #ffe373;
+        text-shadow:
+          0 1px 0 #593500,
+          0 2px 0 #0e0204,
+          0 0 10px rgba(255, 215, 64, 0.35);
+      }
+
+      .salon-live-pills {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+
+      .salon-live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 5px;
+        background: rgba(16, 4, 8, 0.84);
+        border: 1px solid rgba(244, 207, 101, 0.5);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #f8e59d;
+        white-space: nowrap;
+      }
+
+      .salon-live-pill.is-connected {
+        border-color: rgba(74, 222, 128, 0.65);
+        background: rgba(8, 42, 20, 0.88);
+        color: #bbf7d0;
+      }
+
+      .salon-live-pill.is-table {
+        border-color: rgba(255, 224, 112, 0.72);
+        background: rgba(58, 22, 6, 0.88);
+        color: #ffe678;
+      }
+
+      .salon-live-pill[hidden] {
+        display: none !important;
+      }
+
+      .salon-toolbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .salon-nav-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 7px;
+        background: rgba(14, 3, 7, 0.78);
+        border: 1px solid rgba(230, 184, 60, 0.4);
+      }
+
+      .salon-nav-btn {
+        appearance: none;
+        min-height: 30px;
+        padding: 0 11px;
+        border-radius: 5px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: #f3dc92;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 140ms var(--ease),
+          color 140ms var(--ease),
+          border-color 140ms var(--ease);
+      }
+
+      .salon-nav-btn:hover {
+        color: #ffffff;
+        background: rgba(94, 16, 36, 0.65);
+      }
+
+      .salon-nav-btn.is-active {
+        background: linear-gradient(180deg, #ffe770 0%, #e4b122 58%, #b37a0b 100%);
+        border-color: #fff3b5;
+        color: #1f0c00;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+
+      .salon-table-select {
+        min-height: 34px;
+        padding: 0 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(230, 184, 60, 0.55);
+        background: rgba(16, 4, 8, 0.92);
+        color: #fff3c4;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        outline: none;
+        cursor: pointer;
+      }
+
+      .salon-table-select:focus {
+        border-color: #ffe885;
+      }
+
+      .salon-tool-btn {
+        appearance: none;
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 6px;
+        border: 1px solid rgba(230, 184, 60, 0.62);
+        background: rgba(24, 6, 12, 0.92);
+        color: #ffe373;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color 140ms var(--ease),
+          border-color 140ms var(--ease),
+          color 140ms var(--ease);
+      }
+
+      .salon-tool-btn:hover {
+        border-color: #fff2b2;
+        background: rgba(62, 12, 26, 0.96);
+        color: #ffffff;
+      }
+
+      .salon-tool-btn.is-primary {
+        background: linear-gradient(180deg, #ffe770 0%, #e4b122 58%, #b37a0b 100%);
+        border-color: #fff3b5;
+        color: #1f0c00;
+      }
+
+      .salon-connect-card {
+        max-width: 820px;
+        width: 100%;
+        max-height: 100%;
+        overflow-y: auto;
+        margin: auto;
+        padding: 20px 22px;
+        border-radius: 11px;
+        background: linear-gradient(
+          180deg,
+          rgba(32, 6, 14, 0.96) 0%,
+          rgba(16, 3, 8, 0.98) 100%
+        );
+        border: 1.5px solid #e6b83c;
+        border-bottom: 4px solid #9c6a12;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 240, 178, 0.24),
+          0 18px 40px rgba(0, 0, 0, 0.72);
+      }
+
+      .salon-connect-card[hidden] {
+        display: none !important;
+      }
+
+      .salon-connect-desc {
+        margin: 0 0 14px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: #f4df9a;
+      }
+
+      .salon-connect-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 210px;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .salon-connect-switches {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .salon-connect-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .salon-connect-actions [hidden] {
+        display: none !important;
+      }
+
+      .salon-connect-note {
+        margin: 12px 0 0;
+        padding-top: 10px;
+        border-top: 1px solid rgba(230, 184, 60, 0.28);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.5px;
+        line-height: 1.45;
+        color: rgba(244, 223, 154, 0.8);
+      }
+
+      .salon-frame-wrap {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1.5px solid rgba(230, 184, 60, 0.72);
+        background: #0d0306;
+        box-shadow:
+          0 14px 36px rgba(0, 0, 0, 0.68),
+          0 0 22px rgba(212, 175, 55, 0.16);
+      }
+
+      .salon-frame-wrap[hidden] {
+        display: none !important;
+      }
+
+      .salon-frame {
+        width: 100%;
+        height: 100%;
+        min-height: 460px;
+        border: 0;
+        display: block;
+        background: #0d0306;
+      }
+
+      @media (max-width: 920px) {
+        .salon-view {
+          padding: 10px 10px 12px;
+        }
+
+        .salon-connect-grid,
+        .salon-connect-switches {
+          grid-template-columns: 1fr;
+        }
+
+        .salon-toolbar {
+          padding: 9px 10px;
+        }
+
+        .salon-nav-group {
+          width: 100%;
+          justify-content: space-between;
+          overflow-x: auto;
+        }
+      }
+
       @media (max-width: 1180px) {
         .manage-form-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5480,6 +5821,7 @@
       body.auth-locked .attending-view,
       body.auth-locked .spouses-view,
       body.auth-locked .absent-view,
+      body.auth-locked .salon-view,
       body.auth-locked .modal-backdrop {
         display: none !important;
       }
@@ -6148,6 +6490,17 @@
         <button
           type="button"
           class="view-tab"
+          id="tab-salon"
+          role="tab"
+          aria-selected="false"
+          aria-controls="salon-view"
+        >
+          <span>SALÓN DORADO</span>
+          <span class="tab-count" id="tab-salon-badge">—</span>
+        </button>
+        <button
+          type="button"
+          class="view-tab"
           id="tab-manage"
           role="tab"
           aria-selected="false"
@@ -6277,6 +6630,9 @@
         </button>
         <button type="button" class="fs-mini-tab" data-fs-tab="absent">
           NO ASIST. (<span id="fs-count-absent">0</span>)
+        </button>
+        <button type="button" class="fs-mini-tab" data-fs-tab="salon">
+          SALÓN
         </button>
         <button type="button" class="fs-mini-tab" data-fs-tab="manage">
           CONTROL (<span id="fs-count-manage">133</span>)
@@ -6667,6 +7023,148 @@
     </section>
 
     <section
+      class="spouses-view salon-view"
+      id="salon-view"
+      role="tabpanel"
+      aria-labelledby="tab-salon"
+      hidden
+    >
+      <div class="salon-shell">
+        <div class="salon-toolbar">
+          <div class="salon-toolbar-left">
+            <h2 class="salon-title">PLANO DE GALA — SALÓN DORADO (ECEME 2026)</h2>
+            <div class="salon-live-pills">
+              <span class="salon-live-pill" id="salon-live-totals">ESPERANDO VINCULACIÓN</span>
+              <span class="salon-live-pill is-table" id="salon-live-table" hidden></span>
+            </div>
+          </div>
+
+          <div class="salon-toolbar-controls">
+            <div class="salon-nav-group" role="group" aria-label="VISTAS DEL PLANO DE GALA">
+              <button type="button" class="salon-nav-btn is-active" data-salon-nav="croquis">CROQUIS</button>
+              <button type="button" class="salon-nav-btn" data-salon-nav="invitados">INVITADOS</button>
+              <button type="button" class="salon-nav-btn" data-salon-nav="resumen">RESUMEN</button>
+              <button type="button" class="salon-nav-btn" data-salon-nav="control">CONTROL</button>
+            </div>
+
+            <select
+              class="salon-table-select"
+              id="salon-table-jump"
+              aria-label="SELECCIONAR MESA EN EL PLANO DE GALA"
+            >
+              <option value="">MESA EN PLANO...</option>
+              <option value="testera-a">TESTERA A</option>
+              <option value="mesa-b">MESA B</option>
+              <option value="mesa-1">MESA 1</option>
+              <option value="mesa-2">MESA 2</option>
+              <option value="mesa-3">MESA 3</option>
+              <option value="mesa-4">MESA 4</option>
+              <option value="mesa-5">MESA 5</option>
+              <option value="mesa-6">MESA 6</option>
+              <option value="mesa-7">MESA 7</option>
+              <option value="mesa-8">MESA 8</option>
+              <option value="mesa-9">MESA 9</option>
+              <option value="mesa-10">MESA 10</option>
+              <option value="mesa-11">MESA 11</option>
+              <option value="mesa-12">MESA 12</option>
+              <option value="mesa-13">MESA 13</option>
+              <option value="mesa-14">MESA 14</option>
+              <option value="mesa-15">MESA 15</option>
+              <option value="mesa-16">MESA 16</option>
+              <option value="mesa-17">MESA 17</option>
+              <option value="mesa-18">MESA 18</option>
+              <option value="mesa-19">MESA 19</option>
+              <option value="mesa-20">MESA 20</option>
+              <option value="mesa-21">MESA 21</option>
+            </select>
+
+            <button type="button" class="salon-tool-btn" id="btn-salon-reload" title="RECARGAR PLANO DE GALA">
+              RECARGAR
+            </button>
+            <button type="button" class="salon-tool-btn is-primary" id="btn-salon-config">
+              CONFIGURAR URL
+            </button>
+          </div>
+        </div>
+
+        <form class="salon-connect-card" id="salon-connect-card" novalidate>
+          <div class="manage-card-head">
+            <h3 class="manage-card-title">VINCULAR PLANO DE GALA — SALÓN DORADO (IFRAME + POSTMESSAGE)</h3>
+            <span class="manage-card-hint">SINCRONIZADO EN AJUSTES</span>
+          </div>
+          <p class="salon-connect-desc">
+            PEGUE LA URL PUBLICADA DE SU APLICACIÓN "PLANO DE GALA — SALÓN DORADO (ECEME 2026)" PARA INTEGRAR EL CROQUIS INTERACTIVO CON COMUNICACIÓN EN VIVO (STATE_UPDATE, TABLE_SELECTED, PLANO_GALA_NAVIGATE Y PLANO_GALA_SELECT_TABLE).
+          </p>
+
+          <div class="salon-connect-grid">
+            <div class="manage-field">
+              <label class="manage-label" for="salon-connect-url-input">URL DE LA APP "PLANO DE GALA — SALÓN DORADO" *</label>
+              <input
+                type="url"
+                class="manage-input is-mixed-case"
+                id="salon-connect-url-input"
+                maxlength="500"
+                placeholder="https://tu-app-salon-dorado.run.app"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="manage-field">
+              <label class="manage-label" for="salon-connect-view-select">VISTA INICIAL (VISTA=)</label>
+              <select class="manage-input manage-select" id="salon-connect-view-select">
+                <option value="croquis">CROQUIS INTERACTIVO</option>
+                <option value="invitados">INVITADOS</option>
+                <option value="resumen">RESUMEN DE OCUPACIÓN</option>
+                <option value="control">CONTROL DE MESAS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="salon-connect-switches">
+            <label class="control-switch-row" for="salon-connect-hide-topbar">
+              <span class="control-switch-info">
+                <span class="control-switch-title">OCULTAR BARRA SUPERIOR DEL PLANO (HIDETOPBAR=1)</span>
+                <span class="control-switch-desc">RECOMENDADO PARA USAR LOS CONTROLES SUPERIORES DE ESTA APP</span>
+              </span>
+              <input type="checkbox" class="control-switch-input" id="salon-connect-hide-topbar" />
+            </label>
+            <label class="control-switch-row" for="salon-connect-hide-video">
+              <span class="control-switch-info">
+                <span class="control-switch-title">OCULTAR VIDEO DE FONDO DEL PLANO (HIDEVIDEO=1)</span>
+                <span class="control-switch-desc">ALIGERA LA CARGA VISUAL AL INTEGRARLO DENTRO DE ESTE TABLERO</span>
+              </span>
+              <input type="checkbox" class="control-switch-input" id="salon-connect-hide-video" />
+            </label>
+          </div>
+
+          <p class="manage-feedback" id="salon-connect-error" role="status" aria-live="polite" hidden></p>
+
+          <div class="salon-connect-actions">
+            <button type="button" class="control-btn-secondary" id="btn-salon-connect-cancel" hidden>
+              VER PLANO VINCULADO
+            </button>
+            <button type="submit" class="manage-add-btn" id="btn-salon-connect-save">
+              VINCULAR Y GUARDAR
+            </button>
+          </div>
+
+          <p class="salon-connect-note">
+            TAMBIÉN PUEDE EDITAR ESTA URL EN CUALQUIER MOMENTO DESDE PANEL DE CONTROL → AJUSTES DEL SISTEMA Y DOCUMENTOS. SI MÁS ADELANTE DESEA INCRUSTAR EL CÓDIGO REACT NATIVO (OPCIÓN 2) O FIRESTORE DIRECTO (OPCIÓN 3), ADJUNTE EL ARCHIVO .ZIP O FIREBASE-APPLET-CONFIG.JSON DEL PLANO DE GALA.
+          </p>
+        </form>
+
+        <div class="salon-frame-wrap" id="salon-frame-wrap" hidden>
+          <iframe
+            id="salon-dorado-frame"
+            class="salon-frame"
+            title="PLANO DE GALA — SALÓN DORADO (ECEME 2026)"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section
       class="spouses-view"
       id="manage-view"
       role="tabpanel"
@@ -6939,6 +7437,53 @@
                       autocomplete="off"
                     />
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card is-full">
+              <div class="manage-card-head">
+                <h3 class="manage-card-title">VINCULACIÓN CON PLANO DE GALA — SALÓN DORADO</h3>
+                <span class="manage-card-hint">PESTAÑA SALÓN DORADO (EMBED + POSTMESSAGE)</span>
+              </div>
+              <div class="control-settings-grid" style="margin-bottom: 0;">
+                <div class="control-fields-stack">
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-salon-url">URL PUBLICADA DEL PLANO DE GALA</label>
+                    <input
+                      type="url"
+                      class="manage-input is-mixed-case"
+                      id="setting-salon-url"
+                      maxlength="500"
+                      placeholder="https://tu-app-salon-dorado.run.app"
+                      autocomplete="off"
+                    />
+                  </div>
+                  <div class="manage-field">
+                    <label class="manage-label" for="setting-salon-default-view">VISTA INICIAL AL ABRIR SALÓN DORADO</label>
+                    <select class="manage-input manage-select" id="setting-salon-default-view">
+                      <option value="croquis">CROQUIS INTERACTIVO</option>
+                      <option value="invitados">INVITADOS</option>
+                      <option value="resumen">RESUMEN</option>
+                      <option value="control">CONTROL</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="control-switch-list">
+                  <label class="control-switch-row" for="setting-salon-hide-topbar">
+                    <span class="control-switch-info">
+                      <span class="control-switch-title">OCULTAR BARRA SUPERIOR DEL PLANO (HIDETOPBAR=1)</span>
+                      <span class="control-switch-desc">OCULTA EL MENÚ DUPLICADO DEL PLANO DE GALA AL ESTAR EMBEBIDO</span>
+                    </span>
+                    <input type="checkbox" class="control-switch-input" id="setting-salon-hide-topbar" />
+                  </label>
+                  <label class="control-switch-row" for="setting-salon-hide-video">
+                    <span class="control-switch-info">
+                      <span class="control-switch-title">OCULTAR VIDEO DE FONDO DEL PLANO (HIDEVIDEO=1)</span>
+                      <span class="control-switch-desc">USA EL FONDO DIRECTO DEL TABLERO SIN RECARGAR EL VIDEO INSTITUCIONAL</span>
+                    </span>
+                    <input type="checkbox" class="control-switch-input" id="setting-salon-hide-video" />
+                  </label>
                 </div>
               </div>
             </div>
@@ -7469,7 +8014,11 @@
           docDateMode: "auto",
           docCustomDate: "",
           signerName: "Gral. Brig. José Jhonny Pardo Pardo",
-          signerTitle: "COMANDANTE DE LA ECEME."
+          signerTitle: "COMANDANTE DE LA ECEME.",
+          salonDoradoUrl: "",
+          salonDoradoDefaultView: "croquis",
+          salonDoradoHideTopBar: false,
+          salonDoradoHideVideo: false
         };
 
         const categoriesById = {};
@@ -7500,16 +8049,39 @@
         const attendingViewEl = document.getElementById("attending-view");
         const spousesViewEl = document.getElementById("spouses-view");
         const absentViewEl = document.getElementById("absent-view");
+        const salonViewEl = document.getElementById("salon-view");
         const manageViewEl = document.getElementById("manage-view");
         const tabBoardBtn = document.getElementById("tab-board");
         const tabAttendingBtn = document.getElementById("tab-attending");
         const tabSpousesBtn = document.getElementById("tab-spouses");
         const tabAbsentBtn = document.getElementById("tab-absent");
+        const tabSalonBtn = document.getElementById("tab-salon");
         const tabManageBtn = document.getElementById("tab-manage");
         const tabAttendingCountEl = document.getElementById("tab-attending-count");
         const tabSpousesCountEl = document.getElementById("tab-spouses-count");
         const tabAbsentCountEl = document.getElementById("tab-absent-count");
+        const tabSalonBadgeEl = document.getElementById("tab-salon-badge");
         const tabManageCountEl = document.getElementById("tab-manage-count");
+
+        const salonLiveTotalsEl = document.getElementById("salon-live-totals");
+        const salonLiveTableEl = document.getElementById("salon-live-table");
+        const salonNavButtons = Array.prototype.slice.call(
+          document.querySelectorAll("[data-salon-nav]")
+        );
+        const salonTableJumpSelect = document.getElementById("salon-table-jump");
+        const btnSalonReload = document.getElementById("btn-salon-reload");
+        const btnSalonConfig = document.getElementById("btn-salon-config");
+        const salonConnectCard = document.getElementById("salon-connect-card");
+        const salonConnectForm = document.getElementById("salon-connect-card");
+        const salonConnectUrlInput = document.getElementById("salon-connect-url-input");
+        const salonConnectViewSelect = document.getElementById("salon-connect-view-select");
+        const salonConnectHideTopbarInput = document.getElementById("salon-connect-hide-topbar");
+        const salonConnectHideVideoInput = document.getElementById("salon-connect-hide-video");
+        const salonConnectErrorEl = document.getElementById("salon-connect-error");
+        const btnSalonConnectCancel = document.getElementById("btn-salon-connect-cancel");
+        const btnSalonConnectSave = document.getElementById("btn-salon-connect-save");
+        const salonFrameWrap = document.getElementById("salon-frame-wrap");
+        const salonDoradoFrame = document.getElementById("salon-dorado-frame");
         const attendingTotalGuestsEl = document.getElementById("attending-total-guests");
         const attendingTotalPeopleEl = document.getElementById("attending-total-people");
         const attendingPercentEl = document.getElementById("attending-percent");
@@ -7574,6 +8146,10 @@
         const settingDocCustomDateInput = document.getElementById("setting-doc-custom-date");
         const settingSignerNameInput = document.getElementById("setting-signer-name");
         const settingSignerTitleInput = document.getElementById("setting-signer-title");
+        const settingSalonUrlInput = document.getElementById("setting-salon-url");
+        const settingSalonDefaultViewSelect = document.getElementById("setting-salon-default-view");
+        const settingSalonHideTopbarInput = document.getElementById("setting-salon-hide-topbar");
+        const settingSalonHideVideoInput = document.getElementById("setting-salon-hide-video");
         const btnSaveSettings = document.getElementById("btn-save-settings");
         const btnResetSettings = document.getElementById("btn-reset-settings");
         const settingsFeedbackEl = document.getElementById("settings-feedback");
@@ -7939,6 +8515,10 @@
 
         function syncBoardScrollCursor() {
           if (!boardScrollDock || !boardScrollTrack || !boardScrollThumb) return;
+          if (activeTab === "salon") {
+            boardScrollDock.hidden = true;
+            return;
+          }
           boardScrollDock.hidden = false;
 
           const metrics = getBoardScrollMetrics();
@@ -8383,6 +8963,7 @@
             tabName === "attending" ||
             tabName === "spouses" ||
             tabName === "absent" ||
+            tabName === "salon" ||
             tabName === "manage"
           ) {
             activeTab = tabName;
@@ -8394,6 +8975,7 @@
           const isAttending = activeTab === "attending";
           const isSpouses = activeTab === "spouses";
           const isAbsent = activeTab === "absent";
+          const isSalon = activeTab === "salon";
           const isManage = activeTab === "manage";
 
           tabBoardBtn.classList.toggle("is-active", isBoard);
@@ -8407,6 +8989,10 @@
           tabSpousesBtn.setAttribute("aria-selected", isSpouses ? "true" : "false");
           tabAbsentBtn.classList.toggle("is-active", isAbsent);
           tabAbsentBtn.setAttribute("aria-selected", isAbsent ? "true" : "false");
+          if (tabSalonBtn) {
+            tabSalonBtn.classList.toggle("is-active", isSalon);
+            tabSalonBtn.setAttribute("aria-selected", isSalon ? "true" : "false");
+          }
           if (tabManageBtn) {
             tabManageBtn.classList.toggle("is-active", isManage);
             tabManageBtn.setAttribute(
@@ -8425,8 +9011,14 @@
           attendingViewEl.hidden = !isAttending;
           spousesViewEl.hidden = !isSpouses;
           absentViewEl.hidden = !isAbsent;
+          if (salonViewEl) {
+            salonViewEl.hidden = !isSalon;
+          }
           if (manageViewEl) {
             manageViewEl.hidden = !isManage;
+          }
+          if (isSalon) {
+            renderSalonDoradoView(false);
           }
           renderTopbarSearchPopover();
           syncBoardScrollCursor();
@@ -8942,6 +9534,33 @@
           } catch (_) {}
         }
 
+        const VALID_SALON_VIEWS = {
+          croquis: true,
+          invitados: true,
+          resumen: true,
+          control: true
+        };
+
+        let activeSalonView = "croquis";
+        let salonConfigOpen = false;
+        let lastLoadedSalonSrc = "";
+        let salonHasLiveTotals = false;
+
+        function sanitizeHttpUrl(rawUrl) {
+          if (typeof rawUrl !== "string") return "";
+          const trimmed = rawUrl.trim().slice(0, 500);
+          if (!trimmed) return "";
+          try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+              return "";
+            }
+            return parsed.toString();
+          } catch (_) {
+            return "";
+          }
+        }
+
         function sanitizeAppSettings(raw) {
           const source = raw && typeof raw === "object" ? raw : {};
           const eventTitle =
@@ -8977,6 +9596,18 @@
             typeof source.signerTitle === "string" && source.signerTitle.trim()
               ? source.signerTitle.trim().toUpperCase().slice(0, 140)
               : DEFAULT_APP_SETTINGS.signerTitle;
+          const salonDoradoUrl = sanitizeHttpUrl(source.salonDoradoUrl);
+          const salonDoradoDefaultView = VALID_SALON_VIEWS[source.salonDoradoDefaultView]
+            ? source.salonDoradoDefaultView
+            : DEFAULT_APP_SETTINGS.salonDoradoDefaultView;
+          const salonDoradoHideTopBar =
+            typeof source.salonDoradoHideTopBar === "boolean"
+              ? source.salonDoradoHideTopBar
+              : DEFAULT_APP_SETTINGS.salonDoradoHideTopBar;
+          const salonDoradoHideVideo =
+            typeof source.salonDoradoHideVideo === "boolean"
+              ? source.salonDoradoHideVideo
+              : DEFAULT_APP_SETTINGS.salonDoradoHideVideo;
 
           return {
             eventTitle: eventTitle,
@@ -8987,7 +9618,11 @@
             docDateMode: docDateMode,
             docCustomDate: docCustomDate,
             signerName: signerName,
-            signerTitle: signerTitle
+            signerTitle: signerTitle,
+            salonDoradoUrl: salonDoradoUrl,
+            salonDoradoDefaultView: salonDoradoDefaultView,
+            salonDoradoHideTopBar: salonDoradoHideTopBar,
+            salonDoradoHideVideo: salonDoradoHideVideo
           };
         }
 
@@ -9006,6 +9641,7 @@
           } catch (_) {
             appSettings = Object.assign({}, DEFAULT_APP_SETTINGS);
           }
+          activeSalonView = appSettings.salonDoradoDefaultView;
           lastSettingsSignature = computeSettingsSignature(appSettings);
         }
 
@@ -9049,6 +9685,186 @@
           if (settingSignerTitleInput) {
             settingSignerTitleInput.value = appSettings.signerTitle;
           }
+          if (settingSalonUrlInput) {
+            settingSalonUrlInput.value = appSettings.salonDoradoUrl || "";
+          }
+          if (settingSalonDefaultViewSelect) {
+            settingSalonDefaultViewSelect.value = appSettings.salonDoradoDefaultView;
+          }
+          if (settingSalonHideTopbarInput) {
+            settingSalonHideTopbarInput.checked = appSettings.salonDoradoHideTopBar;
+          }
+          if (settingSalonHideVideoInput) {
+            settingSalonHideVideoInput.checked = appSettings.salonDoradoHideVideo;
+          }
+        }
+
+        function buildSalonDoradoIframeUrl(baseUrl, viewOverride) {
+          const safeBase = sanitizeHttpUrl(baseUrl);
+          if (!safeBase) return "";
+          try {
+            const parsed = new URL(safeBase);
+            const targetView = VALID_SALON_VIEWS[viewOverride]
+              ? viewOverride
+              : appSettings.salonDoradoDefaultView;
+            parsed.searchParams.set("embed", "1");
+            parsed.searchParams.set("vista", targetView);
+            if (appSettings.salonDoradoHideTopBar) {
+              parsed.searchParams.set("hideTopBar", "1");
+            } else {
+              parsed.searchParams.delete("hideTopBar");
+            }
+            if (appSettings.salonDoradoHideVideo) {
+              parsed.searchParams.set("hideVideo", "1");
+            } else {
+              parsed.searchParams.delete("hideVideo");
+            }
+            return parsed.toString();
+          } catch (_) {
+            return "";
+          }
+        }
+
+        function updateSalonNavButtons() {
+          salonNavButtons.forEach(function (btn) {
+            const match = btn.getAttribute("data-salon-nav") === activeSalonView;
+            btn.classList.toggle("is-active", match);
+          });
+        }
+
+        function syncSalonConnectFormFromState() {
+          if (salonConnectUrlInput) {
+            salonConnectUrlInput.value = appSettings.salonDoradoUrl || "";
+          }
+          if (salonConnectViewSelect) {
+            salonConnectViewSelect.value = appSettings.salonDoradoDefaultView;
+          }
+          if (salonConnectHideTopbarInput) {
+            salonConnectHideTopbarInput.checked = appSettings.salonDoradoHideTopBar;
+          }
+          if (salonConnectHideVideoInput) {
+            salonConnectHideVideoInput.checked = appSettings.salonDoradoHideVideo;
+          }
+          if (salonConnectErrorEl) {
+            salonConnectErrorEl.hidden = true;
+          }
+        }
+
+        function postSalonMessage(payload) {
+          if (!salonDoradoFrame || !salonDoradoFrame.contentWindow) return false;
+          salonDoradoFrame.contentWindow.postMessage(payload, "*");
+          return true;
+        }
+
+        function renderSalonDoradoView(forceReload) {
+          const safeUrl = sanitizeHttpUrl(appSettings.salonDoradoUrl);
+          updateSalonNavButtons();
+
+          if (!safeUrl) {
+            salonConfigOpen = true;
+            salonHasLiveTotals = false;
+            if (salonConnectCard) salonConnectCard.hidden = false;
+            if (salonFrameWrap) salonFrameWrap.hidden = true;
+            if (btnSalonConnectCancel) btnSalonConnectCancel.hidden = true;
+            if (salonDoradoFrame) salonDoradoFrame.removeAttribute("src");
+            lastLoadedSalonSrc = "";
+            if (tabSalonBadgeEl) tabSalonBadgeEl.textContent = "—";
+            if (salonLiveTotalsEl) {
+              salonLiveTotalsEl.textContent = "ESPERANDO VINCULACIÓN";
+              salonLiveTotalsEl.classList.remove("is-connected");
+            }
+            if (salonLiveTableEl) salonLiveTableEl.hidden = true;
+            syncSalonConnectFormFromState();
+            return;
+          }
+
+          if (salonConfigOpen) {
+            syncSalonConnectFormFromState();
+            if (salonConnectCard) salonConnectCard.hidden = false;
+            if (salonFrameWrap) salonFrameWrap.hidden = true;
+            if (btnSalonConnectCancel) btnSalonConnectCancel.hidden = false;
+            return;
+          }
+
+          if (salonConnectCard) salonConnectCard.hidden = true;
+          if (salonFrameWrap) salonFrameWrap.hidden = false;
+
+          const nextSrc = buildSalonDoradoIframeUrl(safeUrl, activeSalonView);
+          if (salonDoradoFrame && nextSrc && (forceReload || nextSrc !== lastLoadedSalonSrc)) {
+            if (forceReload && nextSrc === lastLoadedSalonSrc) {
+              salonDoradoFrame.src = "about:blank";
+              setTimeout(function () {
+                if (salonDoradoFrame) {
+                  salonDoradoFrame.src = nextSrc;
+                }
+              }, 20);
+            } else {
+              salonDoradoFrame.src = nextSrc;
+            }
+            lastLoadedSalonSrc = nextSrc;
+            salonHasLiveTotals = false;
+          }
+
+          if (!salonHasLiveTotals) {
+            if (tabSalonBadgeEl) tabSalonBadgeEl.textContent = "ON";
+            if (salonLiveTotalsEl) {
+              salonLiveTotalsEl.textContent = "VINCULADO · ESPERANDO DATOS EN VIVO";
+              salonLiveTotalsEl.classList.add("is-connected");
+            }
+          }
+        }
+
+        function formatSalonTotalsSummary(totals) {
+          if (!totals || typeof totals !== "object") {
+            return { badge: "VIVO", label: "SINCRONIZADO EN VIVO" };
+          }
+          const occupied =
+            totals.occupiedSeats ??
+            totals.occupied ??
+            totals.ocupados ??
+            totals.assigned ??
+            totals.asignados ??
+            totals.invitados ??
+            totals.guests;
+          const total =
+            totals.totalSeats ??
+            totals.capacity ??
+            totals.capacidad ??
+            totals.total;
+          const occTables =
+            totals.occupiedTables ?? totals.mesasOcupadas ?? totals.tablesOccupied;
+          const totTables =
+            totals.totalTables ?? totals.mesasTotales ?? totals.tablesTotal;
+
+          if (typeof occupied === "number" && typeof total === "number" && total > 0) {
+            return {
+              badge: occupied + "/" + total,
+              label:
+                "OCUPACIÓN: " +
+                occupied +
+                " / " +
+                total +
+                (typeof occTables === "number" && typeof totTables === "number"
+                  ? " · MESAS: " + occTables + "/" + totTables
+                  : "")
+            };
+          }
+          if (typeof occupied === "number") {
+            return {
+              badge: String(occupied),
+              label: "ASIENTOS OCUPADOS: " + occupied
+            };
+          }
+          if (typeof occTables === "number") {
+            return {
+              badge: occTables + (typeof totTables === "number" ? "/" + totTables : ""),
+              label:
+                "MESAS ACTIVAS: " +
+                occTables +
+                (typeof totTables === "number" ? " / " + totTables : "")
+            };
+          }
+          return { badge: "VIVO", label: "SINCRONIZADO EN VIVO" };
         }
 
         function applyAppSettingsToUI(reRenderCards) {
@@ -9058,6 +9874,7 @@
           document.title = "CONTROL DE ASISTENCIA — " + appSettings.eventTitle;
           applyAutoMobileFullscreen();
           syncSettingsFormFromState();
+          renderSalonDoradoView(false);
 
           if (reRenderCards && directoryEl) {
             guests.forEach(function (guest) {
@@ -10047,6 +10864,19 @@
           if (event) event.preventDefault();
           if (isSettingsSaving) return;
 
+          const rawSalonUrl = settingSalonUrlInput
+            ? settingSalonUrlInput.value.trim()
+            : "";
+          const sanitizedSalonUrl = sanitizeHttpUrl(rawSalonUrl);
+          if (rawSalonUrl && !sanitizedSalonUrl) {
+            showSettingsFeedback(
+              "LA URL DEL PLANO DE GALA DEBE INICIAR CON HTTPS:// O HTTP://.",
+              true
+            );
+            if (settingSalonUrlInput) settingSalonUrlInput.focus();
+            return;
+          }
+
           const nextSettings = sanitizeAppSettings({
             eventTitle: settingEventTitleInput ? settingEventTitleInput.value : "",
             showPhoneOnBoard: settingShowPhoneBoardInput
@@ -10066,7 +10896,17 @@
               ? settingDocCustomDateInput.value
               : "",
             signerName: settingSignerNameInput ? settingSignerNameInput.value : "",
-            signerTitle: settingSignerTitleInput ? settingSignerTitleInput.value : ""
+            signerTitle: settingSignerTitleInput ? settingSignerTitleInput.value : "",
+            salonDoradoUrl: sanitizedSalonUrl,
+            salonDoradoDefaultView: settingSalonDefaultViewSelect
+              ? settingSalonDefaultViewSelect.value
+              : DEFAULT_APP_SETTINGS.salonDoradoDefaultView,
+            salonDoradoHideTopBar: settingSalonHideTopbarInput
+              ? settingSalonHideTopbarInput.checked
+              : false,
+            salonDoradoHideVideo: settingSalonHideVideoInput
+              ? settingSalonHideVideoInput.checked
+              : false
           });
 
           if (nextSettings.docDateMode === "custom" && !nextSettings.docCustomDate) {
@@ -10078,6 +10918,10 @@
             return;
           }
 
+          activeSalonView = nextSettings.salonDoradoDefaultView;
+          if (sanitizedSalonUrl) {
+            salonConfigOpen = false;
+          }
           appSettings = nextSettings;
           lastSettingsSignature = computeSettingsSignature(appSettings);
           saveLocalAppSettings();
@@ -11014,9 +11858,205 @@
           switchTab("absent");
         });
 
+        if (tabSalonBtn) {
+          tabSalonBtn.addEventListener("click", function () {
+            switchTab("salon");
+          });
+        }
+
         if (tabManageBtn) {
           tabManageBtn.addEventListener("click", function () {
             switchTab("manage");
+          });
+        }
+
+        // COMUNICACIÓN EN VIVO Y CONTROLES DE PLANO DE GALA — SALÓN DORADO
+        window.addEventListener("message", function (event) {
+          if (!event || !event.data || event.data.source !== "plano-de-gala-eceme") {
+            return;
+          }
+          if (
+            salonDoradoFrame &&
+            salonDoradoFrame.contentWindow &&
+            event.source &&
+            event.source !== salonDoradoFrame.contentWindow
+          ) {
+            return;
+          }
+
+          if (event.data.type === "STATE_UPDATE") {
+            const summary = formatSalonTotalsSummary(event.data.totals);
+            salonHasLiveTotals = true;
+            if (tabSalonBadgeEl) {
+              tabSalonBadgeEl.textContent = summary.badge;
+            }
+            if (salonLiveTotalsEl) {
+              salonLiveTotalsEl.textContent = summary.label;
+              salonLiveTotalsEl.classList.add("is-connected");
+            }
+          } else if (event.data.type === "TABLE_SELECTED") {
+            const tbl = event.data.table;
+            if (!tbl) {
+              if (salonLiveTableEl) salonLiveTableEl.hidden = true;
+              return;
+            }
+            let tableId = "";
+            let tableLabel = "";
+            if (typeof tbl === "string") {
+              tableId = tbl;
+              tableLabel = tbl.toUpperCase();
+            } else if (typeof tbl === "object") {
+              tableId = String(tbl.id || "");
+              tableLabel = String(
+                tbl.label || tbl.name || tbl.nombre || tbl.title || tbl.id || ""
+              ).toUpperCase();
+            }
+            if (salonLiveTableEl && tableLabel) {
+              salonLiveTableEl.textContent = "MESA: " + tableLabel;
+              salonLiveTableEl.hidden = false;
+            }
+            if (salonTableJumpSelect && tableId) {
+              const hasOption = Array.prototype.some.call(
+                salonTableJumpSelect.options,
+                function (opt) {
+                  return opt.value === tableId;
+                }
+              );
+              if (hasOption) {
+                salonTableJumpSelect.value = tableId;
+              }
+            }
+          }
+        });
+
+        salonNavButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const targetView = btn.getAttribute("data-salon-nav");
+            if (!targetView || !VALID_SALON_VIEWS[targetView]) return;
+            activeSalonView = targetView;
+            updateSalonNavButtons();
+
+            if (!sanitizeHttpUrl(appSettings.salonDoradoUrl)) return;
+            if (salonConfigOpen) {
+              salonConfigOpen = false;
+              renderSalonDoradoView(false);
+            } else {
+              postSalonMessage({
+                source: "host-app",
+                type: "PLANO_GALA_NAVIGATE",
+                view: targetView
+              });
+            }
+          });
+        });
+
+        if (salonTableJumpSelect) {
+          salonTableJumpSelect.addEventListener("change", function () {
+            const tableId = salonTableJumpSelect.value;
+            if (!tableId || !sanitizeHttpUrl(appSettings.salonDoradoUrl)) return;
+            if (salonConfigOpen) {
+              salonConfigOpen = false;
+              renderSalonDoradoView(false);
+              setTimeout(function () {
+                postSalonMessage({
+                  source: "host-app",
+                  type: "PLANO_GALA_SELECT_TABLE",
+                  tableId: tableId
+                });
+              }, 600);
+            } else {
+              postSalonMessage({
+                source: "host-app",
+                type: "PLANO_GALA_SELECT_TABLE",
+                tableId: tableId
+              });
+            }
+          });
+        }
+
+        if (btnSalonReload) {
+          btnSalonReload.addEventListener("click", function () {
+            if (!sanitizeHttpUrl(appSettings.salonDoradoUrl)) {
+              salonConfigOpen = true;
+              renderSalonDoradoView(false);
+              return;
+            }
+            salonConfigOpen = false;
+            renderSalonDoradoView(true);
+          });
+        }
+
+        if (btnSalonConfig) {
+          btnSalonConfig.addEventListener("click", function () {
+            if (!sanitizeHttpUrl(appSettings.salonDoradoUrl)) {
+              salonConfigOpen = true;
+            } else {
+              salonConfigOpen = !salonConfigOpen;
+            }
+            renderSalonDoradoView(false);
+          });
+        }
+
+        if (btnSalonConnectCancel) {
+          btnSalonConnectCancel.addEventListener("click", function () {
+            if (!sanitizeHttpUrl(appSettings.salonDoradoUrl)) return;
+            salonConfigOpen = false;
+            renderSalonDoradoView(false);
+          });
+        }
+
+        if (salonConnectForm) {
+          salonConnectForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const rawUrl = salonConnectUrlInput
+              ? salonConnectUrlInput.value.trim()
+              : "";
+            const safeUrl = sanitizeHttpUrl(rawUrl);
+            if (!safeUrl) {
+              if (salonConnectErrorEl) {
+                salonConnectErrorEl.textContent =
+                  "INGRESE UNA URL VÁLIDA DEL PLANO DE GALA (DEBE INICIAR CON HTTPS:// O HTTP://).";
+                salonConnectErrorEl.classList.remove("is-success");
+                salonConnectErrorEl.classList.add("is-error");
+                salonConnectErrorEl.hidden = false;
+              }
+              if (salonConnectUrlInput) salonConnectUrlInput.focus();
+              return;
+            }
+
+            if (salonConnectErrorEl) salonConnectErrorEl.hidden = true;
+            const nextView =
+              salonConnectViewSelect &&
+              VALID_SALON_VIEWS[salonConnectViewSelect.value]
+                ? salonConnectViewSelect.value
+                : DEFAULT_APP_SETTINGS.salonDoradoDefaultView;
+
+            appSettings = sanitizeAppSettings(
+              Object.assign({}, appSettings, {
+                salonDoradoUrl: safeUrl,
+                salonDoradoDefaultView: nextView,
+                salonDoradoHideTopBar: salonConnectHideTopbarInput
+                  ? salonConnectHideTopbarInput.checked
+                  : false,
+                salonDoradoHideVideo: salonConnectHideVideoInput
+                  ? salonConnectHideVideoInput.checked
+                  : false
+              })
+            );
+            activeSalonView = nextView;
+            salonConfigOpen = false;
+            lastSettingsSignature = computeSettingsSignature(appSettings);
+            saveLocalAppSettings();
+            applyAppSettingsToUI(false);
+            renderSalonDoradoView(true);
+
+            if (db) {
+              db.ref(RTDB_PATH + "/_app_settings")
+                .set(appSettings)
+                .catch(function (error) {
+                  console.error("Error al sincronizar URL de Salón Dorado:", error);
+                });
+            }
           });
         }
 
