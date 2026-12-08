@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
@@ -5,8 +6,25 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
+function computeBuildVersion(): string {
+  const hash = crypto.createHash('sha256');
+  const files = ['index.html', 'src/pwa.ts', 'src/exportLists.ts'];
+  for (const rel of files) {
+    const abs = path.resolve(__dirname, rel);
+    if (fs.existsSync(abs)) {
+      hash.update(fs.readFileSync(abs));
+    }
+  }
+  return hash.digest('hex').slice(0, 12);
+}
+
 export default defineConfig(() => {
+  const appBuildVersion = computeBuildVersion();
+
   return {
+    define: {
+      __APP_BUILD_VERSION__: JSON.stringify(appBuildVersion),
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -85,10 +103,26 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
+          navigateFallbackDenylist: [/^\/api\//],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff,woff2}'],
           globIgnores: ['**/*.mp4'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: /\/api\/.*/i,
+              handler: 'NetworkOnly',
+            },
+            {
+              urlPattern: ({request}) => request.mode === 'navigate',
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'pages-network-first',
+                networkTimeoutSeconds: 4,
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',

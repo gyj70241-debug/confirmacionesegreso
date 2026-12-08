@@ -13,15 +13,142 @@ interface WakeLockSentinelLike {
 
 type PlatformKind = 'tvbox' | 'android' | 'ios' | 'desktop';
 
-const TV_MODE_STORAGE_KEY = 'eceme_tv_box_mode_v1';
+declare const __APP_BUILD_VERSION__: string;
 
-// Register the PWA service worker with automatic updates
-registerSW({
+const TV_MODE_STORAGE_KEY = 'eceme_tv_box_mode_v1';
+const RELOAD_GUARD_KEY = 'eceme_pwa_reloaded_version_v1';
+const CLIENT_BUILD_VERSION =
+  typeof __APP_BUILD_VERSION__ === 'string' && __APP_BUILD_VERSION__.trim()
+    ? __APP_BUILD_VERSION__.trim()
+    : 'dev';
+
+let swRegistrationRef: ServiceWorkerRegistration | null = null;
+let reloadTriggered = false;
+
+async function purgeCachesAndReload(reasonVersion?: string): Promise<void> {
+  if (reloadTriggered) return;
+  reloadTriggered = true;
+
+  if (reasonVersion) {
+    try {
+      window.sessionStorage.setItem(RELOAD_GUARD_KEY, reasonVersion);
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }
+
+  try {
+    if ('caches' in window) {
+      const cacheKeys = await window.caches.keys();
+      await Promise.all(cacheKeys.map((key) => window.caches.delete(key)));
+    }
+  } catch {
+    // Ignore cache API errors
+  }
+
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(
+        regs.map(async (reg) => {
+          try {
+            await reg.update();
+          } catch {
+            // Ignore individual update errors
+          }
+          if (reasonVersion === 'manual') {
+            try {
+              await reg.unregister();
+            } catch {
+              // Ignore unregister errors
+            }
+          }
+        })
+      );
+    }
+  } catch {
+    // Ignore SW API errors
+  }
+
+  window.location.reload();
+}
+
+async function checkServerVersionUpdate(): Promise<void> {
+  if (!window.navigator.onLine || reloadTriggered) return;
+  try {
+    const res = await fetch('/api/version?t=' + Date.now(), {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' },
+    });
+    if (!res.ok) return;
+    const data = (await res.json()) as { version?: string };
+    const serverVersion =
+      data && typeof data.version === 'string' ? data.version.trim() : '';
+    if (!serverVersion || serverVersion === CLIENT_BUILD_VERSION) {
+      return;
+    }
+    let alreadyReloadedFor = '';
+    try {
+      alreadyReloadedFor = window.sessionStorage.getItem(RELOAD_GUARD_KEY) || '';
+    } catch {
+      alreadyReloadedFor = '';
+    }
+    if (alreadyReloadedFor === serverVersion) {
+      return;
+    }
+    await purgeCachesAndReload(serverVersion);
+  } catch {
+    // Offline or transient network error — retry on next check
+  }
+}
+
+function triggerSWUpdateCheck(): void {
+  if (swRegistrationRef) {
+    swRegistrationRef.update().catch(() => {});
+  }
+  void checkServerVersionUpdate();
+}
+
+// Register the PWA service worker with immediate auto-update across installed devices
+const updateSW = registerSW({
   immediate: true,
+  onNeedRefresh() {
+    void updateSW(true);
+  },
+  onRegisteredSW(_swUrl, registration) {
+    swRegistrationRef = registration ?? null;
+    if (registration) {
+      registration.update().catch(() => {});
+    }
+  },
   onRegisterError(error) {
     console.warn('PWA service worker registration skipped:', error);
   },
 });
+
+if ('serviceWorker' in navigator) {
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) {
+      hadController = true;
+      return;
+    }
+    if (!reloadTriggered) {
+      reloadTriggered = true;
+      window.location.reload();
+    }
+  });
+}
+
+window.addEventListener('online', triggerSWUpdateCheck);
+window.addEventListener('focus', triggerSWUpdateCheck);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    triggerSWUpdateCheck();
+  }
+});
+window.setInterval(triggerSWUpdateCheck, 60 * 1000);
+void checkServerVersionUpdate();
 
 function isRunningStandalone(): boolean {
   const nav = window.navigator as Navigator & { standalone?: boolean };
@@ -715,6 +842,24 @@ function initPWAInstallUI(): void {
       void triggerNativeInstall();
     });
   }
+
+  const forceUpdateButtons = [
+    document.getElementById('btn-refresh-pwa-header'),
+    document.getElementById('pwa-force-update-btn'),
+  ];
+  forceUpdateButtons.forEach((btn) => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      btn.setAttribute('disabled', 'true');
+      const span = btn.querySelector('span');
+      if (span) {
+        span.textContent = 'ACTUALIZANDO...';
+      } else {
+        btn.textContent = 'ACTUALIZANDO...';
+      }
+      void purgeCachesAndReload('manual');
+    });
+  });
 
   if (installModalClose) {
     installModalClose.addEventListener('click', closeInstallModal);

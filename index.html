@@ -7475,6 +7475,10 @@
         color: #f4ff57;
       }
 
+      .pwa-force-update-btn {
+        margin-bottom: 10px;
+      }
+
       /* MODO TV BOX: NAVEGACIÓN POR CONTROL REMOTO (D-PAD) Y MARGEN OVERSCAN */
       body.tv-box-mode button:focus,
       body.tv-box-mode a:focus,
@@ -7826,6 +7830,21 @@
             NO ASISTE
           </span>
         </div>
+
+        <button
+          type="button"
+          class="pwa-tv-btn"
+          id="btn-refresh-pwa-header"
+          aria-label="ACTUALIZAR APLICACIÓN A LA ÚLTIMA VERSIÓN"
+          title="DESCARGAR ÚLTIMA VERSIÓN Y LIMPIAR CACHÉ EN ESTE DISPOSITIVO"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <polyline points="1 20 1 14 7 14" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+          </svg>
+          <span>ACTUALIZAR</span>
+        </button>
 
         <button
           type="button"
@@ -9435,11 +9454,11 @@
           [133, 11, "SR. GRAL. JOSÉ LUIS SUAREZ LANDIVAR", "SECRETARIO DE HACIENDAS", ""],
 
           // 12. PERSONAL DE LA ECEME. (MESAS 11 A 20 — MANTENIDOS DEL PLANO DE GALA)
-          [201, 12, "CNL. DAEN. WILLIAM GUSTAVO BAPTISTA ROCABADO", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
-          [202, 12, "CNL. DAEN. CHRISTIAN YAMIL TAPIA SALINAS", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
-          [203, 12, "CNL. DAEN. JOHANN ANTONIO MONTECINOS ARNÉZ", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
-          [204, 12, "CNL. DAEN. PEDRO RENE WOLFF BALDIVIEZO", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
-          [205, 12, "CNL. DAEN. ROBERTO SERRANO VALERIANO", "PERSONAL ECEME. — MESA 11", "", "PAREJA", "mesa-11"],
+          [201, 12, "CNL. DAEN. WILLIAM GUSTAVO BAPTISTA ROCABADO", "PERSONAL ECEME. — MESA 10", "", "PAREJA", "mesa-10"],
+          [202, 12, "CNL. DAEN. CHRISTIAN YAMIL TAPIA SALINAS", "PERSONAL ECEME. — MESA 10", "", "PAREJA", "mesa-10"],
+          [203, 12, "CNL. DAEN. JOHANN ANTONIO MONTECINOS ARNÉZ", "PERSONAL ECEME. — MESA 10", "", "PAREJA", "mesa-10"],
+          [204, 12, "CNL. DAEN. PEDRO RENE WOLFF BALDIVIEZO", "PERSONAL ECEME. — MESA 10", "", "PAREJA", "mesa-10"],
+          [205, 12, "CNL. DAEN. ROBERTO SERRANO VALERIANO", "PERSONAL ECEME. — MESA 10", "", "PAREJA", "mesa-10"],
           [206, 12, "CNL. DAEN. MARCO ANTONIO TORANZO GUZMÁN", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
           [207, 12, "TCNL. DEM. PEDRO PETER GALVEZ GALVEZ", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
           [208, 12, "TCNL. DEM. DANIEL ANGULO ANTEZANA", "PERSONAL ECEME. — MESA 12", "", "PAREJA", "mesa-12"],
@@ -16088,6 +16107,16 @@
               "PERSONAL ECEME. — MESA 19": "PERSONAL ECEME. — MESA 15"
             };
             let swap1415MigrationInFlight = false;
+            const SWAP_10_11_KEY = "swap_10_11_v1";
+            const SWAP_10_11_TABLE_MAP = {
+              "mesa-10": "mesa-11",
+              "mesa-11": "mesa-10"
+            };
+            const SWAP_10_11_CARGO_MAP = {
+              "PERSONAL ECEME. — MESA 10": "PERSONAL ECEME. — MESA 11",
+              "PERSONAL ECEME. — MESA 11": "PERSONAL ECEME. — MESA 10"
+            };
+            let swap1011MigrationInFlight = false;
 
             // ESCUCHA EN TIEMPO REAL DE TODOS LOS CAMBIOS EN REALTIME DATABASE
             const handleValue = function (snapshot) {
@@ -16109,15 +16138,17 @@
                     typeof entry.tableId === "string" &&
                     SWAP_1415_1819_TABLE_MAP[entry.tableId]
                   ) {
-                    migrationUpdates[key + "/tableId"] =
-                      SWAP_1415_1819_TABLE_MAP[entry.tableId];
+                    const nextTid = SWAP_1415_1819_TABLE_MAP[entry.tableId];
+                    migrationUpdates[key + "/tableId"] = nextTid;
+                    entry.tableId = nextTid;
                   }
                   if (
                     typeof entry.spouseTableId === "string" &&
                     SWAP_1415_1819_TABLE_MAP[entry.spouseTableId]
                   ) {
-                    migrationUpdates[key + "/spouseTableId"] =
-                      SWAP_1415_1819_TABLE_MAP[entry.spouseTableId];
+                    const nextSpTid = SWAP_1415_1819_TABLE_MAP[entry.spouseTableId];
+                    migrationUpdates[key + "/spouseTableId"] = nextSpTid;
+                    entry.spouseTableId = nextSpTid;
                   }
                 });
                 if (rawData._edited_guests && typeof rawData._edited_guests === "object") {
@@ -16129,8 +16160,9 @@
                       typeof edited.cargo === "string" &&
                       SWAP_1415_1819_CARGO_MAP[edited.cargo]
                     ) {
-                      migrationUpdates["_edited_guests/" + ekey + "/cargo"] =
-                        SWAP_1415_1819_CARGO_MAP[edited.cargo];
+                      const nextCargo = SWAP_1415_1819_CARGO_MAP[edited.cargo];
+                      migrationUpdates["_edited_guests/" + ekey + "/cargo"] = nextCargo;
+                      edited.cargo = nextCargo;
                     }
                   });
                 }
@@ -16144,7 +16176,61 @@
                     err
                   );
                 });
-                return;
+              }
+
+              // MIGRACIÓN ÚNICA EN TIEMPO REAL: INTERCAMBIO DE INVITADOS MESA 10 ↔ MESA 11
+              if (
+                !(rawData._migrations && rawData._migrations[SWAP_10_11_KEY]) &&
+                !swap1011MigrationInFlight
+              ) {
+                swap1011MigrationInFlight = true;
+                const swap1011Updates = {};
+                Object.keys(rawData).forEach(function (key) {
+                  if (!key || key.charAt(0) === "_") return;
+                  const entry = rawData[key];
+                  if (!entry || typeof entry !== "object") return;
+                  if (
+                    typeof entry.tableId === "string" &&
+                    SWAP_10_11_TABLE_MAP[entry.tableId]
+                  ) {
+                    const nextTid = SWAP_10_11_TABLE_MAP[entry.tableId];
+                    swap1011Updates[key + "/tableId"] = nextTid;
+                    entry.tableId = nextTid;
+                  }
+                  if (
+                    typeof entry.spouseTableId === "string" &&
+                    SWAP_10_11_TABLE_MAP[entry.spouseTableId]
+                  ) {
+                    const nextSpTid = SWAP_10_11_TABLE_MAP[entry.spouseTableId];
+                    swap1011Updates[key + "/spouseTableId"] = nextSpTid;
+                    entry.spouseTableId = nextSpTid;
+                  }
+                });
+                if (rawData._edited_guests && typeof rawData._edited_guests === "object") {
+                  Object.keys(rawData._edited_guests).forEach(function (ekey) {
+                    const edited = rawData._edited_guests[ekey];
+                    if (
+                      edited &&
+                      typeof edited === "object" &&
+                      typeof edited.cargo === "string" &&
+                      SWAP_10_11_CARGO_MAP[edited.cargo]
+                    ) {
+                      const nextCargo = SWAP_10_11_CARGO_MAP[edited.cargo];
+                      swap1011Updates["_edited_guests/" + ekey + "/cargo"] = nextCargo;
+                      edited.cargo = nextCargo;
+                    }
+                  });
+                }
+                swap1011Updates["_migrations/" + SWAP_10_11_KEY] = {
+                  appliedAt: Date.now()
+                };
+                rootRef.update(swap1011Updates).catch(function (err) {
+                  swap1011MigrationInFlight = false;
+                  console.error(
+                    "Error aplicando intercambio de mesas 10 ↔ 11 en RTDB:",
+                    err
+                  );
+                });
               }
 
               if (rawData._app_settings && typeof rawData._app_settings === "object") {
@@ -17311,6 +17397,13 @@
         </button>
         <div class="pwa-tv-tools" id="pwa-tv-tools" hidden></div>
         <ul class="pwa-install-steps" id="pwa-install-steps"></ul>
+        <button
+          type="button"
+          class="pwa-tv-mode-toggle is-active pwa-force-update-btn"
+          id="pwa-force-update-btn"
+        >
+          ↻ ACTUALIZAR APP A LA ÚLTIMA VERSIÓN (LIMPIAR CACHÉ)
+        </button>
         <button type="button" class="pwa-install-done" id="pwa-install-done">
           ENTENDIDO
         </button>
